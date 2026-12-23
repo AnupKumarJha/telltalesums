@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it.
+title: Telltale Sums
+abstract: Reads a class's wrong subtraction answers, names the method behind them, and shows who needs which five minutes tomorrow.
+type: software
+authors:
+  - given-names: Anup Kumar
+    family-names: Jha
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-24
+repository-code: https://github.com/AnupKumarJha/telltalesums
