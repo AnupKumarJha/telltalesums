@@ -17,17 +17,20 @@ import { PrintButton, useBook } from './book.tsx';
 import { Fold, Paper, Slips, Strip } from './prints.tsx';
 import { Picture, Squares } from './sums.tsx';
 
-function Caution() {
+function Changes() {
   const { w } = useBook();
   return (
-    <>
-      <p>
-        {w('change')} <a href="https://files.eric.ed.gov/fulltext/ED245880.pdf">VanLehn 1982, p. 30</a>
-      </p>
-      <p>
-        <b>{w('warning')}</b>
-      </p>
-    </>
+    <p>
+      {w('change')} <a href="https://files.eric.ed.gov/fulltext/ED245880.pdf">VanLehn 1982, p. 30</a>
+    </p>
+  );
+}
+function Warning() {
+  const { w } = useBook();
+  return (
+    <p>
+      <b>{w('warning')}</b>
+    </p>
   );
 }
 function Evidence({ r, book }: { r: Reading; book: Book }) {
@@ -145,12 +148,13 @@ export function Report({
             </button>
           )}
         </div>
-        <Caution />
+        <Warning />
         {r.absent.includes(roll) ? (
           <p>{w('absent')}</p>
         ) : (
           <Evidence r={defined(r.readings[roll - 1])} book={book} />
         )}
+        <Changes />
         {defined(rows[roll - 1]).expected !== null && (
           <>
             <h2>{w('tomorrow')}</h2>
@@ -177,7 +181,10 @@ export function Report({
         <div>
           {book.code}　{w('date')} ________
         </div>
-        <Caution />
+        <Warning />
+        <div class="print">
+          <Changes />
+        </div>
         {book.way === 'equal-additions' && <p>{w('equal')}</p>}
         <div class="row space screen">
           <button type="button" onClick={close}>
@@ -242,6 +249,9 @@ export function Report({
                 </section>
               );
             })}
+            <div class="screen">
+              <Changes />
+            </div>
             {(
               [
                 ['slips', r.slips],

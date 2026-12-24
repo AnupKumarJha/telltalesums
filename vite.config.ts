@@ -14,6 +14,8 @@ const siteData: Plugin = {
     if (id === resolve(import.meta.dirname, 'data/catalogue.json')) {
       const methods = catalogue.methods.map((m) => ({
         ...m,
+        // The right answer is top − bottom. No page reads it from here.
+        example: { top: m.example.top, bottom: m.example.bottom, written: m.example.written },
         sources: m.sources.map((source) => ({
           report: source.report,
           page: source.page,

@@ -33,3 +33,7 @@
   left: 0;
   background: var(--page);
 }
+/* A check is a short record, not running text: no rules inside the list. */
+.proof li p::before {
+  display: none;
+}

@@ -127,7 +127,8 @@ it('reads whole numbers given as numbers and refuses anything else', () => {
 
 it('names the sum that cannot be used before counting them', () => {
   expect(() => parseSums('45-67')).toThrow('Put the larger number on top in 45 − 67.');
-  expect(() => parseSums('253-118\nabc\n403-158')).toThrow(/Sum 2, “abc”, is not a subtraction/);
+  expect(() => parseSums('253-118\nabc\n403-158')).toThrow(/Sum 2: “abc” is not a subtraction/);
+  expect(() => parseSums('abc', true)).toThrow('“abc” is not a subtraction. Write it like 253-118.');
   expect(() => parseSums('12345-678')).toThrow(/Sums here: 1\. Use 5 to 20/);
   expect(() => parseSums('123456-678')).toThrow(/0 to 99,999 in 123456 − 678/);
 });

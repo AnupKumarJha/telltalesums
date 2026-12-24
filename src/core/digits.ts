@@ -70,8 +70,8 @@ export function parseSums(text: string, single = false): Sum[] {
         throw new ProblemError(
           problem(
             'format',
-            `Sum ${i + 1}, “${shown}”, is not a subtraction. Write each one like 253-118.`,
-            `सवाल ${i + 1}, “${shown}”, घटाव का सवाल नहीं है। हर सवाल ऐसे लिखिए 253-118।`,
+            `${single ? '' : `Sum ${i + 1}: `}“${shown}” is not a subtraction. Write it like 253-118.`,
+            `${single ? '' : `सवाल ${i + 1}: `}“${shown}” घटाव का सवाल नहीं है। ऐसे लिखिए 253-118।`,
           ),
         );
       }
