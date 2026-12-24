@@ -67,7 +67,7 @@ function Methods() {
                     }}
                   >
                     <summary>
-                      {n(m.words[lang])}　
+                      {n(m.words[lang])}{' '}
                       <span class="nowrap">
                         {n(q.join(' − '))} = {n(answerOf(m.rules, q) || '–')}
                       </span>
@@ -98,7 +98,7 @@ function Methods() {
                             }
                           >
                             {s.report} · {t('p.', 'पृ.')}{' '}
-                            {n(('examplePage' in s ? s.examplePage : undefined) ?? s.page)}　
+                            {n(('examplePage' in s ? s.examplePage : undefined) ?? s.page)}{' '}
                           </a>
                         ))}
                       </div>

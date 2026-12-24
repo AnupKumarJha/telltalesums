@@ -1,8 +1,14 @@
+import { readdirSync, readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { lessons, methods } from '../src/core/index.ts';
 import { notes } from '../src/proof/reference.ts';
 import { words } from '../src/web/words.ts';
 
+it('leaves no wide space at the end of a line, where the compiler drops it and joins two words', () => {
+  const dir = new URL('../src/web/', import.meta.url);
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.tsx')))
+    expect(readFileSync(new URL(file, dir), 'utf8'), file).not.toMatch(/[\u3000\u00a0]\n/);
+});
 it('keeps bilingual wording about the work', () => {
   for (const pair of [
     ...Object.values(words),
