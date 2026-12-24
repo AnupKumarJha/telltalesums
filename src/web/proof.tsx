@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import data from '../../data/accuracy.json' with { type: 'json' };
+import { defined } from '../core/defined.ts';
 import { sampleBook, tapsNeeded } from '../core/index.ts';
 import type { measure } from '../measure/accuracy.ts';
 import { cells } from '../measure/table.ts';
@@ -222,7 +223,7 @@ function Proof() {
             return (
               <details key={g.id}>
                 <summary>
-                  {t(g.title, headings[i]!)} · {counts(list)}
+                  {t(g.title, defined(headings[i]))} · {counts(list)}
                 </summary>
                 <ol>
                   {list.map((r) => (

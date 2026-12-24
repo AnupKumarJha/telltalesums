@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
+import { defined } from '../core/defined.ts';
 import {
   byCode,
   designSheet,
@@ -64,7 +65,7 @@ function args() {
 }
 function main() {
   const {
-    positionals: [cmd, arg, ...rest],
+    positionals: [cmd, arg = '', ...rest],
     values: v,
   } = args();
   if (v.help || !cmd) {
@@ -84,7 +85,7 @@ function main() {
   const code = [v.digits ?? 3, v.count ?? 10, v.version ?? 'A'].join('-');
   if (cmd === 'sheet' || cmd === 'power') {
     const s = cmd === 'sheet' ? byCode(code) : null;
-    const sums = s?.sums ?? parseSums(arg!);
+    const sums = s?.sums ?? parseSums(arg);
     const power = v.power || !s ? sheetPower(sums, way) : undefined;
     show(
       { ...s, sums, power },
@@ -104,7 +105,7 @@ function main() {
     const r = designSheet({ digits, count, seed });
     show(r, `A  ${r.a.map(sumText).join(' ')}\nB  ${r.b.map(sumText).join(' ')}`);
   } else if (cmd === 'work') {
-    const sum = parseSums(arg!, true)[0]!;
+    const sum = defined(parseSums(arg, true)[0]);
     const r = work(v.method ? method(v.method).rules : {}, sum, way);
     const w = String(sum[0]).length * 2 + 2;
     const grid = (n: number | string) => String(n).split('').join(' ').padStart(w);
@@ -129,13 +130,15 @@ function main() {
     show(list, list.map((m) => `${m.id}  ${m.words[lang]}`).join('\n'));
   } else if (cmd === 'read') {
     if (!v.sheet) usage();
-    const b = fromCsv(readFileSync(arg!, 'utf8'), byCode(v.sheet), way);
+    const b = fromCsv(readFileSync(arg, 'utf8'), byCode(v.sheet), way);
     const r = readClass(b);
     const lines = [
       `${b.children.length} ${t('children', 'बच्चे')}, ${b.sums.length} ${t('sums', 'सवाल')}, ${b.code}`,
     ];
     for (const g of r.groups)
-      lines.push(`${lessons.find((l) => l.id === g.lesson)![lang].title.padEnd(48)} ${g.children.join(' ')}`);
+      lines.push(
+        `${defined(lessons.find((l) => l.id === g.lesson))[lang].title.padEnd(48)} ${g.children.join(' ')}`,
+      );
     for (const [label, rows] of [
       [t('All right', 'सब सही'), r.allRight],
       [t('Slips', 'चूक'), r.slips],
@@ -158,7 +161,7 @@ function main() {
             .map((f) => f.methods.map((id) => method(id).words[lang]).join(' + '))
             .join(t(' or ', ' या ')),
       );
-      const f = x.fits[0]!;
+      const f = defined(x.fits[0]);
       lines.push(
         `${f.hits}/${f.shows} ${t('where the method shows', 'जहाँ तरीका दिखता है')}, ${f.hits}/${x.wrong} ${t('wrong answers', 'ग़लत उत्तर')}`,
         t('Sum        Right    Wrote    First method', 'सवाल       सही       लिखा       पहला तरीका'),

@@ -1,4 +1,5 @@
 import vectors from '../../tests/vectors/second-engine.json' with { type: 'json' };
+import { defined } from '../core/defined.ts';
 import {
   answerOf,
   byCode,
@@ -63,7 +64,7 @@ function agreements() {
   for (const [id, answers] of Object.entries(vectors.answers)) {
     const rules = method(id).rules;
     vectors.sums.forEach(([a, b], i) => {
-      if (answerOf(rules, [a!, b!]) === String(answers[i] ?? '')) n++;
+      if (answerOf(rules, [defined(a), defined(b)]) === String(answers[i] ?? '')) n++;
     });
   }
   return n;

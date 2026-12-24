@@ -1,5 +1,6 @@
 import * as fc from 'fast-check';
 import { expect, it } from 'vitest';
+import { defined } from '../src/core/defined.ts';
 import { answerOf, methods, methodsFor, pairs, work } from '../src/core/index.ts';
 
 it('compiles the catalogue including the published pairs', () => {
@@ -11,7 +12,7 @@ it('compiles the catalogue including the published pairs', () => {
 });
 it('shows lending through zeros and partial work', () => {
   expect(work({}, [403, 158]).steps[0]?.changes.map((c) => c.to)).toEqual([9, 3]);
-  expect(work(methods[2]!.rules, [102, 39])).toMatchObject({ answer: '3', stopped: true });
+  expect(work(defined(methods[2]).rules, [102, 39])).toMatchObject({ answer: '3', stopped: true });
 });
 it('both ways agree with arithmetic and catalogue cells are digits', () => {
   const number = fc.integer({ min: 0, max: 99999 });
@@ -26,4 +27,6 @@ it('both ways agree with arithmetic and catalogue cells are digits', () => {
   );
 });
 it('stops before a negative digit after repeated reductions', () =>
-  expect(work(methods.find((m) => m.id === 'across-top-smaller')!.rules, [60450, 19768]).stopped).toBe(true));
+  expect(
+    work(defined(methods.find((m) => m.id === 'across-top-smaller')).rules, [60450, 19768]).stopped,
+  ).toBe(true));

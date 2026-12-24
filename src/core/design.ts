@@ -1,4 +1,5 @@
 import { methods } from './catalogue.ts';
+import { defined } from './defined.ts';
 import { answerOf } from './engine.ts';
 import { borrows, hardness, pool, rng } from './pool.ts';
 import { sheet } from './sheet.ts';
@@ -25,7 +26,7 @@ function codes(sums: Sum[]) {
     const keys = new Map<string, number>();
     return Int32Array.from([rightAnswer(s), ...methods.map((m) => answerOf(m.rules, s))], (x) => {
       if (!keys.has(x)) keys.set(x, keys.size);
-      return keys.get(x)!;
+      return defined(keys.get(x));
     });
   });
 }
@@ -61,7 +62,7 @@ export function designSheet({
   const by = new Map<string, Sum[]>();
   for (const s of pool(level, rand, 7000)) {
     const k = shape(s);
-    (by.get(k) ?? by.set(k, []).get(k)!).push(s);
+    (by.get(k) ?? defined(by.set(k, []).get(k))).push(s);
   }
   const rich = [...by.entries()].filter(([, v]) => new Set(v.map((s) => s[0])).size >= 4);
   const P: Sum[] = [];
@@ -75,24 +76,24 @@ export function designSheet({
   const chosen: number[] = [],
     tops = new Set<number>();
   const gain = (s: number) => {
-    const c = T.codes[s]!;
+    const c = defined(T.codes[s]);
     let g = 0;
     for (let i = 0; i < M; i++) {
       const ci = c[i];
       for (let j = i + 1; j < M; j++)
         if (ci !== c[j]) {
-          const k = d[i * M + j]!;
-          if (k < 4) g += F[k]! * (i === 0 ? 3 : 1);
+          const k = defined(d[i * M + j]);
+          if (k < 4) g += defined(F[k]) * (i === 0 ? 3 : 1);
         }
-      if (i && ci !== c[0] && wrong[i]! < 3) g += 1.5;
+      if (i && ci !== c[0] && defined(wrong[i]) < 3) g += 1.5;
     }
     return g;
   };
   const apply = (s: number, q: number) => {
-    const c = T.codes[s]!;
+    const c = defined(T.codes[s]);
     for (let i = 0; i < M; i++) {
-      for (let j = i + 1; j < M; j++) if (c[i] !== c[j]) d[i * M + j]! += q;
-      if (i && c[i] !== c[0]) wrong[i]! += q;
+      for (let j = i + 1; j < M; j++) if (c[i] !== c[j]) d[i * M + j] = defined(d[i * M + j]) + q;
+      if (i && c[i] !== c[0]) wrong[i] = defined(wrong[i]) + q;
     }
   };
   const easy = 2,
@@ -108,7 +109,7 @@ export function designSheet({
       bg = -1;
     const f = slot(k);
     for (let s = 0; s < P.length; s++)
-      if (!tops.has(P[s]![0]) && f(P[s]!)) {
+      if (!tops.has(defined(P[s])[0]) && f(defined(P[s]))) {
         const g = gain(s);
         if (g > bg) {
           bg = g;
@@ -121,27 +122,28 @@ export function designSheet({
     const s = find(k);
     if (s < 0) throw new Error(`no candidate for slot ${k}`);
     chosen.push(s);
-    tops.add(P[s]![0]);
+    tops.add(defined(P[s])[0]);
     apply(s, 1);
   }
   for (let r = 0; r < 2; r++)
     for (let k = 0; k < n; k++) {
-      const o = chosen[k]!;
-      tops.delete(P[o]![0]);
+      const o = defined(chosen[k]);
+      tops.delete(defined(P[o])[0]);
       apply(o, -1);
       const s = find(k);
       chosen[k] = s;
-      tops.add(P[s]![0]);
+      tops.add(defined(P[s])[0]);
       apply(s, 1);
     }
-  const A = chosen.map((s) => P[s]!).sort((x, y) => hardness(x) - hardness(y));
+  const A = chosen.map((s) => defined(P[s])).sort((x, y) => hardness(x) - hardness(y));
   const p = power(A);
   const used = new Set(A.map((s) => s[0]));
-  const opts = A.map((s) => by.get(shape(s))!.filter((x) => !used.has(x[0])));
+  const opts = A.map((s) => defined(by.get(shape(s))).filter((x) => !used.has(x[0])));
+  if (opts.some((o) => !o.length)) throw new Error('No matched paper for this seed. Try the next seed.');
   let B: { sums: Sum[]; score: number } | undefined;
   for (let t = 0; t < 400; t++) {
-    const S = opts.map((o) => o[Math.floor(rand() * o.length)]!);
-    if (S.some((s) => !s) || new Set(S.map((s) => s[0])).size < n) continue;
+    const S = opts.map((o) => defined(o[Math.floor(rand() * o.length)]));
+    if (new Set(S.map((s) => s[0])).size < n) continue;
     const q = power(S);
     const sc = q.classes * 1000 - q.lt2 * 3 - q.thin * 4;
     if (!B || sc > B.score) B = { sums: S, score: sc };

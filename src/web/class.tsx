@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { defined } from '../core/defined.ts';
 import {
   type Book,
   byCode,
@@ -133,7 +134,7 @@ function Register() {
         {warning}
         <Report
           sample={mode === 'sample'}
-          book={mode === 'sample' ? sampleBook() : book!}
+          book={mode === 'sample' ? sampleBook() : defined(book)}
           close={() => view('start')}
           edit={(child) => {
             if (book) {

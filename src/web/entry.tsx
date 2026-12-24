@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { defined } from '../core/defined.ts';
 import { type Book, type Key, latin, press, rightAnswer } from '../core/index.ts';
 import { useBook } from './book.tsx';
 import { Pad } from './sums.tsx';
@@ -15,7 +16,7 @@ export function Entry({
 }) {
   const { w, n, t, lang, language } = useBook();
   const { sums, at, open, children, draft } = book;
-  const row = children[at]!,
+  const row = defined(children[at]),
     last = at === children.length - 1;
   const cols = sums.length > 15 ? 4 : sums.length > 10 ? 3 : 2;
   const [message, say] = useState('');
@@ -64,7 +65,10 @@ export function Entry({
       };
       if (/^\d$/.test(latin(e.key))) digit(Number(latin(e.key)), cell);
       else if (Object.hasOwn(arrows, e.key)) {
-        const sum = Math.min(sums.length - 1, Math.max(0, open === null ? cell : open + arrows[e.key]!));
+        const sum = Math.min(
+          sums.length - 1,
+          Math.max(0, open === null ? cell : open + defined(arrows[e.key])),
+        );
         tap({ type: 'open', sum });
         grid.current?.querySelector<HTMLButtonElement>(`[data-cell="${sum}"]`)?.focus();
       } else if (e.key === 'Backspace') tap({ type: 'erase' });

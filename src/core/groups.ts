@@ -1,5 +1,6 @@
 import { method, methodsFor, rulesFor } from './catalogue.ts';
 import { type Book, expanded } from './classbook.ts';
+import { defined } from './defined.ts';
 import { answerOf } from './engine.ts';
 import { LIVE } from './live.ts';
 import { hardness, pool, rng } from './pool.ts';
@@ -50,7 +51,7 @@ function choose(ids: string[][], digits: Digits, way: Way, used: string[]) {
     rows.forEach(({ right, pred, cost }, i) => {
       let score = -cost;
       pred.forEach((x, j) => {
-        if (x && x !== right) score += counts[j]! < 2 ? 10 : 3;
+        if (x && x !== right) score += defined(counts[j]) < 2 ? 10 : 3;
         for (let l = 0; l < j; l++) if (x !== pred[l] && !seen.has(j * ids.length + l)) score += 4;
       });
       if (score > best) {
@@ -58,10 +59,10 @@ function choose(ids: string[][], digits: Digits, way: Way, used: string[]) {
         best = score;
       }
     });
-    const { q, right, pred } = rows.splice(at, 1)[0]!;
+    const { q, right, pred } = defined(rows.splice(at, 1)[0]);
     check.push(q);
     pred.forEach((x, j) => {
-      if (x && x !== right) counts[j]!++;
+      if (x && x !== right) counts[j] = defined(counts[j]) + 1;
       for (let l = 0; l < j; l++) if (x !== pred[l]) seen.add(j * ids.length + l);
     });
   }
@@ -102,7 +103,7 @@ export function readClass(book: Book): ClassReading {
       );
       return;
     }
-    const lesson = method(r.fits[0]!.methods[0]!).lesson;
+    const lesson = method(defined(defined(r.fits[0]).methods[0])).lesson;
     let g = groups.find((x) => x.lesson === lesson);
     if (!g) {
       g = { lesson, children: [], methods: [], check: [], limited: false };
@@ -144,7 +145,7 @@ function unseen(ids: string[][], digits: Digits, used: string[], way: Way) {
   let best: { sum: Sum; expected: string; score: number } | undefined;
   for (const sum of LIVE) {
     if (String(sum[0]).length > digits || used.includes(sumText(sum))) continue;
-    const expected = answerOf(rules[0]!, sum, way);
+    const expected = answerOf(defined(rules[0]), sum, way);
     if (!expected || expected === rightAnswer(sum) || !rules.every((r) => answerOf(r, sum, way) === expected))
       continue;
     const shared = methodsFor(way).filter((m) => answerOf(m.rules, sum, way) === expected).length;
@@ -170,7 +171,7 @@ export function tomorrow(book: Book, r: ClassReading): Tomorrow[] {
     const key = JSON.stringify(ids);
     if (ids.length && !cache.has(key)) cache.set(key, unseen(ids, digits, used, book.way));
     const t = cache.get(key);
-    const sum = t?.sum ?? ordinary[i % ordinary.length]!;
+    const sum = t?.sum ?? defined(ordinary[i % ordinary.length]);
     const then = [...(g?.check ?? []), ...ordinary]
       .filter(
         (s, j, list) => sumText(s) !== sumText(sum) && list.findIndex((x) => sumText(x) === sumText(s)) === j,

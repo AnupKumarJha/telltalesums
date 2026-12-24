@@ -1,5 +1,6 @@
 import * as fc from 'fast-check';
 import { expect, it } from 'vitest';
+import { defined } from '../src/core/defined.ts';
 import {
   expanded,
   fromFile,
@@ -31,7 +32,7 @@ it('restores the dot and resumes even during a correction', () => {
   b = press(b, { type: 'open', sum: 0 });
   for (const digit of [1, 0, 0]) b = fromFile(toFile(press(b, { type: 'digit', digit })));
   expect(press(b, { type: 'next' }).children[0]?.answers[0]).toBe('right');
-  expect(expanded(b.children[0]!, b.sums)[0]).toBe('100');
+  expect(expanded(defined(b.children[0]), b.sums)[0]).toBe('100');
 });
 it('preserves a valid file across arbitrary keypad sequences', () => {
   const keys: Key[] = [

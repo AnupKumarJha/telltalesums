@@ -1,3 +1,4 @@
+import { defined } from '../core/defined.ts';
 import { answerOf, frequency, gameReader, methods, type Rules, type Turn } from '../core/index.ts';
 import { rng } from '../core/pool.ts';
 import { strangers } from '../proof/strangers.ts';
@@ -10,7 +11,7 @@ export function play(rules: Rules, omit = '', random?: () => number) {
     said = 0,
     hit = 0;
   for (let i = 1; i <= 8; i++) {
-    const sum = nextSum(t)!;
+    const sum = defined(nextSum(t));
     const a = predictNext(t, sum);
     const wrote = random
       ? String(Math.max(0, sum[0] - sum[1] + Math.round((random() - 0.5) * 40)))
@@ -37,7 +38,8 @@ export function games() {
   return {
     known: sum(known),
     byTurn: [3, 4, 6].map(
-      (turn) => known.reduce((n, g, i) => n + (g.first && g.first <= turn ? weights[i]! : 0), 0) / total,
+      (turn) =>
+        known.reduce((n, g, i) => n + (g.first && g.first <= turn ? defined(weights[i]) : 0), 0) / total,
     ),
     strangers: sum(strangers.map((m) => play(m.rules))),
     removed: sum(methods.map((m) => play(m.rules, m.id))),

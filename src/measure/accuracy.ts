@@ -1,3 +1,4 @@
+import { defined } from '../core/defined.ts';
 import {
   answerOf,
   method,
@@ -19,13 +20,13 @@ export function slip(truth: string, [a, b]: Sum, rand: () => number): string {
   if (!d.length) return truth;
   const i = Math.floor(rand() * d.length);
   if (k < 0.45) {
-    d[i] = Math.min(9, Math.max(0, d[i]! + (rand() < 0.5 ? -1 : 1)));
+    d[i] = Math.min(9, Math.max(0, defined(d[i]) + (rand() < 0.5 ? -1 : 1)));
     if (d[i] === Number(truth[i])) d[i] = d[i] === 0 ? 1 : 8;
     return String(Number(d.join('')));
   }
   if (k < 0.55 && d.length > 1) {
     const j = Math.max(1, i);
-    [d[j - 1], d[j]] = [d[j]!, d[j - 1]!];
+    [d[j - 1], d[j]] = [defined(d[j]), defined(d[j - 1])];
     const o = String(Number(d.join('')));
     return o === truth ? String(Number(truth) + 1) : o;
   }
@@ -62,7 +63,7 @@ export function measure(sheet: Sheet, runs: number) {
   const { visible, right, read } = setup(sheet);
   const random = rng(20261224);
   const noisy = (answers: string[], p: number) =>
-    sums.map((s, i) => (random() < p ? slip(right[i]!, s, random) : answers[i]!));
+    sums.map((s, i) => (random() < p ? slip(defined(right[i]), s, random) : defined(answers[i])));
   const rates = [0, 0.05, 0.1, 0.2];
   const correct: Record<number, number> = {};
   for (const p of rates) {
@@ -81,7 +82,7 @@ export function measure(sheet: Sheet, runs: number) {
       wrongLesson = 0,
       unnamed = 0;
     for (let i = 0; i < runs; i++) {
-      const { m, answers } = visible[Math.floor(random() * visible.length)]!;
+      const { m, answers } = defined(visible[Math.floor(random() * visible.length)]);
       const r = read(noisy(answers, p));
       const ids = idsOf(r);
       if (!ids.length) unnamed++;

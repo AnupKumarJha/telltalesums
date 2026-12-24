@@ -1,4 +1,5 @@
 import { type Book, newBook, stored } from './classbook.ts';
+import { defined } from './defined.ts';
 import { latin, parseAnswer } from './digits.ts';
 import { isProblem, ProblemError, problem } from './problem.ts';
 import { byCode, type Sheet } from './sheet.ts';
@@ -48,8 +49,8 @@ export function fromCsv(text: string, s: Sheet = byCode('3-10-A'), way: Way = 'r
     .split(/\r?\n/);
   const at = lines.findIndex((line) => /^\s*"?(child|क्रमांक)"?\s*[,;\t]/i.test(line));
   if (at < 0 || at > 1) invalid(1, 1);
-  const sep = lines[at]!.match(/[,;\t]/)?.[0] ?? ',';
-  const header = cells(lines[at]!, sep, at + 1);
+  const sep = defined(lines[at]).match(/[,;\t]/)?.[0] ?? ',';
+  const header = cells(defined(lines[at]), sep, at + 1);
   if (header.length !== s.count + 1 || header.slice(1).some((x, i) => x !== String(i + 1)))
     invalid(at + 1, 2);
   const rows = lines.slice(at + 1);
@@ -68,7 +69,7 @@ export function fromCsv(text: string, s: Sheet = byCode('3-10-A'), way: Way = 'r
       if (absent || /^ok$/i.test(x)) return 'right';
       const a = parseAnswer(x);
       if (isProblem(a)) invalid(row, j + 2, a.words.en, a.words.hi);
-      return stored(a, s.sums[j]!);
+      return stored(a, defined(s.sums[j]));
     });
     b.children[index] = { absent, done: true, answers };
   });

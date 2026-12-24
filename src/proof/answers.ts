@@ -1,3 +1,4 @@
+import { defined } from '../core/defined.ts';
 import { answerOf, combine, method, type Rules, readerFor, type Sum } from '../core/index.ts';
 import type { Check, Source } from './harness.ts';
 import { examples } from './published.ts';
@@ -27,7 +28,7 @@ function rule(id: string): Rules {
   if (id === 'cannot-subtract') return { first: [{ if: '', do: 'stop' }] };
   if (id === 'ones-right') return { column: [{ if: 'less !units', do: 'writeDifference' }] };
   if (id === 's-once-then-always')
-    return { ...strangers.find((m) => m.id === id)!.rules, finish: 'unitsOnly' };
+    return { ...defined(strangers.find((m) => m.id === id)).rules, finish: 'unitsOnly' };
   return strangers.find((m) => m.id === id)?.rules ?? method(id).rules;
 }
 function check(
@@ -62,7 +63,7 @@ export const catalogueChecks = examples.map(([id, a, b, expected, page, other]) 
   if (key === 's-once-then-always')
     return {
       ...check(id, v82(page), [a, b], expected, key),
-      run: () => answerOf(strangers.find((m) => m.id === key)!.rules, [a, b]),
+      run: () => answerOf(defined(strangers.find((m) => m.id === key)).rules, [a, b]),
     };
   return check(
     id,
@@ -189,7 +190,7 @@ export const body: Check[] = [
       `v82-p2-${i + 1}`,
       v82(2),
       s,
-      two[i]!,
+      defined(two[i]),
       pair,
       other,
       other
@@ -206,11 +207,23 @@ export const body: Check[] = [
       [315, 117],
     ] as Sum[]
   ).map((s, i) =>
-    check(`v82-p4-${i + 1}`, v82(4), s, ['267', '167', '98', '198'][i]!, i ? 'across-zero' : 'stops-at-zero'),
+    check(
+      `v82-p4-${i + 1}`,
+      v82(4),
+      s,
+      defined(['267', '167', '98', '198'][i]),
+      i ? 'across-zero' : 'stops-at-zero',
+    ),
   ),
   ...[a, b].flatMap((answers, j) =>
     p5.map((s, i) =>
-      check(`v82-p5${j ? 'b' : 'a'}-${i + 1}`, v82(5), s, answers[i]!, j ? 'across-zero' : 'stops-at-zero'),
+      check(
+        `v82-p5${j ? 'b' : 'a'}-${i + 1}`,
+        v82(5),
+        s,
+        defined(answers[i]),
+        j ? 'across-zero' : 'stops-at-zero',
+      ),
     ),
   ),
   row('a', a, 'stops-at-zero 6/6'),

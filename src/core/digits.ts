@@ -1,9 +1,10 @@
+import { defined } from './defined.ts';
 import { type Problem, ProblemError, problem } from './problem.ts';
 import type { Answer, Numerals, Sum } from './types.ts';
 export const latin = (s: string) =>
   s.replace(/[०-९０-９]/g, (d) => String(d.charCodeAt(0) - (d >= '０' ? 65296 : 2406)));
 export const toNumerals = (s: string, n: Numerals) =>
-  n === 'latin' ? latin(s) : latin(s).replace(/\d/g, (d) => '०१२३४५६७८९'[+d]!);
+  n === 'latin' ? latin(s) : latin(s).replace(/\d/g, (d) => defined('०१२३४५६७८९'[+d]));
 export function parseAnswer(text: string): Answer | Problem {
   const a = latin(text).replace(/\s/g, '');
   if (!a) return null;

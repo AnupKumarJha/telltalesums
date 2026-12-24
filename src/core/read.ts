@@ -1,4 +1,5 @@
 import { methodsFor, pairs, rulesFor } from './catalogue.ts';
+import { defined } from './defined.ts';
 import { parseAnswer } from './digits.ts';
 import { answerOf } from './engine.ts';
 import { isProblem, ProblemError, problem } from './problem.ts';
@@ -104,7 +105,7 @@ export function prepare(sums: readonly Sum[], way: Way = 'regrouping') {
     const evidence = sums.map((sum, i) => {
       const wrote = answers[i] || null,
         expected = trail?.[i] ?? null;
-      return { sum, right: right[i]!, wrote, expected, agrees: wrote !== null && expected === wrote };
+      return { sum, right: defined(right[i]), wrote, expected, agrees: wrote !== null && expected === wrote };
     });
     return {
       verdict,

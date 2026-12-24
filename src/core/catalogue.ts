@@ -1,5 +1,6 @@
 import data from '../../data/catalogue.json' with { type: 'json' };
 import observed from '../../data/observed-1982.json' with { type: 'json' };
+import { defined } from './defined.ts';
 import { ProblemError, problem } from './problem.ts';
 import { combine, compile, type Rules } from './rules.ts';
 import type { Lang, Way } from './types.ts';
@@ -30,19 +31,21 @@ export const pairs = observations
 function distance(a: string, b: string) {
   let row = Array.from({ length: b.length + 1 }, (_, i) => i);
   for (const x of a) {
-    const next = [row[0]! + 1];
+    const next = [defined(row[0]) + 1];
     for (let i = 0; i < b.length; i++)
-      next.push(Math.min(row[i + 1]! + 1, next[i]! + 1, row[i]! + Number(x !== b[i])));
+      next.push(
+        Math.min(defined(row[i + 1]) + 1, defined(next[i]) + 1, defined(row[i]) + Number(x !== b[i])),
+      );
     row = next;
   }
-  return row[b.length]!;
+  return defined(row[b.length]);
 }
 export function method(id: string): Method {
   const found = byId.get(id);
   if (found) return found;
-  const near = methods
-    .map((m) => ({ id: m.id, d: distance(id.slice(0, 80), m.id) }))
-    .sort((a, b) => a.d - b.d)[0]!.id;
+  const near = defined(
+    methods.map((m) => ({ id: m.id, d: distance(id.slice(0, 80), m.id) })).sort((a, b) => a.d - b.d)[0],
+  ).id;
   throw new ProblemError(
     problem(
       'method',
@@ -52,7 +55,7 @@ export function method(id: string): Method {
   );
 }
 export function rulesFor(ids: string[]) {
-  return ids.length === 1 ? method(ids[0]!).rules : combine(...ids.map((i) => method(i).rules));
+  return ids.length === 1 ? method(defined(ids[0])).rules : combine(...ids.map((i) => method(i).rules));
 }
 export function frequency(m: Method) {
   const seen = m.sources.find((s) => s.report === 'vanlehn-1982')?.seen;

@@ -1,5 +1,6 @@
 import { type ComponentChildren, type ComponentType, createContext, render } from 'preact';
 import { useContext, useState } from 'preact/hooks';
+import { defined } from '../core/defined.ts';
 import { type Lang, type Numerals, toNumerals, type Way } from '../core/index.ts';
 import { hindiNote, words } from './words.ts';
 import './paper.css';
@@ -48,7 +49,7 @@ function settings() {
   };
 }
 const Context = createContext<ReturnType<typeof settings> | null>(null);
-export const useBook = () => useContext(Context)!;
+export const useBook = () => defined(useContext(Context));
 export function NumberStyle() {
   const { w, nums, numerals } = useBook();
   return (
@@ -138,7 +139,7 @@ export function mount(Page: ComponentType) {
       </Context.Provider>
     );
   }
-  render(<App />, document.getElementById('app')!);
+  render(<App />, defined(document.getElementById('app')));
 }
 export function PrintButton({ children, mode }: { children: ComponentChildren; mode: string }) {
   return (

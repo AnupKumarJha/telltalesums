@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
+import { defined } from '../core/defined.ts';
 import {
   answerOf,
   type Book,
@@ -134,11 +135,15 @@ export function Report({
           )}
         </div>
         <Caution />
-        {r.absent.includes(roll) ? <p>{w('absent')}</p> : <Evidence r={r.readings[roll - 1]!} book={book} />}
+        {r.absent.includes(roll) ? (
+          <p>{w('absent')}</p>
+        ) : (
+          <Evidence r={defined(r.readings[roll - 1])} book={book} />
+        )}
         <h2>{w('tomorrow')}</h2>
         <p>
-          {n(rows[roll - 1]!.sum.join(' − '))} · {t('If unchanged', 'तरीका वही रहा तो')}{' '}
-          {n(rows[roll - 1]!.expected ?? '–')}
+          {n(defined(rows[roll - 1]).sum.join(' − '))} · {t('If unchanged', 'तरीका वही रहा तो')}{' '}
+          {n(defined(rows[roll - 1]).expected ?? '–')}
         </p>
       </>
     );
@@ -211,13 +216,14 @@ export function Report({
           <div class="print compact">
             {r.groups.map((g, i) => (
               <div key={g.lesson}>
-                {n(i + 1)}. {lessons.find((l) => l.id === g.lesson)![lang].title} · {n(g.children.join(', '))}
+                {n(i + 1)}. {defined(lessons.find((l) => l.id === g.lesson))[lang].title} ·{' '}
+                {n(g.children.join(', '))}
               </div>
             ))}
           </div>
           <div class="teaching">
             {r.groups.map((g, index) => {
-              const l = lessons.find((l) => l.id === g.lesson)![lang];
+              const l = defined(lessons.find((l) => l.id === g.lesson))[lang];
               return (
                 <section key={g.lesson} class="lesson">
                   <h2>
@@ -228,10 +234,10 @@ export function Report({
                     const sum =
                       book.sums.find((s, i) =>
                         children.some((child) => {
-                          const e = r.readings[child - 1]!.evidence[i]!;
+                          const e = defined(defined(r.readings[child - 1]).evidence[i]);
                           return e.wrote !== e.right && e.wrote === answerOf(rules, s, book.way);
                         }),
-                      ) ?? g.check[0]!;
+                      ) ?? defined(g.check[0]);
                     return (
                       <div key={ids.join()}>
                         <p>
@@ -241,7 +247,9 @@ export function Report({
                           {buttons(children)}
                           <span class="print">{n(children.join(', '))}</span>
                         </div>
-                        {children.some((i) => r.readings[i - 1]!.fits.length > 1) && <p>{w('tie')}</p>}
+                        {children.some((i) => defined(r.readings[i - 1]).fits.length > 1) && (
+                          <p>{w('tie')}</p>
+                        )}
                         <Picture sum={sum} rules={rules} way={book.way} />
                       </div>
                     );
@@ -308,7 +316,7 @@ export function Report({
                 </thead>
                 <tbody>
                   {book.children.map((row, i) => {
-                    const reading = r.readings[i]!;
+                    const reading = defined(r.readings[i]);
                     const label = row.absent
                       ? 'A'
                       : reading.fits.length
@@ -323,7 +331,7 @@ export function Report({
                           <span class="print">{n(i + 1)}</span>
                         </th>
                         {row.answers.map((x, j) => (
-                          <td key={book.sums[j]!.join()}>
+                          <td key={defined(book.sums[j]).join()}>
                             {row.absent ? (
                               'A'
                             ) : x === 'right' ? (

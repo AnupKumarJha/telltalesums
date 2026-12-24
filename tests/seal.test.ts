@@ -1,4 +1,5 @@
 import { expect, it } from 'vitest';
+import { defined } from '../src/core/defined.ts';
 import { deal, fifth, opening, sealOf } from '../src/core/index.ts';
 
 it('returns an immutable prediction with its seal before accepting input', () => {
@@ -7,5 +8,5 @@ it('returns an immutable prediction with its seal before accepting input', () =>
   );
   const t = deal(opening, 'abcdef');
   expect(Object.isFrozen(t)).toBe(true);
-  expect(t.seal).toBe(sealOf(t.sum, t.prediction!, 'abcdef'));
+  expect(t.seal).toBe(sealOf(t.sum, defined(t.prediction), 'abcdef'));
 });

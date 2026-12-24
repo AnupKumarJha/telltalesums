@@ -1,4 +1,5 @@
 import sample from '../../data/sample-class.json' with { type: 'json' };
+import { defined } from './defined.ts';
 import { checkSums } from './digits.ts';
 import { ProblemError, problem } from './problem.ts';
 import { byCode } from './sheet.ts';
@@ -56,14 +57,14 @@ export function newBook(sums: Sum[], children: number, o: { code?: string | null
 }
 export const stored = (answer: Answer, s: Sum) => (answer === rightAnswer(s) ? 'right' : answer);
 export const expanded = (row: ChildRow, sums: Sum[]) =>
-  row.answers.map((x, i) => (row.absent ? null : x === 'right' ? rightAnswer(sums[i]!) : x));
+  row.answers.map((x, i) => (row.absent ? null : x === 'right' ? rightAnswer(defined(sums[i])) : x));
 export function press(book: Book, key: Key): Book {
   const { at, open, draft, children, sums } = book;
   if (key.type === 'digit') {
     if (!validIndex(key.digit, 10) || draft.length >= 6 || open === null) return book;
     return { ...book, draft: draft + key.digit };
   }
-  const row = { ...children[at]!, answers: children[at]!.answers.slice() };
+  const row = { ...defined(children[at]), answers: defined(children[at]).answers.slice() };
   const next = { ...book, children: children.slice(), open: null as number | null, draft: '' };
   next.children[at] = row;
   if (key.type === 'erase') {
@@ -71,7 +72,7 @@ export function press(book: Book, key: Key): Book {
     if (!draft) row.answers[open] = 'right';
     return { ...next, open, draft: draft.slice(0, -1) };
   }
-  if (open !== null && draft) row.answers[open] = stored(String(Number(draft)), sums[open]!);
+  if (open !== null && draft) row.answers[open] = stored(String(Number(draft)), defined(sums[open]));
   switch (key.type) {
     case 'open':
       if (validIndex(key.sum, sums.length)) {
@@ -151,7 +152,7 @@ export function sampleBook() {
   b.children = sample.children.map((row) => ({
     done: true,
     absent: row.every((x) => x === null),
-    answers: row.map((x, i) => stored(x, b.sums[i]!)),
+    answers: row.map((x, i) => stored(x, defined(b.sums[i]))),
   }));
   return b;
 }
@@ -166,7 +167,7 @@ export function tapsNeeded(book: Book) {
     if (row.absent) tap({ type: 'absent' });
     else
       row.answers.forEach((a, sum) => {
-        if (a === 'right' || a === rightAnswer(book.sums[sum]!)) return;
+        if (a === 'right' || a === rightAnswer(defined(book.sums[sum]))) return;
         tap({ type: 'open', sum });
         if (a === null) tap({ type: 'empty' });
         else for (const d of a) tap({ type: 'digit', digit: Number(d) });
