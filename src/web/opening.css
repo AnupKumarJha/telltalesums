@@ -1,0 +1,104 @@
+.opening h1 {
+  max-width: 32ch;
+}
+.exercises {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: 32px clamp(36px, 6vw, 80px);
+  margin: 32px 0;
+}
+.fifth {
+  display: flex;
+  gap: 0 56px;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+.say {
+  width: min(100%, 38ch);
+}
+.say > .primary {
+  margin-top: 32px;
+  padding: 11px 20px;
+}
+.paths {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: max-content auto;
+  gap: 0 24px;
+  align-items: baseline;
+}
+.paths a {
+  min-height: 44px;
+  font-weight: 700;
+}
+.choices {
+  max-width: 720px;
+  margin: 24px 0;
+}
+.choices button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  padding: 16px 8px;
+  gap: 8px;
+  justify-content: space-between;
+  text-align: left;
+  font-weight: 400;
+  background: var(--page);
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+.choices b {
+  white-space: nowrap;
+}
+.game {
+  margin-top: 32px;
+}
+.game input {
+  width: 100%;
+  margin: 12px 0;
+  text-align: right;
+  font:
+    24px K,
+    sans-serif;
+  color: var(--pencil);
+}
+.game .pad {
+  margin-bottom: 12px;
+}
+@media (max-width: 759px) {
+  .exercises {
+    grid-template-columns: repeat(2, max-content);
+    gap: 0 clamp(12px, 5vw, 32px);
+    margin: 24px 0 0;
+  }
+  .fifth {
+    display: block;
+  }
+  .fifth .big {
+    margin-bottom: 0;
+  }
+  .fifth .big.up,
+  .up .fifth .big {
+    margin-bottom: 96px;
+  }
+  .choices button {
+    flex-wrap: wrap;
+  }
+  .paths {
+    display: block;
+  }
+  .paths a {
+    display: block;
+    margin-top: 16px;
+  }
+  .game .big:not(:has(button)) {
+    height: 112px;
+  }
+}
+@media (max-width: 343px) {
+  .exercises {
+    margin-left: -24px;
+    gap: 0 8px;
+  }
+}
