@@ -45,6 +45,9 @@
     "prepare": "node scripts/build-lib.mjs --quiet"
   },
   "dependencies": {
+    "@fontsource/kalam": "^5.3.1",
+    "@fontsource/martel-sans": "^5.3.1",
+    "@noble/hashes": "^2.0.1",
     "preact": "^11.3.0"
   },
   "devDependencies": {
