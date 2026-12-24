@@ -8,4 +8,5 @@ const bytes = files
   .filter((name) => name.endsWith('.js'))
   .reduce((n, name) => n + gzipSync(readFileSync(join('dist', name))).length, 0);
 console.log(`All JavaScript including service worker, gzip · ${bytes} bytes`);
-if (bytes >= 60_000) throw new Error('JavaScript reached the 60 kB budget.');
+// Raised from 60 kB on 25 December 2026, to say on the first screen who the tool is for and to explain the keys.
+if (bytes >= 61_000) throw new Error('JavaScript reached the 61 kB budget.');

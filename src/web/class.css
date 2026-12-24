@@ -104,6 +104,11 @@ body:has(.entry) :is(header, footer) {
     display: none;
   }
 }
+@media (hover: none) {
+  .entry .keys {
+    display: none;
+  }
+}
 .report table {
   border-collapse: collapse;
   line-height: 24px;

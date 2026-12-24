@@ -7,6 +7,7 @@ import {
   type Key,
   newBook,
   press,
+  pressOn,
   readClass,
   sampleBook,
   tapsNeeded,
@@ -53,4 +54,16 @@ it('preserves a valid file across arbitrary keypad sequences', () => {
       expect(fromFile(toFile(b))).toEqual(b);
     }),
   );
+});
+it('puts a digit on the sum it was typed on and keeps the one before', () => {
+  let b = newBook(sample.sums, 2);
+  for (const [sum, digits] of [
+    [0, '125'],
+    [1, '913'],
+  ] as const)
+    for (const d of digits) b = pressOn(b, sum, { type: 'digit', digit: Number(d) });
+  expect(b.open).toBe(1);
+  b = press(b, { type: 'next' });
+  expect(b.children[0]?.answers.slice(0, 3)).toEqual(['125', '913', 'right']);
+  expect(b.at).toBe(1);
 });

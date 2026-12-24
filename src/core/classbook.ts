@@ -99,6 +99,9 @@ export function press(book: Book, key: Key): Book {
   }
   return next;
 }
+/** Press a key on one particular sum. Opening it first keeps what was typed on another. */
+export const pressOn = (book: Book, sum: number, key: Key) =>
+  press(book.open === sum ? book : press(book, { type: 'open', sum }), key);
 export const toFile = (book: Book) => JSON.stringify(book);
 export function fromFile(text: string): Book {
   if (text.length > 100000) return damaged();

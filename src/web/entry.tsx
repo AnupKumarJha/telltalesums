@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { defined } from '../core/defined.ts';
-import { type Book, type Key, latin, press, rightAnswer } from '../core/index.ts';
+import { type Book, type Key, latin, press, pressOn, rightAnswer } from '../core/index.ts';
 import { useBook } from './book.tsx';
 import { Pad } from './sums.tsx';
 export function Entry({
@@ -21,13 +21,13 @@ export function Entry({
   const cols = sums.length > 15 ? 4 : sums.length > 10 ? 3 : 2;
   const [message, say] = useState('');
   const grid = useRef<HTMLDivElement>(null);
-  function tap(key: Key) {
+  function tap(key: Key, cell = open) {
     say('');
-    if (key.type === 'digit' && draft.length === 6) {
+    if (key.type === 'digit' && cell === open && draft.length === 6) {
       say(t('Use at most six digits.', 'छह अंक तक लिखिए।'));
       return;
     }
-    const b = press(book, key);
+    const b = cell === null ? press(book, key) : pressOn(book, cell, key);
     if (key.type === 'next') grid.current?.focus();
     if (key.type === 'next' && children.every((c) => c.done)) {
       update(b);
@@ -43,11 +43,8 @@ export function Entry({
       }
     } else update(b);
   }
-  function digit(d: number, cell = open ?? 0) {
-    if (open === null) {
-      update(press(press(book, { type: 'open', sum: cell }), { type: 'digit', digit: d }));
-    } else tap({ type: 'digit', digit: d });
-  }
+  const focus = (sum: number | null) =>
+    grid.current?.querySelector<HTMLButtonElement>(`[data-cell="${sum}"]`)?.focus({ preventScroll: true });
   useLayoutEffect(() => {
     grid.current?.focus();
     window.scrollTo(0, 0);
@@ -56,25 +53,24 @@ export function Entry({
     const key = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement;
-      const cell = Number(target.dataset.cell ?? open ?? 0);
+      // A key belongs to the sum that has the focus. The open sum gets it only when none has.
+      // Focus alone does not open a sum, or the way to “Left empty” would open every sum it passes.
+      const on = target.dataset.cell === undefined ? open : Number(target.dataset.cell);
       const arrows: Record<string, number> = {
         ArrowRight: 1,
         ArrowLeft: -1,
         ArrowUp: -cols,
         ArrowDown: cols,
       };
-      if (/^\d$/.test(latin(e.key))) digit(Number(latin(e.key)), cell);
+      if (/^\d$/.test(latin(e.key))) tap({ type: 'digit', digit: Number(latin(e.key)) }, on ?? 0);
       else if (Object.hasOwn(arrows, e.key)) {
-        const sum = Math.min(
-          sums.length - 1,
-          Math.max(0, open === null ? cell : open + defined(arrows[e.key])),
-        );
+        const sum = Math.min(sums.length - 1, Math.max(0, on === null ? 0 : on + defined(arrows[e.key])));
         tap({ type: 'open', sum });
-        grid.current?.querySelector<HTMLButtonElement>(`[data-cell="${sum}"]`)?.focus();
-      } else if (e.key === 'Backspace') tap({ type: 'erase' });
+        focus(sum);
+      } else if (e.key === 'Backspace') tap({ type: 'erase' }, on);
       else if (
         e.key === 'Enter' &&
-        (target.tagName !== 'BUTTON' || (target.dataset.cell !== undefined && open !== null))
+        (target.tagName !== 'BUTTON' || (target.dataset.cell !== undefined && on === open))
       )
         tap({ type: 'next' });
       else if (e.key === 'Escape') pause();
@@ -129,9 +125,21 @@ export function Entry({
         })}
       </div>
       <div class="keyarea">
-        <Pad digit={(d) => digit(d)} erase={() => tap({ type: 'erase' })} disabled={open === null} />
+        <Pad
+          digit={(d) => tap({ type: 'digit', digit: d })}
+          erase={() => tap({ type: 'erase' })}
+          disabled={open === null}
+        />
         <div>
-          <button type="button" disabled={open === null} onClick={() => tap({ type: 'empty' })}>
+          <button
+            type="button"
+            disabled={open === null}
+            onClick={() => {
+              tap({ type: 'empty' });
+              // This button is about to be disabled, which would drop the focus and send the next digit to sum 1.
+              focus(open);
+            }}
+          >
             {w('empty')}
           </button>
           <button type="button" class="primary" onClick={() => tap({ type: 'next' })}>
@@ -152,6 +160,12 @@ export function Entry({
         {t(
           'Tap a sum to replace its answer. Erase again to restore the dot.',
           'उत्तर बदलने के लिए सवाल छुइए। बिंदु वापस लाने के लिए फिर मिटाइए।',
+        )}
+      </p>
+      <p class="note keys">
+        {t(
+          'On a keyboard, arrows or Tab choose a sum, digits fill it and Enter goes to the next child.',
+          'कीबोर्ड पर तीर या Tab से सवाल चुनिए, अंक लिखिए और Enter से अगले बच्चे पर जाइए।',
         )}
       </p>
     </div>
