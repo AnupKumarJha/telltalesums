@@ -1,8 +1,7 @@
 import { defined } from '../core/defined.ts';
 import { answerOf, combine, method, type Rules, readerFor, type Sum } from '../core/index.ts';
 import type { Check, Source } from './harness.ts';
-import { examples } from './published.ts';
-import { strangers } from './strangers.ts';
+import { examples, strangers } from './reference.ts';
 export const v82 = (page: string | number): Source => ({
   title: 'VanLehn (1982)',
   where: `p. ${page}`,

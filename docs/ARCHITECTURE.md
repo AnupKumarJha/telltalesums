@@ -8,3 +8,9 @@ The public API is [src/core/index.ts](../src/core/index.ts). No browser, filesys
 4. [Entry](../src/core/classbook.ts) uses a pure key reducer. Right is the default, null is blank and absence is separate. The book contains sums, the borrowing choice, entry flags and answers including an unfinished cell. It stores no inferences. [Groups](../src/core/groups.ts) recomputes readings, groups by the leading lesson and chooses follow-up sums. Tied explanations must agree before a prediction is printed.
 5. [Game](../src/core/live.ts) receives previous answers, never the selected procedure. An unseen sum is chosen for consensus or for information gain. A synchronous [SHA-256 seal](../src/core/seal.ts) uses the supplied salt, sum and prediction before input is enabled. This is a reproducible classroom demonstration. A visitor who controls the browser can change the program.
 6. The CLI and multi-page Preact site import these functions. The proof harness is shared with tests. A build script caches local files for offline use. A source link leaves the site when followed. No class information is attached.
+
+## Offline build
+
+The build embeds the Proof reference tables and bilingual notes as non-executable JSON in that page. This removes a second set of answer examples from the program. All checks still execute in the browser. The browser catalogue keeps rules, examples, lesson text, frequencies and page references. Methods offers the full unabridged catalogue as a separate download. The Node library uses the original data files. The site build measures every compressed script including its service worker with [the size check](../scripts/size.mjs).
+
+For browser checks, serve the built site at the root of a local web server with clean URLs. With Chrome installed, run `node scripts/class-check.mjs URL` and `node scripts/print-check.mjs URL`. The latter takes an optional existing directory for PDF output.

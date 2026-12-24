@@ -1,4 +1,3 @@
-import vectors from '../../tests/vectors/second-engine.json' with { type: 'json' };
 import { defined } from '../core/defined.ts';
 import {
   answerOf,
@@ -20,6 +19,7 @@ import { rng } from '../core/pool.ts';
 import { play } from '../measure/game.ts';
 import { bbn, body, catalogueChecks, indian, v82 } from './answers.ts';
 import type { Check, Group, Source } from './harness.ts';
+import { vectors } from './reference.ts';
 
 const repo = 'https://github.com/AnupKumarJha/telltalesums/blob/main/';
 const local = (where: string): Source => ({ title: 'Telltale Sums', url: repo + where, where });

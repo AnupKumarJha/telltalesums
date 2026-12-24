@@ -1,10 +1,12 @@
 import { expect, it } from 'vitest';
 import { lessons, methods } from '../src/core/index.ts';
+import { notes } from '../src/proof/reference.ts';
 import { words } from '../src/web/words.ts';
 
 it('keeps bilingual wording about the work', () => {
   for (const pair of [
     ...Object.values(words),
+    ...Object.values(notes),
     ...methods.map((m) => m.words),
     ...lessons.flatMap((l) => [
       { en: l.en.title, hi: l.hi.title },

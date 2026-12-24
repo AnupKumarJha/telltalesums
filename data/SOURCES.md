@@ -20,6 +20,8 @@ The proof [transcription](../src/proof/published.ts) uses printed page numbers. 
 
 [sheets.json](sheets.json) is reproducible with `node scripts/make-sheets.ts` on Node 24. [accuracy.json](accuracy.json) is the CLI's `check --json` output. [sample-class.json](sample-class.json) is invented with seed 35. The second engine is our independently written Python implementation. Its frozen outputs come from `python3 -I research/second-engine/freeze.py`.
 
+[Proof notes](proof-text.json) are our own bilingual explanation of the simulations and published comparisons. Their figures are documented in [Validation](../docs/VALIDATION.md).
+
 No code, translations or data from MalruleLib (non-commercial) or Malrule-Diagnose (no licence found) were used.
 
 ## Packaged software

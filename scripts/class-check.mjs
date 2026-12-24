@@ -31,6 +31,22 @@ try {
     }
     throw Error(`Could not reach ${selector}`);
   };
+  await go('/proof');
+  const totals = { total: 286, match: 272, differs: 14, fail: 0 };
+  const checkProof = async () => {
+    await p.waitForFunction(() => document.documentElement.dataset.proof);
+    assert.deepEqual(JSON.parse(await p.locator('html').getAttribute('data-proof')), totals);
+    assert.equal(await p.locator('.proof tbody tr').count(), 22);
+  };
+  await checkProof();
+  await btn('Run again').click();
+  await checkProof();
+  await p.locator('.language').click();
+  await p.reload();
+  await checkProof();
+  assert.equal(await p.locator('html').getAttribute('lang'), 'hi');
+  await p.evaluate(() => localStorage.clear());
+  console.log('Browser Proof and rerun in English and Hindi agree with all published totals');
   await go('/');
   await tabTo('.flap');
   await key('Enter');
