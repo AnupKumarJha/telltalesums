@@ -92,7 +92,7 @@ export const opening: Turn[] = [
 export const fifth: Sum = [621, 357];
 // The same small answer table is shared between turns, built lazily.
 const table = new Map<string, Map<Method, string>>();
-function prediction(m: Method, s: Sum) {
+export function prediction(m: Method, s: Sum) {
   const key = sumText(s);
   if (!table.has(key) && LIVE.some((q) => sumText(q) === key))
     table.set(key, new Map(methods.map((x) => [x, answerOf(x.rules, s)])));
@@ -123,8 +123,9 @@ export function gameReader(list: readonly Method[]) {
     const [a] = answers;
     return answers.size === 1 && a && a !== rightAnswer(sum) ? a : null;
   }
-  function nextSum(turns: readonly Turn[]): Sum | null {
+  function nextSum(turns: readonly Turn[], skipped: readonly Sum[] = []): Sum | null {
     const used = new Set(turns.map((t) => sumText(t.sum)));
+    for (const q of skipped) used.add(sumText(q));
     const left = LIVE.filter((s) => s[0] < 1000 && !used.has(sumText(s)));
     if (turns.length < 2) return left[0] ?? null;
     const alive = survivors(turns);

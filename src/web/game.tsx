@@ -1,5 +1,14 @@
 import { useState } from 'preact/hooks';
-import { answerOf, deal, method, parseAnswer, readerFor, sumText, type Turn } from '../core/index.ts';
+import {
+  answerOf,
+  deal,
+  method,
+  parseAnswer,
+  readerFor,
+  type Sum,
+  sumText,
+  type Turn,
+} from '../core/index.ts';
 import { useBook } from './book.tsx';
 import { Pad, Squares } from './sums.tsx';
 
@@ -11,17 +20,18 @@ const options = [
   'zero-take-n-is-n',
   'quit-at-blank',
 ];
-function fresh(turns: Turn[]) {
+function fresh(turns: Turn[], skipped: Sum[] = []) {
   const salt = Array.from(crypto.getRandomValues(new Uint8Array(3)), (x) =>
     x.toString(16).padStart(2, '0'),
   ).join('');
-  return deal(turns, salt);
+  return deal(turns, salt, skipped);
 }
 export function Game({ close }: { close: () => void }) {
   const { t, n, w, lang } = useBook();
   const [choice, pick] = useState<string | null>(null);
   const [turns, record] = useState<Turn[]>([]);
   const [card, set] = useState(() => fresh([]));
+  const [skipped, skip] = useState<Sum[]>([]);
   const [input, type] = useState('');
   const [result, finish] = useState<string | null>(null);
   const [hits, hit] = useState(0),
@@ -30,6 +40,7 @@ export function Game({ close }: { close: () => void }) {
   const reset = () => {
     pick(null);
     record([]);
+    skip([]);
     set(fresh([]));
     type('');
     finish(null);
@@ -69,12 +80,12 @@ export function Game({ close }: { close: () => void }) {
   }
   const exposed = result !== null;
   const looked = result === '';
-  const last = turns.length >= 8;
+  const last = turns.length + skipped.length >= 8;
   const reading = readerFor(turns.map((x) => x.sum)).read(turns.map((x) => x.wrote));
   return (
     <>
       <h1>
-        {w('play')} · {n(turns.length + (exposed && !looked ? 0 : 1))} / {n(8)}
+        {w('play')} · {n(turns.length + skipped.length + (exposed ? 0 : 1))} / {n(8)}
       </h1>
       {choice && <p>{n(method(choice).words[lang])}</p>}
       <div class="fifth game">
@@ -91,7 +102,10 @@ export function Game({ close }: { close: () => void }) {
                     t('Written before you answered. Seal ', 'आपके उत्तर से पहले लिखा गया। मुहर ') +
                     seal?.slice(0, 8),
                   toggle: () => {
-                    if (!exposed) finish('');
+                    if (!exposed) {
+                      skip([...skipped, sum]);
+                      finish('');
+                    }
                   },
                 }
               : undefined
@@ -166,7 +180,7 @@ export function Game({ close }: { close: () => void }) {
                   class="primary space"
                   type="button"
                   onClick={() => {
-                    set(fresh(turns));
+                    set(fresh(turns, skipped));
                     type('');
                     finish(null);
                   }}
@@ -193,7 +207,7 @@ export function Game({ close }: { close: () => void }) {
           )}
         </div>
       </div>
-      {last && !total && (
+      {last && !total && !skipped.length && (
         <p>
           {t(
             'We see no clear pattern in these eight answers. Your way may be missing from our list.',

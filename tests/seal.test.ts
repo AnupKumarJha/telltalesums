@@ -10,3 +10,10 @@ it('returns an immutable prediction with its seal before accepting input', () =>
   expect(Object.isFrozen(t)).toBe(true);
   expect(t.seal).toBe(sealOf(t.sum, defined(t.prediction), 'abcdef'));
 });
+
+it('sets a fresh question after a peek without using it as evidence', () => {
+  const first = deal(opening, 'abcdef');
+  const next = deal(opening, 'ghijkl', [first.sum]);
+  expect(next.sum).not.toEqual(first.sum);
+  expect(deal(opening, 'abcdef')).toEqual(first);
+});
