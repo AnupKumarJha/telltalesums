@@ -1,0 +1,71 @@
+import { type Problem, ProblemError, problem } from './problem.ts';
+import type { Answer, Numerals, Sum } from './types.ts';
+export const latin = (s: string) =>
+  s.replace(/[०-९０-９]/g, (d) => String(d.charCodeAt(0) - (d >= '０' ? 65296 : 2406)));
+export const toNumerals = (s: string, n: Numerals) =>
+  n === 'latin' ? latin(s) : latin(s).replace(/\d/g, (d) => '०१२३४५६७८९'[+d]!);
+export function parseAnswer(text: string): Answer | Problem {
+  const a = latin(text).replace(/\s/g, '');
+  if (!a) return null;
+  if (/\D/.test(a))
+    return problem(
+      'digits',
+      'Use digits only. For an empty answer choose Left empty.',
+      'सिर्फ़ अंक लिखिए। ख़ाली उत्तर के लिए “ख़ाली छोड़ा” चुनिए।',
+    );
+  if (a.length > 6) return problem('long', 'Use at most six digits.', 'छह अंक तक लिखिए।');
+  return String(Number(a));
+}
+export function checkSums(sums: readonly Sum[]): Problem[] {
+  const issues: Problem[] = [];
+  const seen = new Set<string>();
+  if (sums.length < 5 || sums.length > 20)
+    issues.push(problem('count', 'Use 5 to 20 different sums.', '5 से 20 अलग-अलग सवाल दीजिए।'));
+  for (const pair of sums) {
+    if (
+      !Array.isArray(pair) ||
+      pair.length !== 2 ||
+      !pair.every((n) => Number.isInteger(n) && n >= 0 && n <= 99999)
+    ) {
+      issues.push(
+        problem('range', 'Use whole numbers from 0 to 99,999.', '0 से 99999 तक की पूर्ण संख्याएँ लीजिए।'),
+      );
+      continue;
+    }
+    const [a, b] = pair;
+    const key = pair.join(' − ');
+    if (b > a)
+      issues.push(
+        problem('bottom-larger', `Put the larger number on top in ${key}.`, `${key} में बड़ी संख्या ऊपर रखिए।`),
+      );
+    if (seen.has(key))
+      issues.push(
+        problem('repeat', `Replace the repeated sum ${key}.`, `${key} दो बार है। एक की जगह दूसरा सवाल दीजिए।`),
+      );
+    seen.add(key);
+  }
+  return issues;
+}
+export function parseSums(text: string, single = false): Sum[] {
+  const sums = latin(text)
+    .trim()
+    .split(/[,;\n]/)
+    .filter((s) => s.trim())
+    .map((part): Sum => {
+      const match = part.match(/^\s*(\d+)\s*[-−–]\s*(\d+)\s*$/);
+      if (!match)
+        throw new ProblemError(
+          problem(
+            'format',
+            'Write each sum like 253-118, one per line.',
+            'हर पंक्ति में एक सवाल ऐसे लिखिए 253-118।',
+          ),
+        );
+      return [Number(match[1]), Number(match[2])];
+    });
+  const issue = checkSums(sums).find((i) => !(single && sums.length === 1 && i.code === 'count'));
+  if (issue) throw new ProblemError(issue);
+  if (single && sums.length !== 1)
+    throw new ProblemError(problem('single', 'Enter one sum.', 'एक सवाल लिखिए।'));
+  return sums;
+}

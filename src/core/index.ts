@@ -4,3 +4,7 @@ export * from './problem.ts';
 export * from './rules.ts';
 export * from './types.ts';
 export const version = '0.1.0';
+export * from './design.ts';
+export * from './digits.ts';
+export * from './read.ts';
+export * from './sheet.ts';
