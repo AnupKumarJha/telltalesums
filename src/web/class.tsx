@@ -84,7 +84,7 @@ function Register() {
   function download(csv = false) {
     if (!book) return;
     const a = document.createElement('a');
-    const content = csv ? toCsv(press(book, { type: 'close' })) : toFile(book);
+    const content = csv ? toCsv(press(book, { type: 'close' }), lang) : toFile(book);
     a.href = URL.createObjectURL(new Blob([content], { type: csv ? 'text/csv' : 'application/json' }));
     a.download = `class-${book.code?.replace('-', 'x') ?? 'exercise'}.${csv ? 'csv' : 'json'}`;
     a.click();

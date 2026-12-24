@@ -4,8 +4,9 @@ import { latin, parseAnswer } from './digits.ts';
 import { isProblem, ProblemError, problem } from './problem.ts';
 import { byCode, type Sheet } from './sheet.ts';
 import type { Way } from './types.ts';
-export function toCsv(b: Book) {
-  const head = ['child', ...b.sums.map((_, i) => String(i + 1))];
+/** The Hindi heading needs a byte-order mark, or Excel shows it as broken characters. */
+export function toCsv(b: Book, lang: 'en' | 'hi' = 'en') {
+  const head = [lang === 'hi' ? '\uFEFFक्रमांक' : 'child', ...b.sums.map((_, i) => String(i + 1))];
   const rows = b.children.map((row, i) => [
     String(i + 1),
     ...row.answers.map((a) => (row.absent ? 'A' : a === 'right' ? 'ok' : (a ?? ''))),

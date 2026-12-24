@@ -40,7 +40,7 @@ console.log(answerOf(rules, [621, 357])); // '336'
 console.log(readerFor(sums).read(invented).evidence);
 ```
 
-For a marked class use `node bin/cli.js read answers.csv --sheet 3-10-A --lang hi`. Start the file with `child,1,2,3,4,5,6,7,8,9,10`. Use one row per roll number, starting at 1 without gaps. Enter the written number, `ok` for correct, an empty cell for untried, or `A` in every answer cell for an absence. A child who is right wherever they answered but left sums empty is listed apart from those who got everything right. Latin and Devanagari digits both work.
+For a marked class use `node bin/cli.js read answers.csv --sheet 3-10-A --lang hi`. Start the file with `child,1,2,3,4,5,6,7,8,9,10`, or `क्रमांक` in place of `child`. Use one row per roll number, starting at 1 without gaps. Enter the written number, `ok` for correct, an empty cell for untried, or `A` in every answer cell for an absence. A child who is right wherever they answered but left sums empty is listed apart from those who got everything right. Latin and Devanagari digits both work.
 
 ## How we check it
 

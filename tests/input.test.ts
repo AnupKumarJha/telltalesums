@@ -5,7 +5,9 @@ it('imports a spreadsheet title, quoted cells and regional formats', () => {
   const b = fromCsv('\uFEFFTitle;;;;\r\nchild;1;2;3;4;5;6;7;8;9;10\r\n१;"०८";９;ok;;;;;;;');
   expect(b.children[0]?.answers.slice(0, 4)).toEqual(['8', '9', 'right', null]);
   expect(parseAnswer('０ ० ५')).toBe('5');
-  expect(fromCsv(toCsv(sampleBook())).children[6]).toEqual(sampleBook().children[6]);
+  for (const lang of ['en', 'hi'] as const)
+    expect(fromCsv(toCsv(sampleBook(), lang)).children[6]).toEqual(sampleBook().children[6]);
+  expect(toCsv(sampleBook(), 'hi')).toMatch(/^\uFEFFक्रमांक,1,2/);
 });
 it('refuses unsuitable files and invalid digits', () => {
   for (const x of ['', 'a', '\uFFFD', '1,2\n'.repeat(10000)]) expect(() => fromCsv(x)).toThrow();
