@@ -1,0 +1,10 @@
+# Before acting on a reading
+
+Use this to choose a question to ask tomorrow. Ask the child to explain the working and look at the crossings-out. Do not use the results to grade, rank, place or permanently group anyone. Never compare teachers or classes with them.
+
+* No teacher has used these sheets with children in a study of this tool. No improvement in learning has been demonstrated. Simulated children are not real children. The published examples are historical checks, not an evaluation in an Indian classroom.
+* The catalogue comes from American tests before 1985. [Tiwari, p. 110](https://ejournals.ncert.gov.in/index.php/pp/article/download/5336/5084/9861) illustrates three methods and [CBSE G2.37](https://cbseacademic.nic.in/fln/pdf/Numeracy%20Compendium-Grade-2(Hindi).pdf) illustrates one. Their frequency in India is unknown. Hindi was machine-drafted and awaits a teacher and a native-language reviewer.
+* In [VanLehn 1982](https://files.eric.ed.gov/fulltext/ED245880.pdf), p. 16, experts with written work set aside 59 cases named by the program, about 20%. Of 34 with steady procedures on two tests, 17 used roughly the same one again (p. 30, Table 6.2, p. 58). A child can also switch in the middle of a page.
+* There is no published evaluation here of equal additions. We restrict it to 25 compatible methods. A tie may span lessons. A proposed check may need another digit or be unable to show all methods twice. A missing prediction means no suitable question was found.
+* Whole numbers through 99,999, aligned columns and answers up to six digits. Blanks are ignored. Some unusual procedures can write more digits than fit. A dot means the teacher accepted the supplied right answer. Skipping a wrong entry can change the reading. Check the register.
+* A shared browser exposes saved work to others on that device. Roll numbers can identify people in context. Keep downloads and teacher printouts private. Clear the class after use, remove unwanted copies and dispose of printouts safely. Clearing browser data can also erase unsaved work.
