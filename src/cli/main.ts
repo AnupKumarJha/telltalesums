@@ -23,7 +23,9 @@ import { measure, rulesTrial } from '../measure/accuracy.ts';
 import { games } from '../measure/game.ts';
 import { cells } from '../measure/table.ts';
 
-const hi = process.argv.includes('hi');
+const hi = process.argv.some(
+  (arg, i) => arg === '--lang=hi' || (arg === '--lang' && process.argv[i + 1] === 'hi'),
+);
 const t = (a: string, b: string) => (hi ? b : a);
 const help = `Telltale Sums — ${t('Read written subtraction answers', 'घटाव के लिखे हुए उत्तर पढ़िए')}
 telltalesums sheet --digits 3 --count 10 [--version B] [--power]
