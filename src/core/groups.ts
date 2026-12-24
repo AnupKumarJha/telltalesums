@@ -16,6 +16,8 @@ export interface Group {
 export interface ClassReading {
   groups: Group[];
   allRight: number[];
+  /** Right wherever answered, with at least one place left empty. */
+  unfinished: number[];
   slips: number[];
   noPattern: number[];
   notEnough: number[];
@@ -94,6 +96,7 @@ export function readClass(book: Book): ClassReading {
   const readings = children.map((row) => reader.read(!row.done ? sums.map(() => null) : expanded(row, sums)));
   const groups: Group[] = [],
     allRight: number[] = [],
+    unfinished: number[] = [],
     slips: number[] = [],
     noPattern: number[] = [],
     notEnough: number[] = [],
@@ -105,9 +108,9 @@ export function readClass(book: Book): ClassReading {
       return;
     }
     if (r.verdict !== 'named') {
-      ({ 'all-right': allRight, slips, 'no-pattern': noPattern, 'not-enough': notEnough })[r.verdict].push(
-        roll,
-      );
+      ({ 'all-right': allRight, unfinished, slips, 'no-pattern': noPattern, 'not-enough': notEnough })[
+        r.verdict
+      ].push(roll);
       return;
     }
     const lesson = method(defined(defined(r.fits[0]).methods[0])).lesson;
@@ -139,6 +142,7 @@ export function readClass(book: Book): ClassReading {
   return {
     groups: groups.sort((a, b) => b.children.length - a.children.length),
     allRight,
+    unfinished,
     slips,
     noPattern,
     notEnough,

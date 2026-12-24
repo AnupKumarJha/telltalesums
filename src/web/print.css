@@ -35,6 +35,14 @@
   .print {
     display: block;
   }
+  .page {
+    display: block;
+    overflow: visible;
+  }
+  .rest,
+  .page :is(h1, h2, h3, p)::before {
+    display: none;
+  }
   .paper,
   .fold {
     break-after: page;
@@ -79,6 +87,12 @@
   .boxes .subtract {
     border-bottom: 0.65mm solid black;
   }
+  /* One width for every number, so that sum 10 lines up under sum 9. */
+  .problem small {
+    flex: none;
+    width: 8mm;
+    text-align: right;
+  }
   .print small {
     font-size: 9pt;
   }
@@ -122,6 +136,16 @@
     border-collapse: collapse;
     table-layout: fixed;
     width: 100%;
+  }
+  /* The first two columns end at the fold line, 108 mm from the left. */
+  .fold col:nth-child(1) {
+    width: 28mm;
+  }
+  .fold col:nth-child(2) {
+    width: 80mm;
+  }
+  .fold col:nth-child(3) {
+    width: 46mm;
   }
   .fold th,
   .fold td {

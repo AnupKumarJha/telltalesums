@@ -10,7 +10,8 @@ export interface Fit {
   shows: number;
   matches: number;
 }
-export type Verdict = 'all-right' | 'named' | 'slips' | 'no-pattern' | 'not-enough';
+/** 'unfinished': every answer given is right, but at least one place was left empty. */
+export type Verdict = 'all-right' | 'unfinished' | 'named' | 'slips' | 'no-pattern' | 'not-enough';
 export interface Evidence {
   sum: Sum;
   right: string;
@@ -27,7 +28,8 @@ export interface Reading {
   evidence: Evidence[];
 }
 export interface Reader {
-  read: (answers: readonly Answer[]) => Reading;
+  /** A whole number is read as its digits. null, undefined or '' is an empty place. */
+  read: (answers: readonly (Answer | number | undefined)[]) => Reading;
 }
 export type Threshold = 'half' | 'thirds' | 'quarters';
 export function accepts(f: Fit, wrong: number, tried: number, rule: Threshold) {
@@ -95,7 +97,10 @@ export function prepare(sums: readonly Sum[], way: Way = 'regrouping') {
       tried < 4
         ? 'not-enough'
         : !wrong
-          ? 'all-right'
+          ? // An empty place is not a right answer: the child may have stopped where the sums got hard.
+            tried < sums.length
+            ? 'unfinished'
+            : 'all-right'
           : fits.length
             ? 'named'
             : wrong <= Math.max(1, Math.floor(tried / 10))
@@ -131,7 +136,15 @@ export function readerFor(sums: readonly Sum[], options: { way?: Way; without?: 
         );
       return assess(
         answers.map((a) => {
-          const value = a === null ? null : parseAnswer(a);
+          if (a != null && typeof a !== 'string' && !(Number.isInteger(a) && a >= 0))
+            throw new ProblemError(
+              problem(
+                'answer-type',
+                'Give each answer as text or a whole number, or null if empty.',
+                'हर उत्तर अंकों में दीजिए, या ख़ाली जगह के लिए null।',
+              ),
+            );
+          const value = a == null ? null : parseAnswer(String(a));
           if (isProblem(value)) throw new ProblemError(value);
           return value;
         }),

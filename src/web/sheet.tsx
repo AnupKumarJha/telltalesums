@@ -104,19 +104,24 @@ function Maker() {
           </button>
         </div>
         {custom ? (
-          <label>
-            {t(
-              'Enter 5 to 20 sums, one per line or separated by commas.',
-              '5 से 20 सवाल अलग-अलग पंक्तियों में या अल्पविराम लगाकर लिखिए।',
-            )}
-            <br />
-            <textarea
-              value={text}
-              placeholder="253-118, 403-158, …"
-              rows={5}
-              onInput={(e) => set(e.currentTarget.value)}
-            />
-          </label>
+          <>
+            <label>
+              {t(
+                'Enter 5 to 20 sums, one per line or separated by commas.',
+                '5 से 20 सवाल अलग-अलग पंक्तियों में या अल्पविराम लगाकर लिखिए।',
+              )}
+              <br />
+              <textarea
+                value={text}
+                placeholder="253-118, 403-158, …"
+                rows={5}
+                onInput={(e) => set(e.currentTarget.value)}
+              />
+            </label>
+            <p role="status" class="trouble">
+              {text.trim() && error}
+            </p>
+          </>
         ) : (
           <>
             <div class="row">
@@ -164,9 +169,7 @@ function Maker() {
           </>
         )}
         <Ways />
-        {error ? (
-          <p role="status">{error}</p>
-        ) : (
+        {!error && (
           <>
             {!custom && (
               <div class="row space">

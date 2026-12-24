@@ -43,7 +43,9 @@ function Methods() {
           <input placeholder="403-158" value={value} onInput={(e) => set(e.currentTarget.value)} />
         </label>
       </div>
-      {error && <p role="status">{error}</p>}
+      <p role="status" class="trouble">
+        {error}
+      </p>
       <a download="catalogue.json" href={catalogue}>
         {t('Download the catalogue (JSON)', 'पूरी सूची डाउनलोड कीजिए (JSON)')}
       </a>
@@ -65,7 +67,10 @@ function Methods() {
                     }}
                   >
                     <summary>
-                      {n(m.words[lang])}　{n(q.join(' − '))} = {n(answerOf(m.rules, q) || '–')}
+                      {n(m.words[lang])}　
+                      <span class="nowrap">
+                        {n(q.join(' − '))} = {n(answerOf(m.rules, q) || '–')}
+                      </span>
                     </summary>
                     <p>{t('Published example', 'छपा उदाहरण')}</p>
                     <div class="row space">

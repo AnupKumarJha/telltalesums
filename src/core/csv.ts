@@ -55,9 +55,17 @@ export function fromCsv(text: string, s: Sheet = byCode('3-10-A'), way: Way = 'r
       invalid(row, 1);
     seen.add(index);
     if (data.length !== s.count) invalid(row, Math.min(data.length, s.count) + 2);
-    const absent = data.every((x) => x === 'A');
+    const away = data.map((x) => /^a$/i.test(x));
+    const absent = away.every(Boolean);
     const answers = data.map((x, j) => {
       if (absent || /^ok$/i.test(x)) return 'right';
+      if (away[j])
+        invalid(
+          row,
+          j + 2,
+          'A means absent. Write A in every answer cell of the row, or in none.',
+          'A का मतलब अनुपस्थित है। पंक्ति के हर उत्तर में A लिखिए, या किसी में नहीं।',
+        );
       const a = parseAnswer(x);
       if (isProblem(a)) invalid(row, j + 2, a.words.en, a.words.hi);
       return stored(a, defined(s.sums[j]));

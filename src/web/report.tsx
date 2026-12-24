@@ -14,7 +14,7 @@ import {
   tomorrow,
 } from '../core/index.ts';
 import { PrintButton, useBook } from './book.tsx';
-import { Fold, Paper, Slips } from './prints.tsx';
+import { Fold, Paper, Slips, Strip } from './prints.tsx';
 import { Picture, Squares } from './sums.tsx';
 
 function Caution() {
@@ -62,6 +62,15 @@ function Evidence({ r, book }: { r: Reading; book: Book }) {
             </p>
           )}
         </>
+      ) : r.verdict === 'unfinished' ? (
+        <p>
+          {n(
+            t(
+              `Right where answered. ${r.evidence.length - r.tried} left empty.`,
+              `जो सवाल किए वे सही हैं। ${r.evidence.length - r.tried} ख़ाली छोड़े।`,
+            ),
+          )}
+        </p>
       ) : (
         <p>{w(r.verdict)}</p>
       )}
@@ -111,6 +120,8 @@ export function Report({
   const [roll, open] = useState<number | null>(null);
   const r = useMemo(() => readClass(book), [book]);
   const rows = useMemo(() => tomorrow(book, r), [book, r]);
+  // The fold strip compares a written prediction with what the child does. Without a prediction there is nothing to fold.
+  const told = rows.filter((row) => row.expected !== null);
   const paper = book.code ? byCode(book.code.replace(/-[AB]$/, book.code.endsWith('A') ? '-B' : '-A')) : null;
   const show = (i: number | null) => {
     open(i);
@@ -140,11 +151,15 @@ export function Report({
         ) : (
           <Evidence r={defined(r.readings[roll - 1])} book={book} />
         )}
-        <h2>{w('tomorrow')}</h2>
-        <p>
-          {n(defined(rows[roll - 1]).sum.join(' − '))} · {t('If unchanged', 'तरीका वही रहा तो')}{' '}
-          {n(defined(rows[roll - 1]).expected ?? '–')}
-        </p>
+        {defined(rows[roll - 1]).expected !== null && (
+          <>
+            <h2>{w('tomorrow')}</h2>
+            <p>
+              {n(defined(rows[roll - 1]).sum.join(' − '))} · {w('unchanged')}{' '}
+              {n(defined(rows[roll - 1]).expected ?? '')}
+            </p>
+          </>
+        )}
       </>
     );
   const names = (ids: string[]) => n(ids.map((id) => method(id).words[lang]).join(' + '));
@@ -168,50 +183,7 @@ export function Report({
           <button type="button" onClick={close}>
             {w('back')}
           </button>
-          <PrintButton mode="report">{t('Print class page', 'कक्षा का पन्ना छापिए')}</PrintButton>
-          <PrintButton mode="lessons">{t('Print lesson notes', 'पाठ के सुझाव छापिए')}</PrintButton>
-          <PrintButton mode="slips">{t('Print slips', 'पर्चियाँ छापिए')}</PrintButton>
-          <PrintButton mode="fold">
-            {w('tomorrow')} · {t('Print', 'छापिए')}
-          </PrintButton>
-          {paper && (
-            <PrintButton mode="again">
-              {t('After teaching · print ', 'पढ़ाने के बाद पर्चा छापिए ')}
-              {paper.version}
-            </PrintButton>
-          )}
         </div>
-        <details class="screen">
-          <summary>
-            {w('tomorrow')} · {t('Fold the answer strip', 'उत्तर वाली पट्टी मोड़िए')}
-          </summary>
-          <p>
-            {t(
-              'Ask each first sum before teaching. Unfold to compare. A dash means no prediction. If the answer differs, ask how.',
-              'पढ़ाने से पहले पहला सवाल पूछिए। पट्टी खोलकर मिलाइए। डैश का मतलब अनुमान नहीं है। उत्तर अलग हो तो तरीका पूछिए।',
-            )}
-          </p>
-          <table>
-            <thead>
-              <tr>
-                <th>{w('roll')}</th>
-                <th>{t('Sum', 'सवाल')}</th>
-                <th>{t('If unchanged', 'तरीका वही रहा तो')}</th>
-                <th>{t('Right', 'सही')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.child}>
-                  <td>{n(row.child)}</td>
-                  <td>{n(row.sum.join('−'))}</td>
-                  <td>{n(row.expected ?? '–')}</td>
-                  <td>{n(row.right)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </details>
         <div class="columns">
           <div class="print compact">
             {r.groups.map((g, i) => (
@@ -240,9 +212,7 @@ export function Report({
                       ) ?? defined(g.check[0]);
                     return (
                       <div key={ids.join()}>
-                        <p>
-                          {w('fit')} {names(ids)}
-                        </p>
+                        <p>{t(`${w('fit')} ${names(ids)}.`, `${w('fit')}: ${names(ids)}।`)}</p>
                         <div class="rolls">
                           {buttons(children)}
                           <span class="print">{n(children.join(', '))}</span>
@@ -276,6 +246,7 @@ export function Report({
               [
                 ['slips', r.slips],
                 ['no-pattern', r.noPattern],
+                ['unfinished', r.unfinished],
                 ['all-right', r.allRight],
                 ['not-enough', r.notEnough],
                 ['absent', r.absent],
@@ -366,9 +337,39 @@ export function Report({
             </p>
           </div>
         </div>
+        <h2 class="screen">{t('Print', 'छापिए')}</h2>
+        <div class="row space screen">
+          <PrintButton mode="report">{t('Print class page', 'कक्षा का पन्ना छापिए')}</PrintButton>
+          <PrintButton mode="lessons">{t('Print lesson notes', 'पाठ के सुझाव छापिए')}</PrintButton>
+          <PrintButton mode="slips">{t('Print slips', 'पर्चियाँ छापिए')}</PrintButton>
+          <PrintButton mode="fold">
+            {w('tomorrow')} · {t('Print', 'छापिए')}
+          </PrintButton>
+          {paper && (
+            <PrintButton mode="again">
+              {t(
+                `After teaching · print version ${paper.version}`,
+                `पढ़ाने के बाद पर्चा “${paper.version === 'A' ? 'क' : 'ख'}” छापिए`,
+              )}
+            </PrintButton>
+          )}
+        </div>
+        <details class="screen">
+          <summary>
+            {w('tomorrow')} · {t('Fold the answer strip', 'उत्तर वाली पट्टी मोड़िए')}
+          </summary>
+          <p>
+            {t(
+              'Ask each first sum before teaching. Unfold to compare. If the answer differs, ask how.',
+              'पढ़ाने से पहले पहला सवाल पूछिए। पट्टी खोलकर मिलाइए। उत्तर अलग हो तो तरीका पूछिए।',
+            )}{' '}
+            {w('listed')}
+          </p>
+          <Strip rows={told} />
+        </details>
       </div>
       <div class="print">
-        <Fold rows={rows} sample={sample} />
+        <Fold rows={told} sample={sample} />
         <Slips rows={rows} sample={sample} />
         {paper && (
           <div class="again">

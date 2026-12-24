@@ -140,3 +140,21 @@
     row-gap: 8px;
   }
 }
+@media (min-width: 760px) {
+  .say {
+    --bleed: 0px;
+  }
+}
+.trail {
+  border-collapse: collapse;
+  margin: 16px 0;
+  background: var(--page);
+  font-size: 16px;
+  line-height: 28px;
+}
+.trail th,
+.trail td {
+  border: 1px solid var(--edge);
+  padding: 2px 12px;
+  text-align: right;
+}

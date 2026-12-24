@@ -8,6 +8,10 @@ body:has(.entry) :is(header, footer) {
   padding: 0;
   background: var(--page);
 }
+.page:has(.entry) .rest,
+.entry :is(h1, h2, h3, p)::before {
+  display: none;
+}
 .entry {
   max-width: 640px;
   margin: auto;
@@ -165,13 +169,19 @@ body:has(.entry) :is(header, footer) {
   gap: 16px;
 }
 @media screen and (min-width: 1000px) {
+  /* The register takes the width its columns need, so that the last one is never cut off. */
   .columns {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) fit-content(62%);
     gap: 36px;
   }
   .columns > div {
     min-width: 0;
+    --bleed: 0px;
+  }
+  .columns > div:last-child > :is(h2, p) {
+    width: 0;
+    min-width: 100%;
   }
 }
 @media print {

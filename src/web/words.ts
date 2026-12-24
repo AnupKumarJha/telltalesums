@@ -1,5 +1,7 @@
 import type { Lang } from '../core/types.ts';
 export const words = {
+  home: { en: 'An exercise book', hi: 'एक कॉपी' },
+  missing: { en: 'Page missing', hi: 'पन्ना नहीं मिला' },
   sheet: { en: 'Make a sheet', hi: 'पर्चा बनाएँ' },
   class: { en: 'Enter a class', hi: 'कक्षा के उत्तर भरें' },
   methods: { en: 'Methods', hi: 'तरीके' },
@@ -27,8 +29,8 @@ export const words = {
     hi: 'नाम नहीं, क्रमांक लिखिए। सब कुछ इसी फ़ोन में रहता है।',
   },
   change: {
-    en: 'Children change method. In one study, 17 of 34 had changed by the next test.',
-    hi: 'बच्चे तरीका बदलते रहते हैं। एक अध्ययन में अगली परीक्षा तक 34 में से 17 ने तरीका बदल लिया था।',
+    en: 'Methods change. In one study with two tests at least two months apart, 34 children’s answers fitted a method both times, and for 17 it was the same or an overlapping one. About half of those who fitted a method the first time showed no clear pattern the second.',
+    hi: 'तरीके बदलते रहते हैं। एक अध्ययन में कम से कम दो महीने के अंतर पर दो परीक्षाएँ हुईं। 34 बच्चों के उत्तर दोनों बार किसी तरीके से मेल खाए, और 17 में वह वही या मिलता-जुलता तरीका था। पहली बार जिनमें तरीका दिखा, उनमें से लगभग आधों में दूसरी बार कोई साफ़ तरीका नहीं दिखा।',
   },
   warning: {
     en: 'Not a test score. Do not use it to grade, rank or place a child.',
@@ -37,6 +39,12 @@ export const words = {
   simulated: { en: 'Simulated children are not real children.', hi: 'बनाए हुए बच्चे असली बच्चे नहीं होते।' },
   sample: { en: 'An invented class', hi: 'एक काल्पनिक कक्षा' },
   tomorrow: { en: 'Tomorrow’s check', hi: 'कल की जाँच' },
+  sum: { en: 'Sum', hi: 'सवाल' },
+  unchanged: { en: 'If unchanged', hi: 'तरीका वही रहा तो' },
+  listed: {
+    en: 'Only children with a prediction are listed.',
+    hi: 'सिर्फ़ वे क्रमांक हैं जिनके लिए अनुमान है।',
+  },
   classTitle: { en: 'Who needs which five minutes', hi: 'किसे कौन-से पाँच मिनट चाहिए' },
   check: { en: 'Three sums to check afterwards', hi: 'बाद में जाँचने के लिए तीन सवाल' },
   equal: {
@@ -44,6 +52,7 @@ export const words = {
     hi: 'प्रकाशित सूची दहाई खोलना सिखाने वाले स्कूलों की है। यहाँ ज़्यादा बार ऐसा हो सकता है कि कोई साफ़ तरीका न दिखे।',
   },
   'all-right': { en: 'All right', hi: 'सब सही' },
+  unfinished: { en: 'Right where answered, some left empty', hi: 'जो किए वे सही, कुछ ख़ाली छोड़े' },
   'no-pattern': {
     en: 'No clear pattern. Ask the child to do one sum aloud.',
     hi: 'कोई साफ़ तरीका नहीं दिखता। बच्चे से एक सवाल बोलकर करवाइए।',

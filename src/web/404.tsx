@@ -9,4 +9,4 @@ function Missing() {
     </>
   );
 }
-mount(Missing, '/');
+mount(Missing, '/', 'missing');

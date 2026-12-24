@@ -221,10 +221,24 @@ export function Game({ close }: { close: () => void }) {
           {reading.fits.map((f) => (
             <p key={f.methods.join()}>{n(f.methods.map((id) => method(id).words[lang]).join(' + '))}</p>
           ))}
-          <p>{t('Sum · Written · First method', 'सवाल · लिखा · पहला तरीका')}</p>
-          {reading.evidence.map((e) => (
-            <div key={sumText(e.sum)}>{n([sumText(e.sum), e.wrote, e.expected].join(' · '))}</div>
-          ))}
+          <table class="trail">
+            <thead>
+              <tr>
+                <th>{w('sum')}</th>
+                <th>{t('You wrote', 'आपने लिखा')}</th>
+                <th>{t('Method gives', 'तरीके से उत्तर')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {reading.evidence.map((e) => (
+                <tr key={sumText(e.sum)}>
+                  <td>{n(e.sum.join(' − '))}</td>
+                  <td>{n(e.wrote ?? '–')}</td>
+                  <td>{n(e.expected || '–')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </>
       )}
       <div class="row space">

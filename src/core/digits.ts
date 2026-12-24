@@ -20,21 +20,23 @@ export function parseAnswer(text: string): Answer | Problem {
 export function checkSums(sums: readonly Sum[]): Problem[] {
   const issues: Problem[] = [];
   const seen = new Set<string>();
-  if (sums.length < 5 || sums.length > 20)
-    issues.push(problem('count', 'Use 5 to 20 different sums.', '5 से 20 अलग-अलग सवाल दीजिए।'));
   for (const pair of sums) {
+    const key = Array.isArray(pair) ? pair.join(' − ') : String(pair);
     if (
       !Array.isArray(pair) ||
       pair.length !== 2 ||
       !pair.every((n) => Number.isInteger(n) && n >= 0 && n <= 99999)
     ) {
       issues.push(
-        problem('range', 'Use whole numbers from 0 to 99,999.', '0 से 99999 तक की पूर्ण संख्याएँ लीजिए।'),
+        problem(
+          'range',
+          `Use whole numbers from 0 to 99,999 in ${key}.`,
+          `${key} में 0 से 99999 तक की पूर्ण संख्याएँ लीजिए।`,
+        ),
       );
       continue;
     }
     const [a, b] = pair;
-    const key = pair.join(' − ');
     if (b > a)
       issues.push(
         problem('bottom-larger', `Put the larger number on top in ${key}.`, `${key} में बड़ी संख्या ऊपर रखिए।`),
@@ -45,6 +47,15 @@ export function checkSums(sums: readonly Sum[]): Problem[] {
       );
     seen.add(key);
   }
+  // Last, so that a line which cannot be used is named before the count is.
+  if (sums.length < 5 || sums.length > 20)
+    issues.push(
+      problem(
+        'count',
+        `Sums here: ${sums.length}. Use 5 to 20 different sums.`,
+        `यहाँ सवाल: ${sums.length}। 5 से 20 अलग-अलग सवाल दीजिए।`,
+      ),
+    );
   return issues;
 }
 export function parseSums(text: string, single = false): Sum[] {
@@ -52,16 +63,18 @@ export function parseSums(text: string, single = false): Sum[] {
     .trim()
     .split(/[,;\n]/)
     .filter((s) => s.trim())
-    .map((part): Sum => {
+    .map((part, i): Sum => {
       const match = part.match(/^\s*(\d+)\s*[-−–]\s*(\d+)\s*$/);
-      if (!match)
+      if (!match) {
+        const shown = part.trim().slice(0, 20);
         throw new ProblemError(
           problem(
             'format',
-            'Write each sum like 253-118, one per line.',
-            'हर पंक्ति में एक सवाल ऐसे लिखिए 253-118।',
+            `Sum ${i + 1}, “${shown}”, is not a subtraction. Write each one like 253-118.`,
+            `सवाल ${i + 1}, “${shown}”, घटाव का सवाल नहीं है। हर सवाल ऐसे लिखिए 253-118।`,
           ),
         );
+      }
       return [Number(match[1]), Number(match[2])];
     });
   const issue = checkSums(sums).find((i) => !(single && sums.length === 1 && i.code === 'count'));

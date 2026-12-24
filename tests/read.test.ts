@@ -14,7 +14,7 @@ it('requires at least three quarters on both denominators and a majority overall
 it('ignores blanks and requires four attempts', () => {
   for (const n of [3, 4])
     expect(read(sums.map(([a, b], i) => (i < n ? String(a - b) : null))).verdict).toBe(
-      n === 3 ? 'not-enough' : 'all-right',
+      n === 3 ? 'not-enough' : 'unfinished',
     );
 });
 it('keeps ties and well supported pairs, independent of sum order', () => {

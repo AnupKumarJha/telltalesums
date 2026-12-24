@@ -143,6 +143,7 @@ function main() {
       );
     for (const [label, rows] of [
       [t('All right', 'सब सही'), r.allRight],
+      [t('Right where answered, some left empty', 'जो किए वे सही, कुछ ख़ाली छोड़े'), r.unfinished],
       [t('Slips', 'चूक'), r.slips],
       [t('No clear pattern', 'कोई साफ़ तरीका नहीं'), r.noPattern],
       [t('Not enough answers', 'उत्तर कम हैं'), r.notEnough],

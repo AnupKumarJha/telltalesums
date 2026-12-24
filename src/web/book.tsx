@@ -20,8 +20,14 @@ export function save(key: string, value: string | null) {
     return false;
   }
 }
+// A choice made here wins. Before any choice, a phone set to Hindi opens in Hindi.
+function firstLanguage(): Lang {
+  const chosen = load('lang');
+  if (chosen === 'hi' || chosen === 'en') return chosen;
+  return navigator.languages.some((l) => /^hi\b/i.test(l)) ? 'hi' : 'en';
+}
 function settings() {
-  const [lang, setLang] = useState<Lang>(load('lang') === 'hi' ? 'hi' : 'en');
+  const [lang, setLang] = useState<Lang>(firstLanguage);
   const [nums, setNums] = useState<Numerals>(load('numerals') === 'devanagari' ? 'devanagari' : 'latin');
   const [way, setWay] = useState<Way>(load('way') === 'equal-additions' ? 'equal-additions' : 'regrouping');
   const t = (en: string, hi: string) => (lang === 'en' ? en : hi);
@@ -97,11 +103,14 @@ export function Ways() {
     </fieldset>
   );
 }
-export function mount(Page: ComponentType, base = './') {
+export function mount(Page: ComponentType, base = './', fallback: 'home' | 'missing' = 'home') {
+  const pages = ['sheet', 'class', 'methods', 'proof'] as const;
+  const here = pages.find((k) => location.pathname.endsWith(`/${k}`)) ?? fallback;
   function App() {
     const v = settings(),
       { lang, w, language, t } = v;
     document.documentElement.lang = lang;
+    document.title = `${words[here][lang]} · Telltale Sums`;
     return (
       <Context.Provider value={v}>
         <header>
@@ -110,12 +119,8 @@ export function mount(Page: ComponentType, base = './') {
             Telltale Sums
           </a>
           <nav>
-            {(['sheet', 'class', 'methods', 'proof'] as const).map((k) => (
-              <a
-                key={k}
-                aria-current={location.pathname.endsWith(`/${k}`) ? 'page' : undefined}
-                href={base + k}
-              >
+            {pages.map((k) => (
+              <a key={k} aria-current={here === k ? 'page' : undefined} href={base + k}>
                 {w(k)}
               </a>
             ))}
@@ -130,7 +135,10 @@ export function mount(Page: ComponentType, base = './') {
           </button>
         </header>
         <main class="page">
-          <Page />
+          <div>
+            <Page />
+          </div>
+          <div class="rest" aria-hidden="true" />
         </main>
         <footer>
           {lang === 'hi' && <p>{hindiNote}</p>}

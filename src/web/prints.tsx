@@ -72,42 +72,51 @@ export function Slips({ rows, sample }: { rows: Tomorrow[]; sample: boolean }) {
     </div>
   );
 }
-export function Fold({ rows, sample }: { rows: Tomorrow[]; sample: boolean }) {
+/** The fold table: roll, sum, the answer written beforehand, the right answer. Used on screen and on paper. */
+export function Strip({ rows }: { rows: Tomorrow[] }) {
   const { w, n, t } = useBook();
   return (
+    <table>
+      <colgroup>
+        <col />
+        <col />
+        <col />
+        <col />
+      </colgroup>
+      <thead>
+        <tr>
+          <th>{w('roll')}</th>
+          <th>{w('sum')}</th>
+          <th>{w('unchanged')}</th>
+          <th>{t('Right', 'सही')}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.child}>
+            <td>{n(r.child)}</td>
+            <td>{n(r.sum.join(' − '))}</td>
+            <td>{n(r.expected ?? '')}</td>
+            <td>{n(r.right)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+export function Fold({ rows, sample }: { rows: Tomorrow[]; sample: boolean }) {
+  const { w, t } = useBook();
+  return (
     <div class="folds">
-      {Array.from({ length: Math.ceil(rows.length / 40) }, (_, i) => (
+      {Array.from({ length: Math.max(1, Math.ceil(rows.length / 40)) }, (_, i) => (
         <section class="fold" key={i * 40}>
           <div>
             <b>{w('tomorrow')}</b> {sample && w('sample')} · {w('date')} ______
           </div>
-          <div>{t('Fold this strip back before class', 'कक्षा से पहले यह पट्टी पीछे मोड़ लीजिए')}</div>
-          <table>
-            <colgroup>
-              <col style={{ width: '28mm' }} />
-              <col style={{ width: '80mm' }} />
-              <col style={{ width: '46mm' }} />
-              <col />
-            </colgroup>
-            <thead>
-              <tr>
-                <th>{w('roll')}</th>
-                <th>{t('Sum', 'सवाल')}</th>
-                <th>{t('If unchanged', 'तरीका वही रहा तो')}</th>
-                <th>{t('Right', 'सही')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.slice(i * 40, i * 40 + 40).map((r) => (
-                <tr key={r.child}>
-                  <td>{n(r.child)}</td>
-                  <td>{n(r.sum.join(' − '))}</td>
-                  <td>{n(r.expected ?? '–')}</td>
-                  <td>{n(r.right)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          <div>
+            {t('Fold this strip back before class.', 'कक्षा से पहले यह पट्टी पीछे मोड़ लीजिए।')} {w('listed')}
+          </div>
+          <Strip rows={rows.slice(i * 40, i * 40 + 40)} />
           <div>
             {t(
               'If right, move on. If predicted, check the working. Otherwise ask how.',
