@@ -1,0 +1,35 @@
+.proof {
+  overflow-wrap: anywhere;
+}
+.proof li {
+  margin-bottom: 24px;
+  max-width: 66ch;
+}
+.proof ol {
+  padding-left: 24px;
+}
+.proof li p {
+  margin-bottom: 8px;
+}
+.wide {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 16px 0;
+  background: var(--page);
+}
+.wide table {
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.wide th,
+.wide td {
+  border: 1px solid var(--edge);
+  padding: 4px 10px;
+  text-align: right;
+}
+.wide th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--page);
+}

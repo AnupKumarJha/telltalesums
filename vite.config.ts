@@ -11,6 +11,10 @@ export default defineConfig({
     rollupOptions: {
       input: {
         index: resolve(import.meta.dirname, 'index.html'),
+        class: resolve(import.meta.dirname, 'class.html'),
+        sheet: resolve(import.meta.dirname, 'sheet.html'),
+        methods: resolve(import.meta.dirname, 'methods.html'),
+        '404': resolve(import.meta.dirname, '404.html'),
         proof: resolve(import.meta.dirname, 'proof.html'),
       },
     },
