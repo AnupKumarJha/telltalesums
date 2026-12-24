@@ -1,18 +1,25 @@
 import type { Lang } from '../core/types.ts';
 export const words = {
-  home: { en: 'An exercise book', hi: 'एक कॉपी' },
+  home: {
+    en: 'The method behind wrong subtraction answers',
+    hi: 'घटाव के ग़लत उत्तरों के पीछे का तरीका',
+  },
   missing: { en: 'Page missing', hi: 'पन्ना नहीं मिला' },
   sheet: { en: 'Make a sheet', hi: 'पर्चा बनाएँ' },
   class: { en: 'Enter a class', hi: 'कक्षा के उत्तर भरें' },
   methods: { en: 'Methods', hi: 'तरीके' },
   proof: { en: 'Proof', hi: 'जाँच' },
   heading: {
-    en: 'Four sums from one exercise book. Three are wrong, all in the same way.',
-    hi: 'एक ही कॉपी के चार सवाल। तीन ग़लत हैं, और तीनों एक ही तरीके से।',
+    en: 'See the method behind a class’s wrong subtraction answers',
+    hi: 'देखिए, कक्षा के घटाव के ग़लत उत्तरों के पीछे कौन-सा तरीका है',
+  },
+  purpose: {
+    en: 'For teachers of Classes 3 to 5. Type the wrong answers and see who needs which short lesson.',
+    hi: 'कक्षा 3 से 5 के शिक्षकों के लिए। ग़लत उत्तर भरिए और देखिए कि किसे कौन-सा छोटा पाठ चाहिए।',
   },
   line: {
-    en: 'What will be written for the fifth is already under the flap.',
-    hi: 'पाँचवें में क्या लिखा जाएगा, वह पर्ची के नीचे पहले से लिखा है।',
+    en: 'Three of these four sums are wrong, all in the same way. The next answer is already under the flap.',
+    hi: 'इन चार में से तीन सवाल ग़लत हैं, तीनों एक ही तरीके से। अगला उत्तर पर्ची के नीचे पहले से लिखा है।',
   },
   lift: { en: 'Lift the flap', hi: 'पर्ची उठाइए' },
   prompt: {

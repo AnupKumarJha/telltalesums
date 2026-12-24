@@ -1,6 +1,9 @@
 .opening h1 {
   max-width: 32ch;
 }
+.opening > p {
+  text-wrap: pretty;
+}
 .exercises {
   display: grid;
   grid-template-columns: repeat(4, max-content);
@@ -129,7 +132,7 @@
   .opening > h1 {
     font-size: 19px;
   }
-  .opening > p:first-of-type {
+  .opening > :is(h1 + p, .line) {
     font-size: 16px;
   }
   .opening .exercises .sum {
@@ -141,6 +144,9 @@
   }
 }
 @media (min-width: 760px) {
+  .opening > .line {
+    margin-top: 32px;
+  }
   .say {
     --bleed: 0px;
   }

@@ -13,7 +13,8 @@ function Home() {
   return (
     <div class={open ? 'opening up' : 'opening'}>
       <h1>{w('heading')}</h1>
-      <p>{w('line')}</p>
+      <p>{w('purpose')}</p>
+      <p class="line">{w('line')}</p>
       <div class="exercises">
         {opening.map(({ sum, wrote }, i) => (
           <Squares key={sum[0]} sum={sum} index={i + 1} answer={wrote} rings={[[], [0], [0], [1, 0]][i]} />

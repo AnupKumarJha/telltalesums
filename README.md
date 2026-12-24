@@ -2,7 +2,7 @@
 
 Reads a class's wrong subtraction answers, names the method behind them, and shows who needs which five minutes tomorrow. For teachers of Classes 3 to 5.
 
-[Site address for release](https://telltalesums.vercel.app) · Unreleased. You can run the site locally.
+**[telltalesums.vercel.app](https://telltalesums.vercel.app)**
 
 ![Exercise book with the flap lifted. Three circled answers follow the same rule. For 621 minus 357 it predicts 336, while the right answer is 264.](docs/exercise-book.png)
 
@@ -23,7 +23,7 @@ npm run dev
 
 The development server needs a connection to the running process. Use the built site in `dist/` for offline use.
 
-**Command line and library after the repository is public.** Install from GitHub.
+**Command line and library.** Run it from GitHub, or install it in a project.
 
 ```sh
 npx github:AnupKumarJha/telltalesums work 403-158 --method across-zero
