@@ -1,0 +1,221 @@
+.count {
+  width: 76px;
+}
+body:has(.entry) :is(header, footer) {
+  display: none;
+}
+.page:has(.entry) {
+  padding: 0;
+  background: var(--page);
+}
+.entry {
+  max-width: 640px;
+  margin: auto;
+  padding: 4px;
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: space-between;
+  font-size: 15px;
+}
+.toolbar h1 {
+  font-size: 17px;
+  top: 0;
+}
+.toolbar button {
+  padding: 5px 8px;
+  font-size: 15px;
+}
+.entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 4px 0 8px;
+}
+.entries button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 21px;
+  min-height: 46px;
+  border-radius: 0;
+  padding: 1px 6px;
+  border: 1px solid var(--rule);
+}
+.entries .selected {
+  box-shadow: inset 0 0 0 2px var(--btn);
+  background: var(--flap);
+  color: var(--ink);
+}
+.entries button:focus-visible {
+  z-index: 1;
+}
+.entries.dense {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.entries.dense button {
+  flex-direction: column;
+  justify-content: center;
+  font-size: 15px;
+}
+.entries.longer {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.entries.longer button {
+  font-size: 13px;
+}
+.dot {
+  color: var(--soft);
+}
+.pencil {
+  font:
+    21px / 22px K,
+    cursive;
+  color: var(--pencil);
+}
+.keyarea {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 5px;
+  margin-bottom: 8px;
+}
+.keyarea .pad {
+  max-width: none;
+}
+.keyarea > div + div {
+  display: grid;
+  gap: 6px;
+}
+.keyarea .pad button {
+  min-height: 52px;
+}
+.keyarea button {
+  padding: 5px;
+}
+@media (max-height: 660px) {
+  .entry .note {
+    display: none;
+  }
+}
+.report table {
+  border-collapse: collapse;
+  line-height: 24px;
+  font-size: 15px;
+  background: var(--page);
+  width: 100%;
+}
+.report td,
+.report th {
+  padding: 4px;
+  text-align: center;
+  border: 1px solid var(--edge);
+}
+.report thead {
+  border-block: 3px double var(--edge);
+}
+.report .ledger {
+  overflow: auto;
+  max-width: 100%;
+  margin-top: 24px;
+}
+.report .ledger td,
+.report .ledger th {
+  padding: 0 3px;
+}
+.ledger .pencil {
+  font-size: 18px;
+}
+.ledger button,
+.rolls button {
+  border: 0;
+  color: var(--btn);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ledger tr > th:first-child {
+  position: sticky;
+  left: 0;
+  background: var(--page);
+  border-right: 3px double var(--edge);
+}
+.ledger tr:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: -3px;
+}
+.ledger button {
+  padding: 2px;
+}
+.rolls {
+  margin-top: 10px;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.lesson {
+  border-bottom: 2px solid var(--edge);
+  padding-bottom: 24px;
+}
+.evidence {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+}
+@media screen and (min-width: 1000px) {
+  .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+  }
+  .columns > div {
+    min-width: 0;
+  }
+}
+@media print {
+  .again,
+  body[data-print="again"] .report {
+    display: none;
+  }
+  body[data-print="again"] .again {
+    display: block;
+  }
+  .report .ledger {
+    overflow: visible;
+  }
+  .ledger tr > th:first-child {
+    position: static;
+  }
+  .report .ledger td,
+  .report .ledger th {
+    padding: 0;
+    font-size: 9pt;
+    line-height: 5mm;
+  }
+  .ledger .pencil {
+    font:
+      10pt / 5mm K,
+      cursive;
+  }
+  .report .ledger tbody tr:nth-child(40n + 1):not(:first-child) {
+    break-before: page;
+  }
+  .lesson {
+    padding-bottom: 2mm;
+  }
+  .report .working {
+    margin-block: 1mm;
+  }
+  .report .working .sum {
+    height: 100px;
+  }
+  .report .rolls {
+    margin: 0;
+  }
+  .report .ledger table {
+    width: 100%;
+    table-layout: fixed;
+  }
+}

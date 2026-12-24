@@ -92,7 +92,8 @@ function Methods() {
                                   : 'https://archive.org/details/DTIC_ADA043271'
                             }
                           >
-                            {s.report} · {t('p.', 'पृ.')} {n(s.examplePage ?? s.page)}　
+                            {s.report} · {t('p.', 'पृ.')}{' '}
+                            {n(('examplePage' in s ? s.examplePage : undefined) ?? s.page)}　
                           </a>
                         ))}
                       </div>

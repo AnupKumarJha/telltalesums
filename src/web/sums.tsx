@@ -20,7 +20,7 @@ export function Squares({ sum, answer = '', index, rings = [], big = false, ink 
   return (
     <div
       class={`sum ${big ? 'big' : ''} ${ink ? 'ink' : ''} ${flap?.open ? 'up' : ''}`}
-      style={{ width: width * c + 1 }}
+      style={{ width: width * c + 1 + 'px' }}
     >
       <span role="img" aria-label={label}>
         {index && (
@@ -37,8 +37,8 @@ export function Squares({ sum, answer = '', index, rings = [], big = false, ink 
                   key={y * width + x}
                   class={big && y === 2 ? 'said' : ''}
                   style={{
-                    left: x * c,
-                    top: y * c + (y === 2 ? 4 : 1),
+                    left: x * c + 'px',
+                    top: y * c + (y === 2 ? 4 : 1) + 'px',
                     '--r': (((x * 5 + y * 7 + (index ?? 0)) % 7) - 3) * 0.45 + 'deg',
                   }}
                 >
@@ -47,8 +47,8 @@ export function Squares({ sum, answer = '', index, rings = [], big = false, ink 
               ),
           ),
         )}
-        <i style={{ left: 0, top: c }}>−</i>
-        <span class="bar" style={{ top: 2 * c }} />
+        <i style={{ left: 0, top: c + 'px' }}>−</i>
+        <span class="bar" style={{ top: 2 * c + 'px' }} />
         <svg aria-hidden="true" width={width * c} height={3 * c}>
           {rings.map((k) => {
             const x = (width - k - 0.5) * c;

@@ -120,7 +120,7 @@ function Maker() {
         ) : (
           <>
             <div class="row">
-              {sums.slice(0, 3).map((s, i) => (
+              {sums.slice(0, 2).map((s, i) => (
                 <Squares key={s.join()} index={i + 1} ink sum={s} />
               ))}
             </div>

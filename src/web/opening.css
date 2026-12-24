@@ -102,3 +102,27 @@
     gap: 0 8px;
   }
 }
+@media (max-width: 759px) {
+  .page:has(.opening) {
+    padding-top: 0;
+  }
+  .opening > h1 {
+    font-size: 20px;
+    text-wrap: balance;
+  }
+  .exercises {
+    margin: 16px 0;
+  }
+  .exercises .sum {
+    height: 104px;
+  }
+  .exercises {
+    row-gap: 12px;
+  }
+  .fifth .big {
+    margin-left: 16px;
+  }
+  .fifth .say {
+    margin-top: 16px;
+  }
+}
