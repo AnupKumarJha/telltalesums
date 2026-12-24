@@ -1,0 +1,822 @@
+{
+ "title": "Telltale Sums: ways of subtracting that give a wrong answer",
+ "version": 1,
+ "licence": "CC BY 4.0, Anup Kumar Jha and contributors",
+ "about": "Each method is a short list of rules that replace steps of the ordinary column procedure. Rules, answers, pages and counts come from the reports below; every description was written for this project. Counts are tests by American children, before 1985. The Hindi is machine-drafted and awaits a teacher.",
+ "reports": {"vanlehn-1985":{"title":"Kurt VanLehn, Arithmetic Procedures are Induced From Examples, Xerox Palo Alto Research Center, ISL-12, August 1985","url":"https://archive.org/details/DTIC_ADA169361","tests":1147},"vanlehn-1982":{"title":"Kurt VanLehn, Empirical Studies of Procedural Flaws, Impasses, and Repairs in Procedural Skills, University of Pittsburgh LRDC, ONR-8, March 1982","url":"https://files.eric.ed.gov/fulltext/ED245880.pdf","tests":1138},"bbn-1977":{"title":"J. S. Brown, R. R. Burton, C. Hausmann, I. Goldstein, B. Huggins, M. Miller, Aspects of a Theory for Automated Student Modelling, BBN Report 3549, May 1977","url":"https://archive.org/details/DTIC_ADA043271"}},
+ "lessons": [
+  {
+   "id": "top-too-small",
+   "en": {"title":"When the top digit is too small","prompt":"Write 42 − 27. Put out 4 bundles of ten sticks and 2 loose sticks. Ask: can you give me 7 loose sticks? What could you do with a bundle? Let them untie one. Now there are 3 bundles and 12 loose sticks, and it is still 42. Ask: if we had done 7 − 2, what would we have been taking away from?"},
+   "hi": {"title":"जब ऊपर का अंक छोटा पड़े","prompt":"42 − 27 लिखिए। 10-10 तीलियों के 4 बंडल और 2 खुली तीलियाँ रखिए। पूछिए: क्या मुझे 7 खुली तीलियाँ दे सकते हो? किसी बंडल का क्या कर सकते हो? बच्चे एक बंडल खोलें। अब 3 बंडल और 12 खुली तीलियाँ हैं, और कुल अब भी 42 हैं। पूछिए: अगर हम 7 − 2 करते, तो हम किसमें से घटा रहे होते?"}
+  },
+  {
+   "id": "neighbour-one-less",
+   "en": {"title":"The ten has to come from somewhere","prompt":"Put out 62 as 6 bundles and 2 loose sticks, to take away 8. Untie one bundle. Before taking any away, count all the sticks again: 5 bundles and 12 loose is still 62. Then write 6 bundles and 12 loose beside it and ask how many that would be, and where the extra ten could have come from."},
+   "hi": {"title":"उधार का दस कहीं से आता है","prompt":"62 के लिए 6 बंडल और 2 खुली तीलियाँ रखिए। इनमें से 8 घटानी हैं। एक बंडल खोलिए। घटाने से पहले सब फिर से गिनिए: 5 बंडल और 12 खुली, यानी अब भी 62। अब बग़ल में 6 बंडल और 12 खुली लिखिए और पूछिए: यह कितना हुआ? ये दस तीलियाँ ज़्यादा कहाँ से आ गईं?"}
+  },
+  {
+   "id": "neighbour-is-zero",
+   "en": {"title":"Borrowing when the next digit is 0","prompt":"You have 304 rupees: three hundred-rupee notes and four one-rupee coins. You must pay 6 rupees in coins. There are no ten-rupee notes to change. Change a hundred into ten tens, then one ten into ten coins. Ask what is in each pile now: 2 hundreds, 9 tens, 14 coins. Count it: still 304."},
+   "hi": {"title":"जब पड़ोस में 0 हो","prompt":"आपके पास 304 रुपये हैं: सौ के तीन नोट और एक रुपये के चार सिक्के। 6 रुपये सिक्कों में देने हैं। दस का कोई नोट नहीं है। सौ के एक नोट को दस के दस नोटों में बदलिए, फिर दस के एक नोट को दस सिक्कों में। पूछिए: अब हर ढेरी में क्या है? 2 सैकड़े, 9 दहाई, 14 इकाई। गिनिए: अब भी 304।"}
+  },
+  {
+   "id": "zero-facts",
+   "en": {"title":"Taking from nothing, and taking nothing","prompt":"Hold out an empty hand and ask a child to take 4 sticks from it. Then hold out 4 sticks and ask them to take none. Write 0 − 4 and 4 − 0 and ask which is which. Now do 40 − 14 with bundles. The 0 says there are no loose sticks yet. A bundle can still be opened."},
+   "hi": {"title":"शून्य में से घटाना, और शून्य घटाना","prompt":"ख़ाली हाथ आगे कीजिए और बच्चे से उसमें से 4 तीलियाँ लेने को कहिए। फिर 4 तीलियाँ रखिए और कहिए कि एक भी न लो। 0 − 4 और 4 − 0 लिखिए और पूछिए कि कौन-सा किसका है। अब बंडलों से 40 − 14 कीजिए। 0 का मतलब है कि अभी कोई खुली तीली नहीं है। बंडल तो खोला जा सकता है।"}
+  },
+  {
+   "id": "digit-that-gave",
+   "en": {"title":"The digit that has already lent one","prompt":"After borrowing, the top number has new digits. Ask the child to cross out the old digit and write the new one above it, then cover the old one with a finger and read the column aloud. A digit that has become 0, or one less, is an ordinary digit. Its column is done like any other, and it may need to borrow too."},
+   "hi": {"title":"जो अंक उधार दे चुका है","prompt":"उधार लेने के बाद ऊपर की संख्या के अंक बदल जाते हैं। बच्चे से कहिए कि पुराना अंक काटकर उसके ऊपर नया अंक लिखे, फिर पुराने अंक को उँगली से ढककर कॉलम को ज़ोर से पढ़े। जो अंक एक कम हो गया या 0 बन गया, वह भी एक साधारण अंक है। उसका कॉलम भी बाक़ी की तरह होगा, और उसे भी उधार लेना पड़ सकता है।"}
+  },
+  {
+   "id": "empty-place",
+   "en": {"title":"Where the bottom number is shorter","prompt":"Put out 178 as 1 hundred, 7 bundles and 8 loose sticks. Take away 5. Ask what happened to the bundles and the hundred. Nobody touched them, so they are still there and they belong in the answer. An empty place below means nothing is taken from that pile."},
+   "hi": {"title":"जहाँ नीचे की संख्या छोटी हो","prompt":"178 के लिए 1 सैकड़ा, 7 बंडल और 8 खुली तीलियाँ रखिए। इनमें से 5 घटाइए। पूछिए: बंडलों और सैकड़े का क्या हुआ? उन्हें किसी ने छुआ नहीं, इसलिए वे वहीं हैं और उत्तर में भी आएँगे। नीचे ख़ाली जगह का मतलब है कि उस ढेरी में से कुछ नहीं घटाना।"}
+  },
+  {
+   "id": "equal-digits",
+   "en": {"title":"When the two digits are the same","prompt":"Put out 4 sticks and take away 4. Ask how many are left and how we write that. Then write 40 and 4 and ask what the 0 is doing. It keeps the other digit in its place, so it has to be written. Taking 4 from 4 needs no borrowing: there were enough."},
+   "hi": {"title":"जब ऊपर-नीचे के अंक बराबर हों","prompt":"4 तीलियाँ रखिए और चारों घटा दीजिए। पूछिए: कितनी बचीं, और इसे कैसे लिखते हैं? फिर 40 और 4 लिखिए और पूछिए कि 0 क्या कर रहा है। वह दूसरे अंक को उसकी जगह पर रखता है, इसलिए उसे लिखना ज़रूरी है। 4 में से 4 घटाने के लिए उधार नहीं चाहिए, तीलियाँ पूरी थीं।"}
+  },
+  {
+   "id": "read-the-sign",
+   "en": {"title":"Reading the sign first","prompt":"Before any writing, ask the child to read the sum aloud and say whether the answer will be more or less than the top number. Then let them do it. When the answer is written, ask the same question again and let them check it themselves."},
+   "hi": {"title":"पहले चिह्न पढ़ना","prompt":"लिखने से पहले बच्चे से सवाल ज़ोर से पढ़वाइए और पूछिए कि उत्तर ऊपर की संख्या से ज़्यादा होगा या कम। फिर सवाल करने दीजिए। उत्तर लिखने के बाद यही बात फिर पूछिए और उसे ख़ुद जाँचने दीजिए।"}
+  }
+ ],
+ "methods": [
+  {
+   "id": "smaller-from-larger",
+   "lesson": "top-too-small",
+   "words": {"en":"taking the smaller digit from the larger in every column","hi":"हर कॉलम में बड़े अंक में से छोटा अंक घटाना, चाहे बड़ा अंक नीचे हो"},
+   "rules": {"column":[{"if":"less","do":"writeDifference"}],"rank":5},
+   "example": {"top":253,"bottom":118,"right":"135","written":"145"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"SMALLER/FROM/LARGER","page":39,"examplePage":40,"examples":[{"top":253,"bottom":118,"answer":"145"}],"seen":{"alone":103,"withOthers":12,"of":1147}},{"report":"vanlehn-1982","name":"SMALLER/FROM/LARGER","page":41,"examples":[{"top":81,"bottom":38,"answer":"57"}],"seen":{"alone":106,"withOthers":18,"of":1138}},{"report":"bbn-1977","page":108,"examples":[{"top":15300,"bottom":9522,"answer":"14222"}]}]
+  },
+  {
+   "id": "stops-at-zero",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"adding the borrowed ten but lowering nothing when the next digit is 0","hi":"पड़ोस में 0 हो तो दस जोड़ लेना, पर किसी अंक को कम न करना"},
+   "rules": {"take":[{"if":"topZero","do":"skip"}],"rank":3},
+   "example": {"top":203,"bottom":178,"right":"25","written":"35"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"STOPS/BORROW/AT/ZERO","page":40,"examples":[{"top":203,"bottom":178,"answer":"35"}],"seen":{"alone":34,"withOthers":30,"of":1147}},{"report":"vanlehn-1982","name":"STOPS/BORROW/AT/ZERO","page":41,"examples":[{"top":404,"bottom":187,"answer":"227"}],"seen":{"alone":34,"withOthers":33,"of":1138}}]
+  },
+  {
+   "id": "across-zero",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"jumping over a 0 to borrow from the digit beyond it, and leaving the 0 as it was","hi":"0 को छोड़कर उसके आगे वाले अंक से उधार लेना, और 0 को वैसा ही रहने देना"},
+   "rules": {"take":[{"if":"topZero","do":"left"}],"rank":3},
+   "example": {"top":303,"bottom":78,"right":"225","written":"135"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/ACROSS/ZERO","page":32,"examples":[{"top":303,"bottom":78,"answer":"135"}],"seen":{"alone":13,"withOthers":29,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/ACROSS/ZERO","page":37,"examples":[{"top":904,"bottom":7,"answer":"807"},{"top":904,"bottom":237,"answer":"577"}],"seen":{"alone":18,"withOthers":33,"of":1138}},{"report":"bbn-1977","page":109,"examples":[{"top":15300,"bottom":9522,"answer":"5688"}]}]
+  },
+  {
+   "id": "zero-take-n-is-n",
+   "lesson": "zero-facts",
+   "words": {"en":"writing the bottom digit when the top digit is 0 (0 − 4 written as 4)","hi":"ऊपर 0 हो तो नीचे का अंक ही लिख देना (0 − 4 का उत्तर 4)"},
+   "rules": {"column":[{"if":"topZero","do":"writeBottom"}]},
+   "example": {"top":140,"bottom":21,"right":"119","written":"121"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"DIFF/0-N=N","page":37,"examples":[{"top":140,"bottom":21,"answer":"121"}],"seen":{"alone":1,"withOthers":37,"of":1147}},{"report":"vanlehn-1982","name":"DIFF/0-N=N","page":40,"examples":[{"top":80,"bottom":27,"answer":"67"}],"seen":{"alone":2,"withOthers":38,"of":1138}},{"report":"bbn-1977","page":109,"examples":[{"top":15300,"bottom":9522,"answer":"5822"}]}]
+  },
+  {
+   "id": "no-reduce",
+   "lesson": "neighbour-one-less",
+   "words": {"en":"borrowing ten but never making the next digit one less","hi":"दस उधार लेना, पर पड़ोस के अंक को एक कम न करना"},
+   "rules": {"noTake":true,"rank":3},
+   "example": {"top":143,"bottom":28,"right":"115","written":"125"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/NO/DECREMENT","page":34,"examplePage":35,"examples":[{"top":143,"bottom":28,"answer":"125"}],"seen":{"alone":10,"withOthers":8,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/NO/DECREMENT","page":38,"examples":[{"top":62,"bottom":44,"answer":"28"}],"seen":{"alone":12,"withOthers":10,"of":1138}},{"report":"bbn-1977","page":108,"examples":[{"top":15300,"bottom":9522,"answer":"16888"}]}]
+  },
+  {
+   "id": "across-zero-over-zero",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"jumping over a 0 to borrow when there is a 0 below it too","hi":"ऊपर और नीचे दोनों जगह 0 हो, तो उसे छोड़कर आगे के अंक से उधार लेना"},
+   "rules": {"take":[{"if":"topZero bottomZero","do":"left"}],"rank":2},
+   "example": {"top":303,"bottom":208,"right":"95","written":"5"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/ACROSS/ZERO/OVER/ZERO","page":32,"examples":[{"top":303,"bottom":208,"answer":"5"}],"seen":{"alone":1,"withOthers":14,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/ACROSS/ZERO/OVER/ZERO","page":37,"examples":[{"top":802,"bottom":304,"answer":"308"}],"seen":{"alone":1,"withOthers":18,"of":1138}}],
+   "note": "For 802 − 304 the 1982 report prints 308. Its own rule gives 408, so the printed answer looks like a misprint."
+  },
+  {
+   "id": "zero-take-n-is-n-unless-changed",
+   "lesson": "zero-facts",
+   "words": {"en":"writing the bottom digit when the top digit is 0, except where the 0 came from lending","hi":"ऊपर पहले से 0 हो तो नीचे का अंक लिख देना, पर उधार देने से बने 0 पर ऐसा न करना"},
+   "rules": {"column":[{"if":"topZero !changed","do":"writeBottom"}]},
+   "example": {"top":80,"bottom":25,"right":"55","written":"65"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"0-N=N/EXCEPT/AFTER/BORROW","page":31,"examples":[{"top":80,"bottom":25,"answer":"65"}],"seen":{"alone":4,"withOthers":7,"of":1147}},{"report":"vanlehn-1982","name":"0-N=N/EXCEPT/AFTER/BORROW","page":36,"examples":[{"top":906,"bottom":484,"answer":"582"}],"seen":{"alone":3,"withOthers":14,"of":1138}}]
+  },
+  {
+   "id": "from-zero-is-nine",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"turning a 0 into 9 when borrowing from it, without going on to the next digit","hi":"0 से उधार लेते समय उसे 9 बना देना, पर उसके आगे के अंक को कम न करना"},
+   "rules": {"take":[{"if":"topZero","do":"set9"}],"rank":3},
+   "example": {"top":103,"bottom":45,"right":"58","written":"158"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/FROM/ZERO","page":34,"examples":[{"top":103,"bottom":45,"answer":"158"}],"seen":{"alone":10,"withOthers":4,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/FROM/ZERO","page":38,"examples":[{"top":306,"bottom":187,"answer":"219"},{"top":3006,"bottom":1807,"answer":"1299"},{"top":103,"bottom":45,"answer":"158"}],"seen":{"alone":11,"withOthers":4,"of":1138}},{"report":"bbn-1977","page":109,"examples":[{"top":15300,"bottom":9522,"answer":"5878"}]}]
+  },
+  {
+   "id": "once-then-smaller-from-larger",
+   "lesson": "top-too-small",
+   "words": {"en":"borrowing once, then taking the smaller digit from the larger in the later columns","hi":"एक बार उधार लेना, फिर आगे के कॉलम में बड़े अंक में से छोटा अंक घटाना"},
+   "rules": {"column":[{"if":"less borrowedBefore","do":"writeDifference"}],"rank":4},
+   "example": {"top":133,"bottom":38,"right":"95","written":"115"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/ONCE/THEN/SMALLER/FROM/LARGER","page":35,"examples":[{"top":133,"bottom":38,"answer":"115"}],"seen":{"alone":0,"withOthers":12,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/ONCE/THEN/SMALLER/FROM/LARGER","page":38,"examples":[{"top":7127,"bottom":2389,"answer":"5278"}],"seen":{"alone":1,"withOthers":13,"of":1138}}]
+  },
+  {
+   "id": "across-zero-over-blank",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"jumping over a 0 to borrow when there is nothing below it","hi":"जिस 0 के नीचे कुछ न लिखा हो, उसे छोड़कर आगे के अंक से उधार लेना"},
+   "rules": {"take":[{"if":"topZero bottomBlank","do":"left"}],"rank":2},
+   "example": {"top":103,"bottom":8,"right":"95","written":"5"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/ACROSS/ZERO/OVER/BLANK","page":32,"examples":[{"top":103,"bottom":8,"answer":"5"}],"seen":{"alone":0,"withOthers":10,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/ACROSS/ZERO/OVER/BLANK","page":37,"examples":[{"top":402,"bottom":6,"answer":"306"}],"seen":{"alone":1,"withOthers":12,"of":1138}}]
+  },
+  {
+   "id": "zero-take-n-is-zero",
+   "lesson": "zero-facts",
+   "words": {"en":"writing 0 when the top digit is 0 (0 − 4 written as 0)","hi":"ऊपर 0 हो तो उत्तर में भी 0 लिख देना (0 − 4 का उत्तर 0)"},
+   "rules": {"column":[{"if":"topZero","do":"writeZero"}]},
+   "example": {"top":140,"bottom":21,"right":"119","written":"120"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"DIFF/0-N=0","page":37,"examples":[{"top":140,"bottom":21,"answer":"120"}],"seen":{"alone":0,"withOthers":10,"of":1147}},{"report":"vanlehn-1982","name":"DIFF/0-N=0","page":39,"examples":[{"top":40,"bottom":21,"answer":"20"}],"seen":{"alone":0,"withOthers":12,"of":1138}},{"report":"bbn-1977","page":109,"examples":[{"top":15300,"bottom":9522,"answer":"5800"}]}]
+  },
+  {
+   "id": "reduce-only-if-bottom-smaller",
+   "lesson": "neighbour-one-less",
+   "words": {"en":"making the next digit one less only when the digit below it is smaller","hi":"पड़ोस के अंक को तभी एक कम करना जब उसके नीचे का अंक उससे छोटा हो"},
+   "rules": {"take":[{"if":"lessOrEqual","do":"skip"}],"rank":2},
+   "example": {"top":563,"bottom":388,"right":"175","written":"185"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/DON'T/DECREMENT/UNLESS/BOTTOM/SMALLER","page":33,"examples":[{"top":563,"bottom":388,"answer":"185"}],"seen":{"alone":2,"withOthers":2,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/DON'T/DECREMENT/UNLESS/BOTTOM/SMALLER","page":37,"examples":[{"top":732,"bottom":484,"answer":"258"},{"top":732,"bottom":434,"answer":"308"}],"seen":{"alone":7,"withOthers":2,"of":1138}}]
+  },
+  {
+   "id": "no-reduce-top-smaller",
+   "lesson": "neighbour-one-less",
+   "words": {"en":"leaving the next digit as it is when it is smaller than the digit below it","hi":"पड़ोस का अंक अपने नीचे के अंक से छोटा हो, तो उसे एक कम न करना"},
+   "rules": {"take":[{"if":"less","do":"skip"}],"rank":2},
+   "example": {"top":563,"bottom":388,"right":"175","written":"185"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/DON'T/DECREMENT/TOP/SMALLER","page":33,"examples":[{"top":563,"bottom":388,"answer":"185"}],"seen":{"alone":2,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/DON'T/DECREMENT/TOP/SMALLER","page":37,"examples":[{"top":732,"bottom":484,"answer":"258"},{"top":732,"bottom":434,"answer":"298"}],"seen":{"alone":2,"withOthers":6,"of":1138}}]
+  },
+  {
+   "id": "quit-at-blank",
+   "lesson": "empty-place",
+   "words": {"en":"stopping where the bottom number ends","hi":"जहाँ नीचे की संख्या ख़त्म होती है, वहीं रुक जाना"},
+   "rules": {"first":[{"if":"bottomBlank","do":"stop"}]},
+   "example": {"top":178,"bottom":59,"right":"119","written":"19"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"QUIT/WHEN/BOTTOM/BLANK","page":39,"examples":[{"top":178,"bottom":59,"answer":"19"}],"seen":{"alone":0,"withOthers":5,"of":1147}},{"report":"vanlehn-1982","name":"QUIT/WHEN/BOTTOM/BLANK","page":41,"examples":[{"top":439,"bottom":4,"answer":"5"}],"seen":{"alone":2,"withOthers":6,"of":1138}}]
+  },
+  {
+   "id": "no-reduce-except-last",
+   "lesson": "neighbour-one-less",
+   "words": {"en":"making the next digit one less only when it is the leftmost digit","hi":"पड़ोस के अंक को तभी एक कम करना जब वह सबसे बायाँ अंक हो"},
+   "rules": {"take":[{"if":"!last","do":"skip"}],"rank":3},
+   "example": {"top":313,"bottom":228,"right":"85","written":"95"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/NO/DECREMENT/EXCEPT/LAST","page":35,"examples":[{"top":313,"bottom":228,"answer":"95"}],"seen":{"alone":4,"withOthers":2,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/NO/DECREMENT/EXCEPT/LAST","page":38,"examples":[{"top":6262,"bottom":4444,"answer":"1828"}],"seen":{"alone":6,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "zero-becomes-ten",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"turning a 0 into 10 when borrowing, and not taking the one away from that 10","hi":"0 को 10 बना लेना, पर उस 10 में से उधार दिया हुआ एक कम न करना"},
+   "rules": {"take":[{"if":"topZero","do":"left set10"}],"rank":3},
+   "example": {"top":603,"bottom":138,"right":"465","written":"475"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"DON'T/DECREMENT/ZERO","page":38,"examples":[{"top":603,"bottom":138,"answer":"475"}],"seen":{"alone":3,"withOthers":4,"of":1147}},{"report":"vanlehn-1982","name":"DON'T/DECREMENT/ZERO","page":40,"examples":[{"top":506,"bottom":318,"answer":"198"}],"seen":{"alone":4,"withOthers":3,"of":1138}},{"report":"bbn-1977","page":109,"examples":[{"top":15300,"bottom":9522,"answer":"5788"}]}]
+  },
+  {
+   "id": "zero-n-n-after-take",
+   "lesson": "digit-that-gave",
+   "words": {"en":"writing the bottom digit when the top digit has become 0 after lending","hi":"उधार देने के बाद ऊपर 0 बच जाए, तो नीचे का अंक लिख देना"},
+   "rules": {"column":[{"if":"topZero changed","do":"writeBottom"}]},
+   "example": {"top":113,"bottom":28,"right":"85","written":"125"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"0-N=N/AFTER/BORROW","page":31,"examples":[{"top":113,"bottom":28,"answer":"125"}],"seen":{"alone":1,"withOthers":6,"of":1147}},{"report":"vanlehn-1982","name":"0-N=N/AFTER/BORROW","page":36,"examples":[{"top":512,"bottom":136,"answer":"436"}],"seen":{"alone":1,"withOthers":6,"of":1138}}]
+  },
+  {
+   "id": "ignore-leftmost-one",
+   "lesson": "empty-place",
+   "words": {"en":"leaving out a 1 at the far left that has nothing below it","hi":"सबसे बाएँ वाले 1 को, जिसके नीचे कुछ न हो, उत्तर में न लिखना"},
+   "rules": {"first":[{"if":"bottomBlank topOne last","do":"stop"}]},
+   "example": {"top":188,"bottom":33,"right":"155","written":"55"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"IGNORE/LEFTMOST/ONE/OVER/BLANK","page":39,"examples":[{"top":188,"bottom":33,"answer":"55"}],"seen":{"alone":0,"withOthers":6,"of":1147}},{"report":"vanlehn-1982","name":"IGNORE/LEFTMOST/ONE/OVER/BLANK","page":40,"examples":[{"top":143,"bottom":22,"answer":"21"}],"seen":{"alone":1,"withOthers":6,"of":1138}}]
+  },
+  {
+   "id": "always-from-leftmost",
+   "lesson": "neighbour-one-less",
+   "words": {"en":"always borrowing from the leftmost digit","hi":"हर बार सबसे बाएँ अंक से उधार लेना"},
+   "rules": {"takeFrom":"leftmost"},
+   "example": {"top":602,"bottom":137,"right":"465","written":"375"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"ALWAYS/BORROW/LEFT","page":32,"examples":[{"top":602,"bottom":137,"answer":"375"}],"seen":{"alone":6,"withOthers":0,"of":1147}},{"report":"vanlehn-1982","name":"ALWAYS/BORROW/LEFT","page":36,"examples":[{"top":733,"bottom":216,"answer":"427"}],"seen":{"alone":6,"withOthers":0,"of":1138}}]
+  },
+  {
+   "id": "one-one-zero-after-take",
+   "lesson": "digit-that-gave",
+   "words": {"en":"writing 0 for 1 over 1, although the top 1 has already lent one","hi":"ऊपर-नीचे 1 हो तो 0 लिख देना, जबकि ऊपर का 1 उधार दे चुका है"},
+   "rules": {"column":[{"if":"topZero changed wasEqual","do":"writeZero"}],"rank":0},
+   "example": {"top":113,"bottom":18,"right":"95","written":"105"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"1-1=0/AFTER/BORROW","page":31,"examples":[{"top":113,"bottom":18,"answer":"105"}],"seen":{"alone":1,"withOthers":7,"of":1147}},{"report":"vanlehn-1982","name":"1-1=0/AFTER/BORROW","page":36,"examples":[{"top":812,"bottom":518,"answer":"304"}],"seen":{"alone":1,"withOthers":5,"of":1138}}]
+  },
+  {
+   "id": "into-one-is-ten",
+   "lesson": "digit-that-gave",
+   "words": {"en":"counting a 1 as 10 instead of 11 after borrowing for it","hi":"1 के लिए उधार लेकर उसे 11 की जगह 10 मानना"},
+   "rules": {"add":[{"if":"topOne","do":"set10"}]},
+   "example": {"top":321,"bottom":89,"right":"232","written":"221"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/INTO/ONE=TEN","page":34,"examples":[{"top":321,"bottom":89,"answer":"221"}],"seen":{"alone":0,"withOthers":5,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/INTO/ONE=TEN","page":38,"examples":[{"top":71,"bottom":38,"answer":"32"}],"seen":{"alone":0,"withOthers":6,"of":1138}}]
+  },
+  {
+   "id": "forget-over-blank",
+   "lesson": "neighbour-one-less",
+   "words": {"en":"leaving the next digit as it is when there is nothing below it","hi":"जिस अंक के नीचे कुछ न हो, उससे उधार लेकर भी उसे एक कम न करना"},
+   "rules": {"take":[{"if":"bottomBlank","do":"skip"}],"rank":2},
+   "example": {"top":143,"bottom":88,"right":"55","written":"155"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"FORGET/BORROW/OVER/BLANKS","page":38,"examples":[{"top":143,"bottom":88,"answer":"155"}],"seen":{"alone":1,"withOthers":3,"of":1147}},{"report":"vanlehn-1982","name":"FORGET/BORROW/OVER/BLANKS","page":40,"examples":[{"top":347,"bottom":9,"answer":"348"}],"seen":{"alone":1,"withOthers":5,"of":1138}},{"report":"bbn-1977","page":108,"examples":[{"top":15300,"bottom":9522,"answer":"15778"}]}]
+  },
+  {
+   "id": "equal-after-take-borrows",
+   "lesson": "equal-digits",
+   "words": {"en":"borrowing once more when the two digits have become equal after lending","hi":"उधार देने के बाद ऊपर-नीचे के अंक बराबर हो जाएँ, तो फिर से उधार लेना"},
+   "rules": {"column":[{"if":"equal changed !last","do":"borrow"}],"rank":2},
+   "example": {"top":1073,"bottom":168,"right":"905","written":"8105"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"N-N/AFTER/BORROW/CAUSES/BORROW","page":39,"examples":[{"top":1073,"bottom":168,"answer":"8105"}],"seen":{"alone":0,"withOthers":2,"of":1147}},{"report":"vanlehn-1982","name":"N-N/AFTER/BORROW/CAUSES/BORROW","page":41,"examples":[{"top":953,"bottom":147,"answer":"7106"}],"seen":{"alone":0,"withOthers":6,"of":1138}}]
+  },
+  {
+   "id": "only-from-top-smaller",
+   "lesson": "neighbour-one-less",
+   "words": {"en":"borrowing only from a column where the top digit is the smaller one","hi":"उधार सिर्फ़ उस कॉलम से लेना जहाँ ऊपर का अंक नीचे के अंक से छोटा हो"},
+   "rules": {"takeFrom":"topSmaller"},
+   "example": {"top":9283,"bottom":3566,"right":"5717","written":"5627"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/ONLY/FROM/TOP/SMALLER","page":42,"examples":[{"top":9283,"bottom":3566,"answer":"5627"}],"seen":{"alone":1,"withOthers":3,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/ONLY/FROM/TOP/SMALLER","page":38,"examples":[{"top":9283,"bottom":3566,"answer":"5627"}],"seen":{"alone":1,"withOthers":5,"of":1138}}]
+  },
+  {
+   "id": "zero-n-zero-unless-changed",
+   "lesson": "zero-facts",
+   "words": {"en":"writing 0 when the top digit is 0, except where the 0 came from lending","hi":"ऊपर पहले से 0 हो तो उत्तर में 0 लिखना, पर उधार देने से बने 0 पर ऐसा न करना"},
+   "rules": {"column":[{"if":"topZero !changed","do":"writeZero"}]},
+   "example": {"top":80,"bottom":25,"right":"55","written":"60"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"0-N=0/EXCEPT/AFTER/BORROW","page":31,"examples":[{"top":80,"bottom":25,"answer":"60"}],"seen":{"alone":0,"withOthers":2,"of":1147}},{"report":"vanlehn-1982","name":"0-N=0/EXCEPT/AFTER/BORROW","page":36,"examples":[{"top":906,"bottom":484,"answer":"502"}],"seen":{"alone":0,"withOthers":5,"of":1138}}]
+  },
+  {
+   "id": "zero-n-and-small-large-zero",
+   "lesson": "top-too-small",
+   "words": {"en":"writing 0 where the top digit is too small, and the bottom digit where the top digit is 0","hi":"ऊपर का अंक छोटा पड़े तो 0 लिखना, और ऊपर 0 हो तो नीचे का अंक लिखना"},
+   "rules": {"column":[{"if":"topZero","do":"writeBottom"},{"if":"less","do":"writeZero"}],"rank":5},
+   "example": {"top":204,"bottom":119,"right":"85","written":"110"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/DIFF/0-N=N&SMALL-LARGE=0","page":33,"examples":[{"top":204,"bottom":119,"answer":"110"}],"seen":{"alone":4,"withOthers":0,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/DIFF/0-N=N&SMALL-LARGE=0","page":37,"examples":[{"top":304,"bottom":179,"answer":"270"}],"seen":{"alone":5,"withOthers":0,"of":1138}},{"report":"bbn-1977","page":108,"examples":[{"top":15300,"bottom":9522,"answer":"10022"}]}]
+  },
+  {
+   "id": "stops-at-several-zeros",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"adding the borrowed ten but lowering nothing when two or more zeros come in a row","hi":"एक साथ दो या ज़्यादा 0 हों तो दस जोड़ लेना, पर किसी अंक को कम न करना"},
+   "rules": {"take":[{"if":"topZero nextTopZero","do":"skip"}],"rank":2},
+   "example": {"top":1003,"bottom":358,"right":"645","written":"655"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"STOPS/BORROW/AT/MULTIPLE/ZERO","page":40,"examples":[{"top":1003,"bottom":358,"answer":"655"}],"seen":{"alone":2,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"STOPS/BORROW/AT/MULTIPLE/ZERO","page":41,"examples":[{"top":4004,"bottom":9,"answer":"4005"}],"seen":{"alone":4,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "smaller-from-larger-instead-of-zero",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"taking the smaller digit from the larger when the next digit is 0","hi":"पड़ोस में 0 हो तो उधार लेने की जगह बड़े अंक में से छोटा अंक घटाना"},
+   "rules": {"column":[{"if":"less nextTopZero","do":"writeDifference"}],"rank":4},
+   "example": {"top":101,"bottom":56,"right":"45","written":"55"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"SMALLER/FROM/LARGER/INSTEAD/OF/BORROW/FROM/ZERO","page":40,"examples":[{"top":101,"bottom":56,"answer":"55"}],"seen":{"alone":0,"withOthers":5,"of":1147}},{"report":"vanlehn-1982","name":"SMALLER/FROM/LARGER/INSTEAD/OF/BORROW/FROM/ZERO","page":41,"examples":[{"top":306,"bottom":8,"answer":"302"},{"top":306,"bottom":148,"answer":"162"}],"seen":{"alone":0,"withOthers":5,"of":1138}}]
+  },
+  {
+   "id": "one-one-one-after-take",
+   "lesson": "digit-that-gave",
+   "words": {"en":"writing 1 for 1 over 1 after the top 1 has lent one","hi":"ऊपर-नीचे 1 हो और ऊपर का 1 उधार दे चुका हो, तो 1 लिख देना"},
+   "rules": {"column":[{"if":"topZero changed wasEqual","do":"writeBottom"}],"rank":0},
+   "example": {"top":113,"bottom":18,"right":"95","written":"115"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"1-1=1/AFTER/BORROW","page":31,"examples":[{"top":113,"bottom":18,"answer":"115"}],"seen":{"alone":0,"withOthers":2,"of":1147}},{"report":"vanlehn-1982","name":"1-1=1/AFTER/BORROW","page":36,"examples":[{"top":812,"bottom":518,"answer":"314"}],"seen":{"alone":1,"withOthers":4,"of":1138}}]
+  },
+  {
+   "id": "smaller-from-larger-when-changed",
+   "lesson": "top-too-small",
+   "words": {"en":"taking the smaller digit from the larger in a column that has already lent one","hi":"जो कॉलम उधार दे चुका है, उसमें बड़े अंक में से छोटा अंक घटाना"},
+   "rules": {"column":[{"if":"less changed","do":"writeDifference"}],"rank":4},
+   "example": {"top":133,"bottom":38,"right":"95","written":"115"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"SMALLER/FROM/LARGER/WHEN/BORROWED/FROM","page":40,"examples":[{"top":133,"bottom":38,"answer":"115"}],"seen":{"alone":0,"withOthers":7,"of":1147}},{"report":"vanlehn-1982","name":"SMALLER/FROM/LARGER/WHEN/BORROWED/FROM","page":41,"examples":[{"top":824,"bottom":157,"answer":"747"}],"seen":{"alone":0,"withOthers":5,"of":1138}}]
+  },
+  {
+   "id": "simple-stutter",
+   "lesson": "empty-place",
+   "words": {"en":"taking a one-digit number away from every column","hi":"नीचे एक ही अंक हो तो उसे हर कॉलम में से घटाना"},
+   "rules": {"whole":"simpleStutter"},
+   "example": {"top":348,"bottom":2,"right":"346","written":"126"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"SIMPLE/PROBLEM/STUTTER/SUBTRACT","page":42,"examples":[{"top":348,"bottom":2,"answer":"126"}],"seen":{"alone":1,"withOthers":0,"of":1147}},{"report":"vanlehn-1982","name":"SIMPLE/PROBLEM/STUTTER/SUBTRACT","page":41,"examples":[{"top":348,"bottom":2,"answer":"126"}],"seen":{"alone":2,"withOthers":3,"of":1138}}],
+   "note": "The 1985 report limits this to top numbers of three digits or more, the 1982 report to two or more. This follows 1985."
+  },
+  {
+   "id": "zero-n-zero-after-take",
+   "lesson": "digit-that-gave",
+   "words": {"en":"writing 0 when the top digit has become 0 after lending","hi":"उधार देने के बाद ऊपर 0 बच जाए, तो उत्तर में 0 लिख देना"},
+   "rules": {"column":[{"if":"topZero changed","do":"writeZero"}]},
+   "example": {"top":113,"bottom":28,"right":"85","written":"105"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"0-N=0/AFTER/BORROW","page":31,"examples":[{"top":113,"bottom":28,"answer":"105"}],"seen":{"alone":2,"withOthers":3,"of":1147}},{"report":"vanlehn-1982","name":"0-N=0/AFTER/BORROW","page":36,"examples":[{"top":914,"bottom":486,"answer":"508"}],"seen":{"alone":2,"withOthers":2,"of":1138}}]
+  },
+  {
+   "id": "stutter",
+   "lesson": "empty-place",
+   "words": {"en":"repeating the leftmost bottom digit under the empty places","hi":"नीचे की ख़ाली जगहों पर भी नीचे का सबसे बायाँ अंक दोहराकर घटाना"},
+   "rules": {"whole":"stutter"},
+   "example": {"top":4369,"bottom":22,"right":"4347","written":"2147"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"STUTTER/SUBTRACT","page":42,"examples":[{"top":4369,"bottom":22,"answer":"2147"}],"seen":{"alone":2,"withOthers":0,"of":1147}},{"report":"vanlehn-1982","name":"STUTTER/SUBTRACT","page":41,"examples":[{"top":4369,"bottom":22,"answer":"2147"}],"seen":{"alone":2,"withOthers":2,"of":1138}}]
+  },
+  {
+   "id": "skip-equal",
+   "lesson": "neighbour-one-less",
+   "words": {"en":"passing over a digit that equals the one below it, and borrowing from the digit beyond","hi":"जिस अंक के नीचे वही अंक हो, उसे छोड़कर आगे के अंक से उधार लेना"},
+   "rules": {"take":[{"if":"equal","do":"left"}],"rank":2},
+   "example": {"top":293,"bottom":198,"right":"95","written":"5"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/SKIP/EQUAL","page":35,"examples":[{"top":293,"bottom":198,"answer":"5"}],"seen":{"alone":0,"withOthers":4,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/SKIP/EQUAL","page":39,"examples":[{"top":923,"bottom":427,"answer":"406"}],"seen":{"alone":0,"withOthers":4,"of":1138}}]
+  },
+  {
+   "id": "all-zeros-nine",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"turning every 0 in a row into 9, even the one that needed the ten","hi":"एक साथ आए सभी 0 को 9 बना देना, उस 0 को भी जिसे दस चाहिए था"},
+   "rules": {"add":[{"if":"topZero nextWasZero","do":"set9"}]},
+   "example": {"top":400,"bottom":199,"right":"201","written":"200"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"DECREMENT/ALL/ON/MULTIPLE/ZERO","page":36,"examples":[{"top":400,"bottom":199,"answer":"200"}],"seen":{"alone":3,"withOthers":3,"of":1147}},{"report":"vanlehn-1982","name":"DECREMENT/ALL/ON/MULTIPLE/ZERO","page":39,"examples":[{"top":600,"bottom":142,"answer":"457"}],"seen":{"alone":2,"withOthers":2,"of":1138}}]
+  },
+  {
+   "id": "only-leftmost-zero-nine",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"in a row of zeros, making the leftmost 9 and the others 10, and taking nothing from the digit beyond","hi":"एक साथ आए 0 में सबसे बाएँ को 9 और बाक़ी को 10 बनाना, और उसके आगे के अंक को कम न करना"},
+   "rules": {"take":[{"if":"topZero !nextTopZero","do":"set9"},{"if":"topZero","do":"set10 left"}],"rank":3},
+   "example": {"top":1003,"bottom":958,"right":"45","written":"1055"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"DECREMENT/LEFTMOST/ZERO/ONLY","page":36,"examples":[{"top":1003,"bottom":958,"answer":"1055"}],"seen":{"alone":1,"withOthers":0,"of":1147}},{"report":"vanlehn-1982","name":"DECREMENT/LEFTMOST/ZERO/ONLY","page":39,"examples":[{"top":1003,"bottom":958,"answer":"1055"}],"seen":{"alone":2,"withOthers":2,"of":1138}}]
+  },
+  {
+   "id": "zeros-by-place-right",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"lowering the zeros in a row by 1, then 2, then 3, counting from the right","hi":"एक साथ आए 0 को दाएँ से गिनकर 1, 2, 3 कम करते जाना"},
+   "rules": {"whole":"zerosByRight"},
+   "example": {"top":8002,"bottom":1714,"right":"6288","written":"6188"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"DECREMENT/MULTIPLE/ZEROS/BY/NUMBER/TO/RIGHT","page":42,"examples":[{"top":8002,"bottom":1714,"answer":"6188"}],"seen":{"alone":3,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"DECREMENT/MULTIPLE/ZEROS/BY/NUMBER/TO/RIGHT","page":39,"examples":[{"top":8002,"bottom":1714,"answer":"6188"},{"top":30005,"bottom":7,"answer":"27898"}],"seen":{"alone":3,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "zero-n-n-from-zero",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"writing the bottom digit when the top digit is 0 and the next digit is 0 too","hi":"ऊपर 0 हो और पड़ोस में भी 0 हो, तो नीचे का अंक लिख देना"},
+   "rules": {"column":[{"if":"topZero nextTopZero","do":"writeBottom"}]},
+   "example": {"top":1003,"bottom":892,"right":"111","written":"291"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"DIFF/0-N=N/WHEN/BORROW/FROM/ZERO","page":37,"examples":[{"top":1003,"bottom":892,"answer":"291"}],"seen":{"alone":0,"withOthers":2,"of":1147}},{"report":"vanlehn-1982","name":"DIFF/0-N=N/WHEN/BORROW/FROM/ZERO","page":40,"examples":[{"top":100,"bottom":32,"answer":"72"},{"top":400,"bottom":248,"answer":"168"}],"seen":{"alone":0,"withOthers":4,"of":1138}}]
+  },
+  {
+   "id": "n-take-zero-is-zero",
+   "lesson": "zero-facts",
+   "words": {"en":"writing 0 when the bottom digit is 0 (5 − 0 written as 0)","hi":"नीचे 0 हो तो उत्तर में 0 लिख देना (5 − 0 का उत्तर 0)"},
+   "rules": {"column":[{"if":"bottomZero","do":"writeZero"}]},
+   "example": {"top":403,"bottom":208,"right":"195","written":"105"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"DIFF/N-0=0","page":37,"examples":[{"top":403,"bottom":208,"answer":"105"}],"seen":{"alone":0,"withOthers":2,"of":1147}},{"report":"vanlehn-1982","name":"DIFF/N-0=0","page":40,"examples":[{"top":57,"bottom":20,"answer":"30"}],"seen":{"alone":0,"withOthers":4,"of":1138}}]
+  },
+  {
+   "id": "no-zeros-written",
+   "lesson": "equal-digits",
+   "words": {"en":"leaving the place empty when a column comes to 0","hi":"किसी कॉलम का उत्तर 0 आए तो वहाँ कुछ न लिखना"},
+   "rules": {"finish":"dropZeros"},
+   "example": {"top":24,"bottom":14,"right":"10","written":"1"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"DON'T/WRITE/ZERO","page":42,"examples":[{"top":24,"bottom":14,"answer":"1"}],"seen":{"alone":1,"withOthers":3,"of":1147}},{"report":"vanlehn-1982","name":"DON'T/WRITE/ZERO","page":40,"examples":[{"top":24,"bottom":14,"answer":"1"}],"seen":{"alone":1,"withOthers":3,"of":1138}}]
+  },
+  {
+   "id": "across-top-smaller",
+   "lesson": "neighbour-one-less",
+   "words": {"en":"when the next digit is smaller than the one below it, borrowing from further on and lowering the wrong column","hi":"पड़ोस का अंक अपने नीचे के अंक से छोटा हो तो और आगे से उधार लेना, और एक ग़लत कॉलम से कम करना"},
+   "rules": {"take":[{"if":"less","do":"plusTen causeLosesOne left"},{"if":"topZero bottomZero","do":"left"},{"if":"topZero bottomBlank","do":"left"}]},
+   "example": {"top":183,"bottom":95,"right":"88","written":"97"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/ACROSS/TOP/SMALLER/DECREMENTING/TO","page":42,"examples":[{"top":183,"bottom":95,"answer":"97"}],"seen":{"alone":2,"withOthers":0,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/ACROSS/TOP/SMALLER/DECREMENTING/TO","page":37,"examples":[{"top":183,"bottom":95,"answer":"97"},{"top":513,"bottom":268,"answer":"254"}],"seen":{"alone":2,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "zeros-by-place-left",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"lowering the zeros in a row by 1, then 2, then 3, counting from the left","hi":"एक साथ आए 0 को बाएँ से गिनकर 1, 2, 3 कम करते जाना"},
+   "rules": {"whole":"zerosByLeft"},
+   "example": {"top":8002,"bottom":1714,"right":"6288","written":"6278"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"DECREMENT/MULTIPLE/ZEROS/BY/NUMBER/TO/LEFT","page":42,"examples":[{"top":8002,"bottom":1714,"answer":"6278"}],"seen":{"alone":1,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"DECREMENT/MULTIPLE/ZEROS/BY/NUMBER/TO/LEFT","page":39,"examples":[{"top":8002,"bottom":1714,"answer":"6278"}],"seen":{"alone":2,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "skip-zero-over-blank",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"adding the borrowed ten but lowering nothing when the next digit is a 0 with nothing below it","hi":"पड़ोस में ऐसा 0 हो जिसके नीचे कुछ न हो, तो दस जोड़ लेना, पर किसी अंक को कम न करना"},
+   "rules": {"take":[{"if":"topZero bottomBlank","do":"skip"}],"rank":2},
+   "example": {"top":103,"bottom":8,"right":"95","written":"105"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"DON'T/DECREMENT/ZERO/OVER/BLANK","page":38,"examples":[{"top":103,"bottom":8,"answer":"105"}],"seen":{"alone":4,"withOthers":2,"of":1147}},{"report":"vanlehn-1982","name":"DON'T/DECREMENT/ZERO/OVER/BLANK","page":40,"examples":[{"top":305,"bottom":9,"answer":"306"}],"seen":{"alone":1,"withOthers":2,"of":1138}}]
+  },
+  {
+   "id": "one-becomes-nine-and-on",
+   "lesson": "digit-that-gave",
+   "words": {"en":"turning a 1 into 9 when borrowing from it, and then lowering the digit beyond as well","hi":"1 से उधार लेते समय उसे 9 बनाना, और उसके आगे के अंक को भी कम करना"},
+   "rules": {"take":[{"if":"topOne !nextBottomBlank","do":"set9 leftIfAny"}],"rank":2},
+   "example": {"top":313,"bottom":128,"right":"185","written":"175"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"DOUBLE/DECREMENT/ONE","page":38,"examples":[{"top":313,"bottom":128,"answer":"175"}],"seen":{"alone":1,"withOthers":2,"of":1147}},{"report":"vanlehn-1982","name":"DOUBLE/DECREMENT/ONE","page":40,"examples":[{"top":813,"bottom":515,"answer":"288"}],"seen":{"alone":1,"withOthers":2,"of":1138}}]
+  },
+  {
+   "id": "from-zero-is-ten",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"turning a 0 into 10 when borrowing from it, and taking nothing from the digit beyond","hi":"0 से उधार लेते समय उसे 10 बना देना, और उसके आगे के अंक को कम न करना"},
+   "rules": {"take":[{"if":"topZero","do":"set10"}],"rank":3},
+   "example": {"top":800,"bottom":168,"right":"632","written":"742"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/FROM/ZERO/IS/TEN","page":34,"examples":[{"top":800,"bottom":168,"answer":"742"}],"seen":{"alone":1,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/FROM/ZERO/IS/TEN","page":38,"examples":[{"top":604,"bottom":235,"answer":"479"}],"seen":{"alone":1,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "top-low-becomes-eight",
+   "lesson": "digit-that-gave",
+   "words": {"en":"turning the next digit into 8 when it is not larger than the digit below it","hi":"पड़ोस का अंक अपने नीचे के अंक से बड़ा न हो, तो उसे 8 बना देना"},
+   "rules": {"take":[{"if":"lessOrEqual","do":"set8"}],"rank":2},
+   "example": {"top":283,"bottom":198,"right":"85","written":"95"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"DECREMENT/TOP/LEQ/IS/EIGHT","page":36,"examples":[{"top":283,"bottom":198,"answer":"95"}],"seen":{"alone":1,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"DECREMENT/TOP/LEQ/IS/EIGHT","page":39,"examples":[{"top":4013,"bottom":995,"answer":"3778"}],"seen":{"alone":1,"withOthers":1,"of":1138}}],
+   "note": "For 4013 − 995 the 1982 report prints 3778. Its own rule gives 3998, so the printed answer looks like a misprint."
+  },
+  {
+   "id": "equal-borrows",
+   "lesson": "equal-digits",
+   "words": {"en":"borrowing when the two digits are equal","hi":"ऊपर-नीचे के अंक बराबर हों तब भी उधार लेना"},
+   "rules": {"column":[{"if":"equal !last","do":"borrow"}],"rank":2},
+   "example": {"top":288,"bottom":83,"right":"205","written":"1105"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"N-N/CAUSES/BORROW","page":39,"examples":[{"top":288,"bottom":83,"answer":"1105"}],"seen":{"alone":1,"withOthers":0,"of":1147}},{"report":"vanlehn-1982","name":"N-N/CAUSES/BORROW","page":41,"examples":[{"top":953,"bottom":152,"answer":"7101"}],"seen":{"alone":1,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "n-take-n-is-n",
+   "lesson": "equal-digits",
+   "words": {"en":"writing the digit itself when the two digits are equal (4 − 4 written as 4)","hi":"ऊपर-नीचे के अंक बराबर हों तो वही अंक लिख देना (4 − 4 का उत्तर 4)"},
+   "rules": {"column":[{"if":"equal","do":"writeTop"}]},
+   "example": {"top":235,"bottom":134,"right":"101","written":"131"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"DIFF/N-N=N","page":37,"examples":[{"top":235,"bottom":134,"answer":"131"}],"seen":{"alone":0,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"DIFF/N-N=N","page":40,"examples":[{"top":83,"bottom":13,"answer":"73"}],"seen":{"alone":0,"withOthers":2,"of":1138}}]
+  },
+  {
+   "id": "n-n-one-after-take",
+   "lesson": "digit-that-gave",
+   "words": {"en":"writing 1 for two equal digits after the top one has lent one","hi":"ऊपर-नीचे के अंक बराबर हों और ऊपर वाला उधार दे चुका हो, तो 1 लिख देना"},
+   "rules": {"column":[{"if":"wasEqual changed","do":"writeOne"}],"rank":0},
+   "example": {"top":354,"bottom":159,"right":"195","written":"215"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"N-N=1/AFTER/BORROW","page":39,"examples":[{"top":354,"bottom":159,"answer":"215"}],"seen":{"alone":1,"withOthers":3,"of":1147}},{"report":"vanlehn-1982","name":"N-N=1/AFTER/BORROW","page":41,"examples":[{"top":944,"bottom":348,"answer":"616"}],"seen":{"alone":0,"withOthers":2,"of":1138}}]
+  },
+  {
+   "id": "from-one-is-nine",
+   "lesson": "digit-that-gave",
+   "words": {"en":"turning a 1 into 9 when borrowing from it","hi":"1 से उधार लेते समय उसे 0 की जगह 9 बना देना"},
+   "rules": {"take":[{"if":"topOne","do":"set9"}],"rank":2},
+   "example": {"top":113,"bottom":58,"right":"55","written":"145"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/FROM/ONE/IS/NINE","page":34,"examples":[{"top":113,"bottom":58,"answer":"145"}],"seen":{"alone":0,"withOthers":2,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/FROM/ONE/IS/NINE","page":38,"examples":[{"top":316,"bottom":139,"answer":"267"}],"seen":{"alone":0,"withOthers":2,"of":1138}},{"report":"bbn-1977","page":108,"examples":[{"top":15300,"bottom":9522,"answer":"95778"}]}]
+  },
+  {
+   "id": "from-one-is-ten",
+   "lesson": "digit-that-gave",
+   "words": {"en":"turning a 1 into 10 when borrowing from it","hi":"1 से उधार लेते समय उसे 0 की जगह 10 बना देना"},
+   "rules": {"take":[{"if":"topOne","do":"set10"}],"rank":2},
+   "example": {"top":913,"bottom":78,"right":"835","written":"935"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/FROM/ONE/IS/TEN","page":34,"examples":[{"top":913,"bottom":78,"answer":"935"}],"seen":{"alone":0,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/FROM/ONE/IS/TEN","page":38,"examples":[{"top":414,"bottom":277,"answer":"237"}],"seen":{"alone":0,"withOthers":2,"of":1138}}]
+  },
+  {
+   "id": "zero-ten-until-blank",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"turning a 0 into 10 and not taking the one away from it, except where there is nothing below it","hi":"0 को 10 बनाकर उसमें से एक कम न करना, सिवाय वहाँ जहाँ नीचे कुछ न हो"},
+   "rules": {"take":[{"if":"topZero !bottomBlank","do":"left set10"}],"rank":3},
+   "example": {"top":304,"bottom":259,"right":"45","written":"55"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"DON'T/DECREMENT/ZERO/UNTIL/BOTTOM/BLANK","page":38,"examples":[{"top":304,"bottom":259,"answer":"55"}],"seen":{"alone":0,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"DON'T/DECREMENT/ZERO/UNTIL/BOTTOM/BLANK","page":40,"examples":[{"top":506,"bottom":318,"answer":"198"},{"top":304,"bottom":9,"answer":"295"}],"seen":{"alone":0,"withOthers":2,"of":1138}}]
+  },
+  {
+   "id": "one-less-over-blank",
+   "lesson": "empty-place",
+   "words": {"en":"taking 1 from each top digit that has nothing below it","hi":"ऊपर के जिस अंक के नीचे कुछ न हो, उसमें से 1 घटा देना"},
+   "rules": {"first":[{"if":"bottomBlank","do":"writeTopLessOne"}]},
+   "example": {"top":343,"bottom":28,"right":"315","written":"215"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"SUB/ONE/OVER/BLANK","page":41,"examples":[{"top":343,"bottom":28,"answer":"215"}],"seen":{"alone":0,"withOthers":2,"of":1147}},{"report":"vanlehn-1982","name":"SUB/ONE/OVER/BLANK","page":42,"examples":[{"top":548,"bottom":2,"answer":"436"}],"seen":{"alone":0,"withOthers":2,"of":1138}}]
+  },
+  {
+   "id": "x-n-zero-after-take",
+   "lesson": "digit-that-gave",
+   "words": {"en":"writing 0 in a column that has already lent one","hi":"जो कॉलम उधार दे चुका है, उसमें 0 लिख देना"},
+   "rules": {"column":[{"if":"changed !last","do":"writeZero"}],"rank":0},
+   "example": {"top":313,"bottom":98,"right":"215","written":"305"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"X-N=0/AFTER/BORROW","page":41,"examples":[{"top":313,"bottom":98,"answer":"305"}],"seen":{"alone":0,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"X-N=0/AFTER/BORROW","page":42,"examples":[{"top":234,"bottom":115,"answer":"109"}],"seen":{"alone":0,"withOthers":2,"of":1138}}]
+  },
+  {
+   "id": "adds",
+   "lesson": "read-the-sign",
+   "words": {"en":"adding the two numbers","hi":"घटाने की जगह दोनों संख्याओं को जोड़ देना"},
+   "rules": {"whole":"add"},
+   "example": {"top":118,"bottom":5,"right":"113","written":"123"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"ADD/INSTEADOF/SUB","page":42,"examples":[{"top":118,"bottom":5,"answer":"123"}],"seen":{"alone":1,"withOthers":0,"of":1147}},{"report":"vanlehn-1982","name":"ADD/INSTEADOF/SUB","page":36,"examples":[{"top":32,"bottom":15,"answer":"47"}],"seen":{"alone":1,"withOthers":0,"of":1138}},{"report":"bbn-1977","page":108,"examples":[{"top":15300,"bottom":9522,"answer":"24822"}]}]
+  },
+  {
+   "id": "adds-left-to-right",
+   "lesson": "read-the-sign",
+   "words": {"en":"adding from the left and passing a 1 to the right in every column","hi":"बाएँ से जोड़ना और हर कॉलम में 1 दाईं ओर ले जाना"},
+   "rules": {"whole":"addLeftToRight"},
+   "example": {"top":411,"bottom":215,"right":"196","written":"527"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"ADD/LR/DECREMENT/ANSWER/CARRY/TO/RIGHT","page":42,"examples":[{"top":411,"bottom":215,"answer":"527"}],"seen":{"alone":1,"withOthers":0,"of":1147}},{"report":"vanlehn-1982","name":"ADD/LR/DECREMENT/ANSWER/CARRY/TO/RIGHT","page":36,"examples":[{"top":411,"bottom":215,"answer":"527"}],"seen":{"alone":1,"withOthers":0,"of":1138}}]
+  },
+  {
+   "id": "blank-instead",
+   "lesson": "top-too-small",
+   "words": {"en":"leaving the place empty where borrowing is needed","hi":"जहाँ उधार लेना हो, वह जगह ख़ाली छोड़ देना"},
+   "rules": {"column":[{"if":"less","do":"writeNothing"}],"rank":5},
+   "example": {"top":208,"bottom":113,"right":"95","written":"15"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"BLANK/INSTEADOF/BORROW","page":32,"examples":[{"top":208,"bottom":113,"answer":"15"}],"seen":{"alone":0,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"BLANK/INSTEADOF/BORROW","page":36,"examples":[{"top":425,"bottom":283,"answer":"22"}],"seen":{"alone":0,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "from-all-zeros-nine",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"turning a whole row of zeros into 9s, and taking nothing from the digit beyond","hi":"एक साथ आए सभी 0 को 9 बना देना, पर उनके आगे के अंक को कम न करना"},
+   "rules": {"take":[{"if":"topZero !nextTopZero","do":"set9"}],"rank":2},
+   "example": {"top":203,"bottom":98,"right":"105","written":"205"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/FROM/ALL/ZERO","page":33,"examples":[{"top":203,"bottom":98,"answer":"205"}],"seen":{"alone":1,"withOthers":0,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/FROM/ALL/ZERO","page":37,"examples":[{"top":3006,"bottom":1807,"answer":"2199"}],"seen":{"alone":1,"withOthers":0,"of":1138}}]
+  },
+  {
+   "id": "from-bottom-instead-of-zero",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"taking the one from the bottom digit when the top digit is 0","hi":"ऊपर 0 हो तो उधार का एक नीचे के अंक से कम करना"},
+   "rules": {"take":[{"if":"topZero !bottomBlank !bottomZero","do":"reduceBottom"},{"if":"topZero bottomZero","do":"bottomNine left"}],"rank":2},
+   "example": {"top":203,"bottom":158,"right":"45","written":"65"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/FROM/BOTTOM/INSTEADOF/ZERO","page":33,"examples":[{"top":203,"bottom":158,"answer":"65"}],"seen":{"alone":0,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/FROM/BOTTOM/INSTEADOF/ZERO","page":37,"examples":[{"top":608,"bottom":249,"answer":"379"},{"top":108,"bottom":49,"answer":"79"}],"seen":{"alone":0,"withOthers":1,"of":1138}},{"report":"bbn-1977","page":109,"examples":[{"top":15300,"bottom":9522,"answer":"5798"}]}]
+  },
+  {
+   "id": "from-zero-nine-left-ten-ok",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"turning a 0 into 9 without going on, except when the digit beyond is 1","hi":"0 को 9 बनाकर वहीं रुक जाना, सिवाय तब जब उसके आगे 1 हो"},
+   "rules": {"take":[{"if":"topZero !nextTopOne","do":"set9"}],"rank":2},
+   "example": {"top":803,"bottom":508,"right":"295","written":"395"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/FROM/ZERO&LEFT/TEN/OK","page":34,"examples":[{"top":803,"bottom":508,"answer":"395"}],"seen":{"alone":1,"withOthers":1,"of":1147}}]
+  },
+  {
+   "id": "one-as-zero",
+   "lesson": "digit-that-gave",
+   "words": {"en":"treating a 1 like a 0 when borrowing from it: turning it into 9 and going on to the digit beyond","hi":"उधार लेते समय 1 को 0 जैसा मानना: उसे 9 बनाना और आगे के अंक को भी कम करना"},
+   "rules": {"take":[{"if":"topOne","do":"set9 left"}],"rank":2},
+   "example": {"top":313,"bottom":158,"right":"155","written":"145"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/TREAT/ONE/AS/ZERO","page":35,"examples":[{"top":313,"bottom":158,"answer":"145"}],"seen":{"alone":0,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/TREAT/ONE/AS/ZERO","page":39,"examples":[{"top":313,"bottom":159,"answer":"144"}],"seen":{"alone":0,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "one-to-eleven",
+   "lesson": "digit-that-gave",
+   "words": {"en":"turning a 1 into 11 when borrowing from it, and lowering the digit beyond","hi":"1 से उधार लेते समय उसे 11 बनाना और उसके आगे के अंक को कम करना"},
+   "rules": {"take":[{"if":"topOne","do":"plusTen leftIfAny"}],"rank":2},
+   "example": {"top":613,"bottom":238,"right":"375","written":"385"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"DECREMENT/ONE/TO/ELEVEN","page":36,"examples":[{"top":613,"bottom":238,"answer":"385"}],"seen":{"alone":0,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"DECREMENT/ONE/TO/ELEVEN","page":39,"examples":[{"top":314,"bottom":6,"answer":"2118"}],"seen":{"alone":0,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "top-zero-as-ten",
+   "lesson": "zero-facts",
+   "words": {"en":"counting a top 0 as 10 without borrowing for it","hi":"ऊपर के 0 को बिना उधार लिए 10 मान लेना"},
+   "rules": {"column":[{"if":"less topZero","do":"writeTenLessBottom"}]},
+   "example": {"top":109,"bottom":81,"right":"28","written":"128"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"TREAT/TOP/ZERO/AS/TEN","page":41,"examples":[{"top":109,"bottom":81,"answer":"128"}],"seen":{"alone":0,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"TREAT/TOP/ZERO/AS/TEN","page":42,"examples":[{"top":40,"bottom":27,"answer":"23"}],"seen":{"alone":0,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "x-n-n-after-take",
+   "lesson": "digit-that-gave",
+   "words": {"en":"writing the bottom digit in a column that has already lent one","hi":"जो कॉलम उधार दे चुका है, उसमें नीचे का अंक लिख देना"},
+   "rules": {"column":[{"if":"changed","do":"writeBottom"}],"rank":0},
+   "example": {"top":313,"bottom":98,"right":"215","written":"395"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"X-N=N/AFTER/BORROW","page":41,"examples":[{"top":313,"bottom":98,"answer":"395"}],"seen":{"alone":0,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"X-N=N/AFTER/BORROW","page":42,"examples":[{"top":234,"bottom":165,"answer":"169"}],"seen":{"alone":0,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "zero-instead",
+   "lesson": "top-too-small",
+   "words": {"en":"writing 0 where borrowing is needed","hi":"जहाँ उधार लेना हो, वहाँ 0 लिख देना"},
+   "rules": {"column":[{"if":"less","do":"writeZero"}],"rank":5},
+   "example": {"top":140,"bottom":28,"right":"112","written":"120"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"ZERO/INSTEADOF/BORROW","page":41,"examples":[{"top":140,"bottom":28,"answer":"120"}],"seen":{"alone":1,"withOthers":0,"of":1147}},{"report":"vanlehn-1982","name":"ZERO/INSTEADOF/BORROW","page":42,"examples":[{"top":42,"bottom":16,"answer":"30"}],"seen":{"alone":0,"withOthers":1,"of":1138}},{"report":"bbn-1977","page":108,"examples":[{"top":15300,"bottom":9522,"answer":"10000"}]}]
+  },
+  {
+   "id": "takes-just-enough",
+   "lesson": "top-too-small",
+   "words": {"en":"borrowing only as many as are missing, so that the place comes to 0","hi":"जितने कम पड़ें सिर्फ़ उतने ही उधार लेना, जिससे उस जगह 0 आए"},
+   "rules": {"whole":"unitDiff"},
+   "example": {"top":86,"bottom":29,"right":"57","written":"30"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/UNIT/DIFF","page":42,"examples":[{"top":86,"bottom":29,"answer":"30"}],"seen":{"alone":0,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/UNIT/DIFF","page":39,"examples":[{"top":86,"bottom":29,"answer":"30"}],"seen":{"alone":0,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "top-from-bottom",
+   "lesson": "top-too-small",
+   "words": {"en":"taking the top number away from the bottom number","hi":"नीचे की संख्या में से ऊपर की संख्या घटाना"},
+   "rules": {"whole":"reverse"},
+   "example": {"top":4723,"bottom":3065,"right":"1658","written":"9742"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"SUB/BOTTOM/FROM/TOP","page":42,"examplePage":43,"examples":[{"top":4723,"bottom":3065,"answer":"9742"}],"seen":{"alone":1,"withOthers":0,"of":1147}},{"report":"vanlehn-1982","name":"SUB/BOTTOM/FROM/TOP","page":41,"examples":[{"top":4723,"bottom":3065,"answer":"9742"}],"seen":{"alone":1,"withOthers":0,"of":1138}}]
+  },
+  {
+   "id": "copies-digits",
+   "lesson": "read-the-sign",
+   "words": {"en":"copying the top digit at the far left and the bottom digits everywhere else","hi":"सबसे बाएँ ऊपर का अंक और बाक़ी जगह नीचे के अंक उतार देना"},
+   "rules": {"whole":"copy"},
+   "example": {"top":648,"bottom":231,"right":"417","written":"631"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"SUB/COPY/LEAST/BOTTOM/MOST/TOP","page":43,"examples":[{"top":648,"bottom":231,"answer":"631"}],"seen":{"alone":1,"withOthers":0,"of":1147}},{"report":"vanlehn-1982","name":"SUB/COPY/LEAST/BOTTOM/MOST/TOP","page":42,"examples":[{"top":648,"bottom":231,"answer":"631"}],"seen":{"alone":1,"withOthers":0,"of":1138}}]
+  },
+  {
+   "id": "across-second-zero",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"with two zeros in a row, turning the first into 9 and jumping over the second","hi":"दो 0 साथ हों तो पहले को 9 बनाना और दूसरे को छोड़कर आगे से उधार लेना"},
+   "rules": {"take":[{"if":"topZero","do":"set9 leftSkippingZeros"}],"rank":3},
+   "example": {"top":1003,"bottom":358,"right":"645","written":"45"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/ACROSS/SECOND/ZERO","page":32,"examples":[{"top":1003,"bottom":358,"answer":"45"}],"seen":{"alone":2,"withOthers":5,"of":1147}}]
+  },
+  {
+   "id": "zero-facts-swapped",
+   "lesson": "zero-facts",
+   "words": {"en":"writing 0 whenever either digit is 0","hi":"ऊपर या नीचे कहीं भी 0 हो तो 0 लिख देना"},
+   "rules": {"column":[{"if":"topZero","do":"writeZero"},{"if":"bottomZero","do":"writeZero"}]},
+   "example": {"top":308,"bottom":293,"right":"15","written":"105"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"DIFF/0-N=0&N-0=0","page":37,"examples":[{"top":308,"bottom":293,"answer":"105"}],"seen":{"alone":0,"withOthers":3,"of":1147}}]
+  },
+  {
+   "id": "zero-n-n-and-n-zero-zero",
+   "lesson": "zero-facts",
+   "words": {"en":"writing the bottom digit whenever either digit is 0","hi":"ऊपर या नीचे कहीं भी 0 हो तो नीचे का अंक लिख देना"},
+   "rules": {"column":[{"if":"topZero","do":"writeBottom"},{"if":"bottomZero","do":"writeBottom"}]},
+   "example": {"top":302,"bottom":192,"right":"110","written":"290"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"DIFF/0-N=N&N-0=0","page":37,"examples":[{"top":302,"bottom":192,"answer":"290"}],"seen":{"alone":1,"withOthers":0,"of":1147}}]
+  },
+  {
+   "id": "stops-unless-last",
+   "lesson": "top-too-small",
+   "words": {"en":"stopping the sum when borrowing is needed, unless the leftmost digit can lend","hi":"उधार लेना पड़े तो वहीं रुक जाना, सिवाय तब जब सबसे बाएँ अंक से उधार मिल सके"},
+   "rules": {"take":[{"if":"!last","do":"stop"}],"rank":2},
+   "example": {"top":345,"bottom":120,"right":"225","written":"225"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"DOESN'T/BORROW/EXCEPT/LAST","page":38,"examples":[{"top":345,"bottom":120,"answer":"225"}],"seen":{"alone":0,"withOthers":1,"of":1147}}],
+   "note": "The example printed in 1985 is a correct answer, so it says nothing about the method."
+  },
+  {
+   "id": "only-units",
+   "lesson": "empty-place",
+   "words": {"en":"doing only the ones column","hi":"सिर्फ़ इकाई का कॉलम करना"},
+   "rules": {"first":[{"if":"!units","do":"stop"}]},
+   "example": {"top":78,"bottom":52,"right":"26","written":"6"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"ONLY/DO/UNITS","page":39,"examples":[{"top":78,"bottom":52,"answer":"6"}],"seen":{"alone":0,"withOthers":1,"of":1147}}]
+  },
+  {
+   "id": "smaller-from-larger-except-last",
+   "lesson": "top-too-small",
+   "words": {"en":"taking the smaller digit from the larger, unless the leftmost digit can lend","hi":"बड़े अंक में से छोटा अंक घटाना, सिवाय तब जब सबसे बाएँ अंक से उधार मिल सके"},
+   "rules": {"column":[{"if":"less !nextToLast","do":"writeDifference"}],"rank":4},
+   "example": {"top":313,"bottom":228,"right":"85","written":"95"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1985","name":"SMALLER/FROM/LARGER/EXCEPT/LAST","page":40,"examples":[{"top":313,"bottom":228,"answer":"95"}],"seen":{"alone":0,"withOthers":3,"of":1147}}]
+  },
+  {
+   "id": "smaller-from-larger-unless-bottom-smaller",
+   "lesson": "top-too-small",
+   "words": {"en":"taking the smaller digit from the larger, unless the next top digit is at least as large as the one below it","hi":"बड़े अंक में से छोटा अंक घटाना, सिवाय तब जब पड़ोस का ऊपर वाला अंक अपने नीचे के अंक से छोटा न हो"},
+   "rules": {"column":[{"if":"less nextBottomBlank","do":"writeDifference"},{"if":"less nextLess","do":"writeDifference"}],"rank":4},
+   "example": {"top":300,"bottom":39,"right":"261","written":"339"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"SMALLER/FROM/LARGER/INSTEADOF/BORROW/UNLESS/BOTTOM/SMALLER","page":40,"examples":[{"top":300,"bottom":39,"answer":"339"}],"seen":{"alone":2,"withOthers":5,"of":1147}}],
+   "note": "The 1985 report says two things about a neighbour equal to the digit below it: its sentence would not borrow, its rule would. This follows the rule."
+  },
+  {
+   "id": "top-instead-of-zero",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"copying the top digit when borrowing is needed and the next digit is 0","hi":"उधार लेना हो और पड़ोस में 0 हो, तो ऊपर का अंक उतार देना"},
+   "rules": {"column":[{"if":"less nextTopZero","do":"writeTop"}],"rank":4},
+   "example": {"top":300,"bottom":39,"right":"261","written":"270"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"TOP/INSTEAD/OF/BORROW/FROM/ZERO","page":41,"examples":[{"top":300,"bottom":39,"answer":"270"}],"seen":{"alone":0,"withOthers":1,"of":1147}}]
+  },
+  {
+   "id": "only-once",
+   "lesson": "neighbour-one-less",
+   "words": {"en":"making the next digit one less for the first borrow only","hi":"सिर्फ़ पहली बार उधार लेते समय पड़ोस के अंक को एक कम करना"},
+   "rules": {"take":[{"if":"borrowedBefore","do":"skip"}],"rank":1},
+   "example": {"top":1250,"bottom":1088,"right":"162","written":"262"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1985","name":"BORROW/ONLY/ONCE","page":35,"examples":[{"top":1250,"bottom":1088,"answer":"262"}],"seen":{"alone":0,"withOthers":1,"of":1147}},{"report":"vanlehn-1982","name":"BORROW/ONLY/ONCE","page":38,"examples":[{"top":535,"bottom":278,"answer":"357"}]}]
+  },
+  {
+   "id": "adds-no-carry",
+   "lesson": "read-the-sign",
+   "words": {"en":"adding the two numbers without carrying","hi":"दोनों संख्याओं को बिना हासिल के जोड़ देना"},
+   "rules": {"whole":"addNoCarry"},
+   "example": {"top":47,"bottom":25,"right":"22","written":"62"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1982","name":"ADD/NOCARRY/INSTEADOF/SUB","page":36,"examples":[{"top":47,"bottom":25,"answer":"62"}],"seen":{"alone":1,"withOthers":0,"of":1138}},{"report":"bbn-1977","page":108,"examples":[{"top":15300,"bottom":9522,"answer":"14822"}]}]
+  },
+  {
+   "id": "ten-less-zeros-crossed",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"bringing back one less than ten for each 0 passed when borrowing","hi":"उधार लेते समय रास्ते में आए हर 0 के लिए दस से एक कम लाना"},
+   "rules": {"add":[{"if":"","do":"tenLessZeros"}]},
+   "example": {"top":308,"bottom":139,"right":"169","written":"168"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1982","name":"BORROW/DECREMENTING/TO/BY/EXTRAS","page":37,"examples":[{"top":308,"bottom":139,"answer":"168"},{"top":3008,"bottom":1359,"answer":"1647"}],"seen":{"alone":1,"withOthers":0,"of":1138}}]
+  },
+  {
+   "id": "zero-not-there",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"treating a 0 with nothing below it as if it were not there","hi":"जिस 0 के नीचे कुछ न हो, उसे ऐसे मानना जैसे वह है ही नहीं"},
+   "rules": {"take":[{"if":"topZero bottomBlank","do":"drop left"}],"rank":2},
+   "example": {"top":505,"bottom":7,"right":"498","written":"48"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1982","name":"BORROW/IGNORE/ZERO/OVER/BLANK","page":38,"examples":[{"top":505,"bottom":7,"answer":"48"},{"top":508,"bottom":7,"answer":"501"}],"seen":{"alone":0,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "once-and-zero-nine",
+   "lesson": "neighbour-is-zero",
+   "words": {"en":"making the next digit one less for the first borrow only, and turning a 0 into 9 without going on","hi":"सिर्फ़ पहली बार पड़ोस के अंक को एक कम करना, और 0 को 9 बनाकर आगे न बढ़ना"},
+   "rules": {"take":[{"if":"borrowedBefore","do":"skip"},{"if":"topZero","do":"set9"}],"rank":1},
+   "example": {"top":535,"bottom":278,"right":"257","written":"357"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1982","name":"BORROW/ONCE/WITHOUT/RECURSE","page":38,"examples":[{"top":535,"bottom":278,"answer":"357"},{"top":408,"bottom":239,"answer":"269"}],"seen":{"alone":0,"withOthers":1,"of":1138}}]
+  },
+  {
+   "id": "second-in-row-no-reduce",
+   "lesson": "neighbour-one-less",
+   "words": {"en":"leaving the next digit as it is when two borrows come one after the other","hi":"लगातार दो बार उधार लेना पड़े तो दूसरी बार पड़ोस के अंक को कम न करना"},
+   "rules": {"take":[{"if":"causeChanged","do":"skip"}],"rank":1},
+   "example": {"top":143,"bottom":88,"right":"55","written":"155"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1982","name":"BORROWED/FROM/DON'T/BORROW","page":39,"examples":[{"top":143,"bottom":88,"answer":"155"}],"seen":{"alone":0,"withOthers":2,"of":1138}}]
+  },
+  {
+   "id": "skips-zero-over-blank",
+   "lesson": "empty-place",
+   "words": {"en":"leaving out a 0 that has nothing below it","hi":"जिस 0 के नीचे कुछ न हो, उसे उत्तर में न लिखना"},
+   "rules": {"first":[{"if":"topZero bottomBlank","do":"writeNothing"}]},
+   "example": {"top":907,"bottom":5,"right":"902","written":"92"},
+   "equalAdditions": true,
+   "sources": [{"report":"vanlehn-1982","name":"IGNORE/ZERO/OVER/BLANK","page":40,"examples":[{"top":907,"bottom":5,"answer":"92"}],"seen":{"alone":1,"withOthers":0,"of":1138}}]
+  },
+  {
+   "id": "nine-read-as-one",
+   "lesson": "digit-that-gave",
+   "words": {"en":"copying the top digit when 9 is to be taken from a digit that has lent one","hi":"जो अंक उधार दे चुका है उसमें से 9 घटाना हो, तो ऊपर का अंक उतार देना"},
+   "rules": {"column":[{"if":"changed bottomNine","do":"writeTop"}],"rank":0},
+   "example": {"top":834,"bottom":796,"right":"38","written":"128"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1982","name":"N-9=N-1/AFTER/BORROW","page":41,"examples":[{"top":834,"bottom":796,"answer":"127"}],"seen":{"alone":1,"withOthers":0,"of":1138}}],
+   "note": "For 834 − 796 the 1982 report prints 127. Its own rule gives 128, so the printed answer looks like a misprint."
+  },
+  {
+   "id": "equal-is-nine",
+   "lesson": "equal-digits",
+   "words": {"en":"writing 9 where the two digits are equal, and lowering the next digit","hi":"ऊपर-नीचे के अंक बराबर हों तो 9 लिखना और पड़ोस के अंक को एक कम करना"},
+   "rules": {"column":[{"if":"equal !last","do":"writeNine takeNext"}]},
+   "example": {"top":94,"bottom":34,"right":"60","written":"59"},
+   "equalAdditions": false,
+   "sources": [{"report":"vanlehn-1982","name":"N-N=9/PLUS/DECREMENT","page":41,"examples":[{"top":94,"bottom":34,"answer":"59"}],"seen":{"alone":0,"withOthers":1,"of":1138}}]
+  }
+ ]
+}
