@@ -164,6 +164,7 @@ export function Report({
             {w('back')}
           </button>
           <PrintButton mode="report">{t('Print class page', 'कक्षा का पन्ना छापिए')}</PrintButton>
+          <PrintButton mode="lessons">{t('Print lesson notes', 'पाठ के सुझाव छापिए')}</PrintButton>
           <PrintButton mode="slips">{t('Print slips', 'पर्चियाँ छापिए')}</PrintButton>
           <PrintButton mode="fold">
             {w('tomorrow')} · {t('Print', 'छापिए')}
@@ -207,7 +208,14 @@ export function Report({
           </table>
         </details>
         <div class="columns">
-          <div>
+          <div class="print compact">
+            {r.groups.map((g, i) => (
+              <div key={g.lesson}>
+                {n(i + 1)}. {lessons.find((l) => l.id === g.lesson)![lang].title} · {n(g.children.join(', '))}
+              </div>
+            ))}
+          </div>
+          <div class="teaching">
             {r.groups.map((g, index) => {
               const l = lessons.find((l) => l.id === g.lesson)![lang];
               return (
@@ -323,7 +331,12 @@ export function Report({
                             ) : x === null ? (
                               '–'
                             ) : (
-                              <span class="pencil">{n(x)}</span>
+                              <span class="pencil">
+                                <span class="number">{n(x)}</span>
+                                <span class="stroke" aria-label={n(x)} role="img">
+                                  ╱
+                                </span>
+                              </span>
                             )}
                           </td>
                         ))}

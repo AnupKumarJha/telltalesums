@@ -99,6 +99,7 @@ function prediction(m: Method, s: Sum) {
   return table.get(key)?.get(m) ?? answerOf(m.rules, s);
 }
 export function gameReader(list: readonly Method[]) {
+  const fallback = new Map<Sum, number>();
   function survivors(turns: readonly Turn[]) {
     return list
       .map((m) => {
@@ -106,8 +107,10 @@ export function gameReader(list: readonly Method[]) {
           hits = 0;
         for (const t of turns) {
           const a = prediction(m, t.sum);
-          if (a !== t.wrote) misses++;
-          else if (a !== rightAnswer(t.sum)) hits++;
+          if (a !== t.wrote) {
+            misses++;
+            if (misses > 1) break;
+          } else if (a !== rightAnswer(t.sum)) hits++;
         }
         return { m, misses, hits };
       })
@@ -132,6 +135,15 @@ export function gameReader(list: readonly Method[]) {
     let best: Sum | null = null,
       high = -1;
     for (const s of left) {
+      // If nothing survived, the ranking is independent of the history.
+      const cached = alive.length ? undefined : fallback.get(s);
+      if (cached !== undefined) {
+        if (cached > high) {
+          high = cached;
+          best = s;
+        }
+        continue;
+      }
       const counts = new Map<string, number>();
       let total = 0;
       for (const m of pool) {
@@ -143,6 +155,7 @@ export function gameReader(list: readonly Method[]) {
       let entropy = 0;
       for (const n of counts.values()) entropy -= (n / total) * Math.log2(n / total);
       const score = entropy + 0.6 * (1 - (counts.get(rightAnswer(s)) ?? 0) / total);
+      if (!alive.length) fallback.set(s, score);
       if (score > high) {
         high = score;
         best = s;

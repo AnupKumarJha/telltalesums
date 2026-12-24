@@ -219,3 +219,46 @@ body:has(.entry) :is(header, footer) {
     table-layout: fixed;
   }
 }
+.stroke {
+  display: none;
+}
+@media screen and (max-width: 759px) {
+  .ledger .number {
+    display: none;
+  }
+  .ledger .stroke {
+    display: inline;
+    font-size: 13px;
+  }
+  .ledger .pencil {
+    font-size: 13px;
+  }
+}
+@media print {
+  body:not([data-print="lessons"]) .report .teaching,
+  body[data-print="lessons"] .columns > :not(.teaching) {
+    display: none;
+  }
+  .report .compact {
+    font-size: 10pt;
+    line-height: 5mm;
+  }
+  .report .ledger {
+    margin-top: 2mm;
+  }
+  .report .ledger td,
+  .report .ledger th,
+  .report .ledger .pencil {
+    line-height: 4.5mm;
+  }
+  .report .ledger tbody tr {
+    height: 4.6mm;
+  }
+  .ledger + .note,
+  .columns h2 + .note {
+    display: none;
+  }
+  .report .working .bar {
+    border-top: 1px solid;
+  }
+}

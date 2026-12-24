@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { type Book, type Key, latin, press, rightAnswer } from '../core/index.ts';
 import { useBook } from './book.tsx';
 import { Pad } from './sums.tsx';
@@ -17,7 +17,7 @@ export function Entry({
   const { sums, at, open, children, draft } = book;
   const row = children[at]!,
     last = at === children.length - 1;
-  const cols = sums.length > 10 ? 3 : 2;
+  const cols = sums.length > 15 ? 4 : sums.length > 10 ? 3 : 2;
   const [message, say] = useState('');
   const grid = useRef<HTMLDivElement>(null);
   function tap(key: Key) {
@@ -27,6 +27,12 @@ export function Entry({
       return;
     }
     const b = press(book, key);
+    if (key.type === 'next') grid.current?.focus();
+    if (key.type === 'next' && children.every((c) => c.done)) {
+      update(b);
+      end();
+      return;
+    }
     if (key.type === 'next' && last) {
       const index = b.children.findIndex((c) => !c.done);
       if (index >= 0) update(press(b, { type: 'goto', child: index }));
@@ -41,7 +47,11 @@ export function Entry({
       update(press(press(book, { type: 'open', sum: cell }), { type: 'digit', digit: d }));
     } else tap({ type: 'digit', digit: d });
   }
-  useEffect(() => {
+  useLayoutEffect(() => {
+    grid.current?.focus();
+    window.scrollTo(0, 0);
+  }, []);
+  useLayoutEffect(() => {
     const key = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const target = e.target as HTMLElement;
@@ -83,7 +93,11 @@ export function Entry({
           {w('absent')}
         </button>
       </div>
-      <div ref={grid} class={'entries ' + (cols === 3 ? 'dense' : '') + (sums.length > 15 ? ' longer' : '')}>
+      <div
+        tabIndex={-1}
+        ref={grid}
+        class={`entries ${cols >= 3 ? 'dense' : ''}${sums.length > 15 ? ' longer' : ''}`}
+      >
         {sums.map((s, i) => {
           const x = row.answers[i],
             selected = i === open;
@@ -101,9 +115,9 @@ export function Entry({
                 {row.absent
                   ? 'A'
                   : selected
-                    ? n(draft) + '_'
+                    ? `${n(draft)}_`
                     : x === 'right'
-                      ? '·' + n(rightAnswer(s))
+                      ? `·${n(rightAnswer(s))}`
                       : n(x ?? '–')}
               </span>
             </button>
@@ -117,7 +131,7 @@ export function Entry({
             {w('empty')}
           </button>
           <button type="button" class="primary" onClick={() => tap({ type: 'next' })}>
-            {last ? t('See groups', 'समूह देखिए') : w('next')}
+            {last || children.every((c) => c.done) ? t('See groups', 'समूह देखिए') : w('next')}
           </button>
         </div>
       </div>

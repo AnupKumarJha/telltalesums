@@ -102,37 +102,35 @@ export function Game({ close }: { close: () => void }) {
             <p>{t('Nothing written yet. Two or three more sums.', 'अभी कुछ नहीं लिखा है। दो-तीन सवाल और।')}</p>
           )}
           {!exposed ? (
-            <>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  done(input);
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                done(input);
+              }}
+            >
+              <input
+                aria-label={t('Your answer', 'आपका उत्तर')}
+                inputMode="none"
+                value={n(input)}
+                maxLength={6}
+                onInput={(e) => {
+                  const a = parseAnswer(e.currentTarget.value);
+                  if (typeof a !== 'object' || a === null) type(a ?? '');
+                  else e.currentTarget.value = n(input);
                 }}
-              >
-                <input
-                  aria-label={t('Your answer', 'आपका उत्तर')}
-                  inputMode="none"
-                  value={n(input)}
-                  maxLength={6}
-                  onInput={(e) => {
-                    const a = parseAnswer(e.currentTarget.value);
-                    if (typeof a !== 'object' || a === null) type(a ?? '');
-                    else e.currentTarget.value = n(input);
-                  }}
-                />
-                <Pad digit={(d) => type((input + d).slice(0, 6))} erase={() => type(input.slice(0, -1))} />
-                <div class="row">
-                  <button type="submit" class="primary" disabled={!input}>
-                    {t('Done', 'हो गया')}
+              />
+              <Pad digit={(d) => type((input + d).slice(0, 6))} erase={() => type(input.slice(0, -1))} />
+              <div class="row">
+                <button type="submit" class="primary" disabled={!input}>
+                  {t('Done', 'हो गया')}
+                </button>
+                {choice && (
+                  <button type="button" onClick={() => done(answerOf(method(choice).rules, sum))}>
+                    {t('Do it for me', 'मेरी जगह आप कीजिए')}
                   </button>
-                  {choice && (
-                    <button type="button" onClick={() => done(answerOf(method(choice).rules, sum))}>
-                      {t('Do it for me', 'मेरी जगह आप कीजिए')}
-                    </button>
-                  )}
-                </div>
-              </form>
-            </>
+                )}
+              </div>
+            </form>
           ) : (
             <>
               <p aria-live="polite">
@@ -148,8 +146,8 @@ export function Game({ close }: { close: () => void }) {
                             `आपने ${result} लिखा। हमने भी यही लिखा था, आपसे पहले।`,
                           )
                         : t(
-                            `${prediction ? 'We wrote ' + prediction + '. ' : ''}You wrote ${result}.`,
-                            `${prediction ? 'हमने ' + prediction + ' लिखा था। ' : ''}आपने ${result} लिखा।`,
+                            `${prediction ? `We wrote ${prediction}. ` : ''}You wrote ${result}.`,
+                            `${prediction ? `हमने ${prediction} लिखा था। ` : ''}आपने ${result} लिखा।`,
                           ),
                     )}
               </p>

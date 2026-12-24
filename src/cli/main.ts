@@ -110,23 +110,23 @@ function main() {
     const grid = (n: number | string) => String(n).split('').join(' ').padStart(w);
     const lines = [
       grid(sum[0]),
-      '-' + grid(sum[1]).slice(1),
+      `-${grid(sum[1]).slice(1)}`,
       '-'.repeat(w),
-      grid(r.answer) + '    ' + t('Right answer', 'सही उत्तर') + ' ' + rightAnswer(sum),
+      `${grid(r.answer)}    ${t('Right answer', 'सही उत्तर')} ${rightAnswer(sum)}`,
     ];
     for (const s of r.steps) {
       const pos = t('ones tens hundreds thousands ten-thousands', 'इकाई दहाई सैकड़ा हज़ार दस-हज़ार').split(' ')[
         s.column
       ];
       lines.push(
-        `${pos}  ${s.top} − ${s.bottom ?? '·'}   ${s.changes.map((c) => c.from + '→' + c.to).join(' ')}   ${s.used} − ${s.bottom ?? 0}  →  ${s.stopped ? t('stop', 'रुकिए') : s.wrote || '–'}`,
+        `${pos}  ${s.top} − ${s.bottom ?? '·'}   ${s.changes.map((c) => `${c.from}→${c.to}`).join(' ')}   ${s.used} − ${s.bottom ?? 0}  →  ${s.stopped ? t('stop', 'रुकिए') : s.wrote || '–'}`,
       );
     }
     show(r, lines.join('\n'));
   } else if (cmd === 'methods') {
     const list = methods.filter((m) => !v.lesson || m.lesson === v.lesson);
     if (!list.length) usage();
-    show(list, list.map((m) => m.id + '  ' + m.words[lang]).join('\n'));
+    show(list, list.map((m) => `${m.id}  ${m.words[lang]}`).join('\n'));
   } else if (cmd === 'read') {
     if (!v.sheet) usage();
     const b = fromCsv(readFileSync(arg!, 'utf8'), byCode(v.sheet), way);
@@ -135,7 +135,7 @@ function main() {
       `${b.children.length} ${t('children', 'बच्चे')}, ${b.sums.length} ${t('sums', 'सवाल')}, ${b.code}`,
     ];
     for (const g of r.groups)
-      lines.push(lessons.find((l) => l.id === g.lesson)![lang].title.padEnd(48) + ' ' + g.children.join(' '));
+      lines.push(`${lessons.find((l) => l.id === g.lesson)![lang].title.padEnd(48)} ${g.children.join(' ')}`);
     for (const [label, rows] of [
       [t('All right', 'सब सही'), r.allRight],
       [t('Slips', 'चूक'), r.slips],
@@ -143,7 +143,7 @@ function main() {
       [t('Not enough answers', 'उत्तर कम हैं'), r.notEnough],
       [t('Absent', 'अनुपस्थित'), r.absent],
     ] as const)
-      if (rows.length) lines.push(label + '  ' + rows.join(' '));
+      if (rows.length) lines.push(`${label}  ${rows.join(' ')}`);
     r.readings.forEach((x, i) => {
       if (!x.fits.length) return;
       lines.push(

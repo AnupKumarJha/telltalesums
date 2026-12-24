@@ -83,7 +83,7 @@ function Register() {
     if (!book) return;
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([toFile(book)], { type: 'application/json' }));
-    a.download = 'class-' + (book.code?.replace('-', 'x') ?? 'exercise') + '.json';
+    a.download = `class-${book.code?.replace('-', 'x') ?? 'exercise'}.json`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }

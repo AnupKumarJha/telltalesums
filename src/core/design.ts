@@ -119,7 +119,7 @@ export function designSheet({
   };
   for (let k = 0; k < n; k++) {
     const s = find(k);
-    if (s < 0) throw new Error('no candidate for slot ' + k);
+    if (s < 0) throw new Error(`no candidate for slot ${k}`);
     chosen.push(s);
     tops.add(P[s]![0]);
     apply(s, 1);

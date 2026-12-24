@@ -4,12 +4,12 @@ import { examples } from './published.ts';
 import { strangers } from './strangers.ts';
 export const v82 = (page: string | number): Source => ({
   title: 'VanLehn (1982)',
-  where: 'p. ' + page,
+  where: `p. ${page}`,
   url: 'https://files.eric.ed.gov/fulltext/ED245880.pdf',
 });
 export const v85 = (page: number): Source => ({
   title: 'VanLehn (1985)',
-  where: 'p. ' + page,
+  where: `p. ${page}`,
   url: 'https://archive.org/details/DTIC_ADA169361',
 });
 export const india: Source = {
@@ -107,7 +107,7 @@ const causes: Record<string, string> = {
 };
 export const bbn = Object.entries(causes).map(([answer, id]) =>
   check(
-    'b77-' + answer,
+    `b77-${answer}`,
     {
       title: 'Brown, Burton et al. (1977)',
       where: 'App. 4, pp. 108–109',
@@ -166,7 +166,7 @@ const a = '73 2227 3408 604 2064 10898 8068'.split(' '),
 function row(id: string, answers: string[], expected: string): Check {
   const many = id === 'p2';
   return {
-    id: 'v82-read-' + id,
+    id: `v82-read-${id}`,
     source: v82(many ? 2 : 5),
     expected,
     claim: `The entire row (${id}) fits the published interpretation.`,
@@ -186,7 +186,7 @@ export const body: Check[] = [
   ...p2.map((s, i) => {
     const other = i === 0 ? '178' : i === 3 ? '691' : undefined;
     return check(
-      'v82-p2-' + (i + 1),
+      `v82-p2-${i + 1}`,
       v82(2),
       s,
       two[i]!,
@@ -206,13 +206,7 @@ export const body: Check[] = [
       [315, 117],
     ] as Sum[]
   ).map((s, i) =>
-    check(
-      'v82-p4-' + (i + 1),
-      v82(4),
-      s,
-      ['267', '167', '98', '198'][i]!,
-      i ? 'across-zero' : 'stops-at-zero',
-    ),
+    check(`v82-p4-${i + 1}`, v82(4), s, ['267', '167', '98', '198'][i]!, i ? 'across-zero' : 'stops-at-zero'),
   ),
   ...[a, b].flatMap((answers, j) =>
     p5.map((s, i) =>

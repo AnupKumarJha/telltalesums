@@ -80,11 +80,8 @@
     border-right: 0.3mm solid #555;
     border-bottom: 0.3mm solid #555;
   }
-  .boxes span:nth-last-child(-n + 5) {
-    border-bottom-color: black;
-  }
-  .boxes span:nth-last-child(-n + 5):nth-child(n + 4) {
-    border-bottom-width: 0.5mm;
+  .boxes .subtract {
+    border-bottom: 0.65mm solid black;
   }
   .print small {
     font-size: 9pt;
@@ -122,7 +119,7 @@
     position: absolute;
     left: 108mm;
     top: 0;
-    bottom: 0;
+    bottom: 18mm;
     border-left: 0.35mm dashed;
   }
   .fold table {

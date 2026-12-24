@@ -1,9 +1,11 @@
 import { answerOf, frequency, gameReader, methods, type Rules, type Turn } from '../core/index.ts';
 import { rng } from '../core/pool.ts';
 import { strangers } from '../proof/strangers.ts';
+
+const full = gameReader(methods);
 export function play(rules: Rules, omit = '', random?: () => number) {
   const t: Turn[] = [];
-  const { nextSum, predictNext } = gameReader(methods.filter((m) => m.id !== omit));
+  const { nextSum, predictNext } = omit ? gameReader(methods.filter((m) => m.id !== omit)) : full;
   let first = 0,
     said = 0,
     hit = 0;

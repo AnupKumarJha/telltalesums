@@ -15,7 +15,7 @@ export function Paper({
 }) {
   const { n } = useBook();
   return (
-    <section class={'paper ' + version} lang={lang}>
+    <section class={`paper ${version}`} lang={lang}>
       <div>
         {words.roll[lang]} __________　{words.date[lang]} __________
       </div>
@@ -24,16 +24,18 @@ export function Paper({
           ? 'हर सवाल ख़ानों में कीजिए। कुछ मिटाइए मत।'
           : 'Do each sum in the boxes. Do not rub anything out.'}
       </div>
-      <div class={'problems ' + (sums.length > 10 ? 'three' : 'two')}>
+      <div class={`problems ${sums.length > 10 ? 'three' : 'two'}`}>
         {sums.map(([a, b], i) => {
           const width = String(a).length + 1;
           return (
-            <div key={a + '-' + b} class="problem">
+            <div key={`${a}-${b}`} class="problem">
               <small>{n(i + 1)})</small>
               <div class="boxes" style={{ gridTemplateColumns: `repeat(${width},9mm)` }}>
                 {['', String(a), String(b), ''].flatMap((line, y) =>
                   Array.from(n(line).padStart(width), (x, j) => (
-                    <span key={y * width + j}>{y === 2 && !j ? '−' : x}</span>
+                    <span class={y === 2 ? 'subtract' : ''} key={y * width + j}>
+                      {y === 2 && !j ? '−' : x}
+                    </span>
                   )),
                 )}
               </div>
@@ -42,8 +44,8 @@ export function Paper({
         })}
       </div>
       <div>
-        {code}　{lang === 'hi' ? (version === 'A' ? 'पर्चा क' : 'पर्चा ख') : 'Version ' + version}
-        　telltalesums.vercel.app
+        {code}　{lang === 'hi' ? (version === 'A' ? 'पर्चा क' : 'पर्चा ख') : `Version ${version}`}
+        {' · telltalesums.vercel.app'}
       </div>
       {lang === 'hi' && <small>{hindiNote}</small>}
     </section>

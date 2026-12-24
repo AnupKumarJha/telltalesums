@@ -5,15 +5,15 @@ import { hindiNote, words } from './words.ts';
 import './paper.css';
 export function load(key: string) {
   try {
-    return localStorage.getItem('telltale.' + key);
+    return localStorage.getItem(`telltale.${key}`);
   } catch {
     return null;
   }
 }
 export function save(key: string, value: string | null) {
   try {
-    if (value === null) localStorage.removeItem('telltale.' + key);
-    else localStorage.setItem('telltale.' + key, value);
+    if (value === null) localStorage.removeItem(`telltale.${key}`);
+    else localStorage.setItem(`telltale.${key}`, value);
     return true;
   } catch {
     return false;
@@ -112,8 +112,8 @@ export function mount(Page: ComponentType) {
             {(['sheet', 'class', 'methods', 'proof'] as const).map((k) => (
               <a
                 key={k}
-                aria-current={location.pathname.endsWith('/' + k) ? 'page' : undefined}
-                href={'./' + k}
+                aria-current={location.pathname.endsWith(`/${k}`) ? 'page' : undefined}
+                href={`./${k}`}
               >
                 {w(k)}
               </a>

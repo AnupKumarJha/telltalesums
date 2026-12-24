@@ -42,10 +42,10 @@ await mkdir('.sources', { recursive: true });
 for (const [id, url, expected] of sources) {
   if (id.startsWith('cbse') && !process.argv.includes('--big')) continue;
   const r = await fetch(url);
-  if (!r.ok) throw new Error(id + ' HTTP ' + r.status);
+  if (!r.ok) throw new Error(`${id} HTTP ${r.status}`);
   const bytes = Buffer.from(await r.arrayBuffer());
   if (createHash('sha256').update(bytes).digest('hex') !== expected)
-    throw new Error(id + ' differs from the recorded source');
-  await writeFile('.sources/' + id + '.pdf', bytes);
+    throw new Error(`${id} differs from the recorded source`);
+  await writeFile(`.sources/${id}.pdf`, bytes);
   console.log(id, 'verified');
 }

@@ -16,11 +16,11 @@ export function Squares({ sum, answer = '', index, rings = [], big = false, ink 
   const down = useRef(0);
   const c = big ? 48 : 32,
     width = Math.max(4, String(sum[0]).length + 1, answer.length);
-  const label = n(sum.join(' − ') + (answer && (!flap || flap.open) ? ' = ' + answer : ''));
+  const label = n(sum.join(' − ') + (answer && (!flap || flap.open) ? ` = ${answer}` : ''));
   return (
     <div
       class={`sum ${big ? 'big' : ''} ${ink ? 'ink' : ''} ${flap?.open ? 'up' : ''}`}
-      style={{ width: width * c + 1 + 'px' }}
+      style={{ width: `${width * c + 1}px` }}
     >
       <span role="img" aria-label={label}>
         {index && (
@@ -37,9 +37,9 @@ export function Squares({ sum, answer = '', index, rings = [], big = false, ink 
                   key={y * width + x}
                   class={big && y === 2 ? 'said' : ''}
                   style={{
-                    left: x * c + 'px',
-                    top: y * c + (y === 2 ? 4 : 1) + 'px',
-                    '--r': (((x * 5 + y * 7 + (index ?? 0)) % 7) - 3) * 0.45 + 'deg',
+                    left: `${x * c}px`,
+                    top: `${y * c + (y === 2 ? 4 : 1)}px`,
+                    '--r': `${(((x * 5 + y * 7 + (index ?? 0)) % 7) - 3) * 0.45}deg`,
                   }}
                 >
                   {digit}
@@ -47,8 +47,8 @@ export function Squares({ sum, answer = '', index, rings = [], big = false, ink 
               ),
           ),
         )}
-        <i style={{ left: 0, top: c + 'px' }}>−</i>
-        <span class="bar" style={{ top: 2 * c + 'px' }} />
+        <i style={{ left: 0, top: `${c}px` }}>−</i>
+        <span class="bar" style={{ top: `${2 * c}px` }} />
         <svg aria-hidden="true" width={width * c} height={3 * c}>
           {rings.map((k) => {
             const x = (width - k - 0.5) * c;
@@ -71,7 +71,6 @@ export function Squares({ sum, answer = '', index, rings = [], big = false, ink 
           type="button"
           class="flap"
           aria-expanded={flap.open}
-          aria-label={flap.open ? t('Close the flap', 'पर्ची बंद कीजिए') : flap.label}
           onClick={() => {
             if (down.current !== Infinity) flap.toggle();
             down.current = 0;
@@ -88,8 +87,8 @@ export function Squares({ sum, answer = '', index, rings = [], big = false, ink 
           }}
         >
           <span class="leaf">
-            <span>{flap.label}</span>
-            <span class="back">
+            <span aria-hidden={flap.open}>{flap.label}</span>
+            <span class="back" aria-hidden={!flap.open}>
               {t('The right answer is ', 'सही उत्तर ')}
               {n(rightAnswer(sum))}
               {t('.', ' है।')}

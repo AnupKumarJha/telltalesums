@@ -187,7 +187,7 @@ function Maker() {
               )}
               <a
                 class="button primary"
-                href={'./class#' + (custom ? sums.map((s) => s.join('-')).join(',') : current.code)}
+                href={`./class#${custom ? sums.map((s) => s.join('-')).join(',') : current.code}`}
               >
                 {t('Enter answers for this sheet', 'इस पर्चे के उत्तर भरिए')}
               </a>

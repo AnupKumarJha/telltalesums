@@ -191,7 +191,7 @@ sheetChecks.push(
   },
 );
 const arithmetic: Check[] = (['regrouping', 'equal-additions'] as const).map((way) => ({
-  id: 'right-' + way,
+  id: `right-${way}`,
   claim: `No difference from subtraction on 5000 sums with ${way}.`,
   hi: `5000 सवालों में ${way === 'regrouping' ? 'दहाई खोलने' : 'बराबर जोड़ने'} पर घटाव से कोई अंतर नहीं।`,
   source: local('tests/engine.test.ts'),
@@ -231,7 +231,7 @@ for (const [i, [message, expected]] of (
   ] as const
 ).entries())
   arithmetic.push({
-    id: 'seal-' + i,
+    id: `seal-${i}`,
     claim: `The seal agrees with the ${message.length * 8}-bit SHA-256 example.`,
     hi: `मुहर ${message.length * 8} बिट के SHA-256 उदाहरण से मेल खाती है।`,
     expected,

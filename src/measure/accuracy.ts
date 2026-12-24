@@ -44,7 +44,7 @@ function setup({ sums }: Sheet) {
   return { visible, right, read };
 }
 const idsOf = (r: Reading) => r.fits.flatMap((f) => f.methods);
-const mapping = (id: string, r: Reading) => id + ' -> ' + r.fits.map((f) => f.methods.join('+')).join(' or ');
+const mapping = (id: string, r: Reading) => `${id} -> ${r.fits.map((f) => f.methods.join('+')).join(' or ')}`;
 export function rulesTrial(sheet: Sheet) {
   const { read, visible } = setup(sheet);
   const trial = (rule: Threshold) =>

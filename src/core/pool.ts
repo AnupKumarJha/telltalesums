@@ -63,7 +63,7 @@ export function pool(level: Digits, rand: () => number, size = 900): Sum[] {
       b = b * 10 + (rand() < 0.2 ? Math.floor(a / 10 ** (blen - 1 - i)) % 10 : d(0.14, 0.08));
     }
     if (b >= a || a - b < 2 || a < 11 || a > hi) continue;
-    const k = a + '-' + b;
+    const k = `${a}-${b}`;
     if (s.has(k)) continue;
     s.add(k);
     out.push([a, b]);
