@@ -2,7 +2,7 @@ import { method, methodsFor, rulesFor } from './catalogue.ts';
 import { type Book, expanded } from './classbook.ts';
 import { defined } from './defined.ts';
 import { answerOf } from './engine.ts';
-import { LIVE } from './live.ts';
+import { LIVE, prediction } from './live.ts';
 import { hardness, pool, rng } from './pool.ts';
 import { type Reading, readerFor } from './read.ts';
 import { type Digits, rightAnswer, type Sum, sumText, type Way } from './types.ts';
@@ -31,10 +31,17 @@ export interface Tomorrow {
 }
 export const levelOf = (sums: Sum[]) =>
   Math.min(4, Math.max(2, ...sums.map(([a]) => String(a).length))) as Digits;
+// Only fixed exercises are cached. No register or answer row goes into this table.
+const pools = new Map<Digits, Sum[]>();
+function exercises(digits: Digits) {
+  const list = pools.get(digits) ?? pool(digits, rng(1), 1500);
+  pools.set(digits, list);
+  return list;
+}
 // Each candidate is a single procedure or one observed combination, not the whole lesson.
 function choose(ids: string[][], digits: Digits, way: Way, used: string[]) {
   const rules = ids.map(rulesFor);
-  const rows = pool(digits, rng(1), 1500)
+  const rows = exercises(digits)
     .filter((q) => !used.includes(sumText(q)))
     .map((q) => ({
       q,
@@ -148,7 +155,9 @@ function unseen(ids: string[][], digits: Digits, used: string[], way: Way) {
     const expected = answerOf(defined(rules[0]), sum, way);
     if (!expected || expected === rightAnswer(sum) || !rules.every((r) => answerOf(r, sum, way) === expected))
       continue;
-    const shared = methodsFor(way).filter((m) => answerOf(m.rules, sum, way) === expected).length;
+    const shared = methodsFor(way).filter(
+      (m) => (way === 'regrouping' ? prediction(m, sum) : answerOf(m.rules, sum, way)) === expected,
+    ).length;
     const score = shared + hardness(sum) * 0.01;
     if (!best || score < best.score) best = { sum, expected, score };
   }
@@ -172,11 +181,15 @@ export function tomorrow(book: Book, r: ClassReading): Tomorrow[] {
     if (ids.length && !cache.has(key)) cache.set(key, unseen(ids, digits, used, book.way));
     const t = cache.get(key);
     const sum = t?.sum ?? defined(ordinary[i % ordinary.length]);
-    const then = [...(g?.check ?? []), ...ordinary]
-      .filter(
-        (s, j, list) => sumText(s) !== sumText(sum) && list.findIndex((x) => sumText(x) === sumText(s)) === j,
-      )
-      .slice(0, 3);
+    const then: Sum[] = [];
+    const seen = new Set([sumText(sum)]);
+    for (const q of [...(g?.check ?? []), ...ordinary]) {
+      const key = sumText(q);
+      if (seen.has(key)) continue;
+      seen.add(key);
+      then.push(q);
+      if (then.length === 3) break;
+    }
     return { child, sum, expected: t?.expected ?? null, right: rightAnswer(sum), then };
   });
 }
