@@ -16,3 +16,9 @@ describe('proof checks', () => {
     });
   }
 });
+
+import { runAll, summarise } from '../src/proof/harness.ts';
+
+it('pins the disagreements as well as the totals', async () => {
+  expect(summarise(await runAll(groups))).toEqual({ total: 286, match: 272, differs: 14, fail: 0, error: 0 });
+});

@@ -16,6 +16,9 @@ export interface Check {
   id: string;
   /** One sentence a layperson can follow. */
   claim: string;
+  hi?: string;
+  divergent?: string | number;
+  reasonHi?: string;
   source: Source;
   /** The published value. */
   expected: number | string | boolean;
@@ -60,16 +63,13 @@ export async function runCheck(check: Check): Promise<Result> {
     let difference: number | undefined;
     if (typeof check.expected === 'number' && typeof actual === 'number') {
       difference = Math.abs(actual - check.expected);
-      // A hair of slack for binary floating point so that 0.1 + 0.2 style noise at the exact edge is not a failure.
-      ok =
-        Number.isFinite(actual) &&
-        difference <= (check.tolerance ?? 0) + 1e-12 * Math.max(1, Math.abs(check.expected));
+      ok = Number.isFinite(actual) && difference <= (check.tolerance ?? 0);
     } else {
       ok = actual === check.expected;
     }
     return {
       check,
-      verdict: ok ? 'match' : check.knownDifference ? 'differs' : 'fail',
+      verdict: ok ? 'match' : check.knownDifference && actual === check.divergent ? 'differs' : 'fail',
       actual,
       difference,
       ms,
@@ -90,7 +90,7 @@ export async function runAll(
       const r = await runCheck(c);
       out.push(r);
       onResult?.(r, g);
-      if (onResult) await new Promise((done) => setTimeout(done, 0));
+      if (onResult && out.length % 20 === 0) await new Promise((done) => setTimeout(done, 0));
     }
   }
   return out;
