@@ -1,0 +1,162 @@
+@page {
+  size: A4;
+  margin: 12mm;
+}
+@media print {
+  :root {
+    --page: white;
+    --ink: black;
+    --soft: black;
+    --btn: black;
+    --edge: black;
+    --pencil: black;
+    --rule: #555;
+    color-scheme: light;
+  }
+  body,
+  .page {
+    padding: 0;
+    margin: 0;
+    box-shadow: none;
+    background: white;
+    color: black;
+    font:
+      11pt / 1.35 MS,
+      sans-serif;
+  }
+  header,
+  footer,
+  .screen,
+  .page button,
+  .page .button,
+  .page summary {
+    display: none;
+  }
+  .print {
+    display: block;
+  }
+  .paper,
+  .fold {
+    break-after: page;
+    break-inside: avoid;
+  }
+  .paper:last-child,
+  .fold:last-child {
+    break-after: auto;
+  }
+  body[data-print="A"] .paper.B,
+  body[data-print="B"] .paper.A {
+    display: none;
+  }
+  .paper {
+    line-height: 7mm;
+    font-size: 11pt;
+  }
+  .problems {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 10mm;
+    margin: 8mm 0;
+  }
+  .problems.three {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .problem {
+    display: flex;
+    justify-content: center;
+    gap: 2mm;
+  }
+  .boxes {
+    display: grid;
+    border-top: 0.3mm solid #555;
+    border-left: 0.3mm solid #555;
+    font-size: 20pt;
+    line-height: 10mm;
+  }
+  .boxes span {
+    width: 9mm;
+    height: 9mm;
+    text-align: center;
+    border-right: 0.3mm solid #555;
+    border-bottom: 0.3mm solid #555;
+  }
+  .boxes span:nth-last-child(-n + 5) {
+    border-bottom-color: black;
+  }
+  .boxes span:nth-last-child(-n + 5):nth-child(n + 4) {
+    border-bottom-width: 0.5mm;
+  }
+  .print small {
+    font-size: 9pt;
+  }
+  .slips,
+  .folds,
+  body:is([data-print="fold"], [data-print="slips"]) .report {
+    display: none;
+  }
+  body[data-print="slips"] .slips {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .slip {
+    height: 89mm;
+    line-height: 12mm;
+    padding: 6mm 9mm;
+    border: 1px dashed #555;
+    break-inside: avoid;
+    font-size: 14pt;
+  }
+  .slip:first-line {
+    font-size: 11pt;
+  }
+  body[data-print="fold"] .folds {
+    display: block;
+  }
+  .fold {
+    position: relative;
+    font-size: 10pt;
+    line-height: 6mm;
+  }
+  .fold::after {
+    content: "";
+    position: absolute;
+    left: 108mm;
+    top: 0;
+    bottom: 0;
+    border-left: 0.35mm dashed;
+  }
+  .fold table {
+    border-collapse: collapse;
+    table-layout: fixed;
+    width: 100%;
+  }
+  .fold th,
+  .fold td {
+    border-bottom: 0.25mm solid #555;
+    text-align: center;
+    height: 5.6mm;
+    line-height: 5mm;
+    padding: 0;
+  }
+  .report h1,
+  .report h2,
+  .report h3,
+  .report p {
+    top: 0;
+    line-height: 1.35;
+    margin: 2mm 0;
+    font-size: 11pt;
+    max-width: none;
+  }
+  .report h1,
+  .report h2 {
+    font-size: 14pt;
+    break-after: avoid;
+  }
+  .report .working li[hidden] {
+    display: list-item;
+  }
+  .report .working {
+    break-inside: avoid;
+  }
+}
