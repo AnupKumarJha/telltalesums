@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for looking. The most useful contributions, in order:
+Use invented examples only. Never upload pupil work, class files, roll numbers or screenshots from a real class.
 
 1. **A case where the tool is wrong.** Open an issue with the input, what you expected and where the right answer is
    published. If it is right, it becomes a permanent check on the Proof page.
@@ -11,12 +11,12 @@ Thank you for looking. The most useful contributions, in order:
 ## Set up
 
 ```sh
-npm install
+npm ci
 npm run dev      # the site, with live reload
 npm run verify   # lint, types, tests, build and proof: what a pull request must pass
 ```
 
-Node 20 or newer. There is no server, database or API key.
+Use Node 24. There is no server, database or API key.
 
 ## Rules for changes
 
@@ -27,4 +27,4 @@ Node 20 or newer. There is no server, database or API key.
 - Do not add trackers, remote fonts or anything that sends a user's data off their device.
 - Data files need an entry in `data/SOURCES.md` with origin and licence.
 
-By contributing you agree that your work is licensed under Apache-2.0.
+By contributing you agree that your code is licensed under Apache-2.0 and original data and documentation under CC BY 4.0.
