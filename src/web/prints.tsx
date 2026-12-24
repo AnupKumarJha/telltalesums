@@ -116,7 +116,9 @@ export function Fold({ rows, sample }: { rows: Tomorrow[]; sample: boolean }) {
           <div>
             {t('Fold this strip back before class.', 'कक्षा से पहले यह पट्टी पीछे मोड़ लीजिए।')} {w('listed')}
           </div>
-          <Strip rows={rows.slice(i * 40, i * 40 + 40)} />
+          <div class="strip">
+            <Strip rows={rows.slice(i * 40, i * 40 + 40)} />
+          </div>
           <div>
             {t(
               'If right, move on. If predicted, check the working. Otherwise ask how.',
