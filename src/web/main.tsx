@@ -29,13 +29,6 @@ function Home() {
         />
         <div class="say">
           <p aria-live="polite">{w(open ? 'reveal' : 'prompt')}</p>
-          {open && (
-            <p class="note">
-              {t('The right answer is ', 'सही उत्तर ')}
-              {n(264)}
-              {t('.', ' है।')}
-            </p>
-          )}
           <button
             type="button"
             class="primary"

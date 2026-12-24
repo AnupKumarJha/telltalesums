@@ -35,7 +35,7 @@ import { answerOf, method, readerFor, sheet } from 'telltalesums';
 
 const rules = method('smaller-from-larger').rules;
 const { sums } = sheet(3, 10, 'A');
-const invented = sums.map(sum => answerOf(rules, sum));
+const invented = sums.map((sum) => answerOf(rules, sum));
 console.log(answerOf(rules, [621, 357])); // '336'
 console.log(readerFor(sums).read(invented).evidence);
 ```
@@ -46,17 +46,17 @@ For a marked class use `node bin/cli.js read answers.csv --sheet 3-10-A --lang h
 
 Run `npm run proof` or open **Proof**. Both compare **246 published answers, and 40 further checks of claims, counts, sheets and arithmetic**. All comparisons are exact. A known difference has to reproduce the specific disagreement.
 
-| Source or check | Total | Match | Differs | Fail |
-| --- | ---: | ---: | ---: | ---: |
-| VanLehn 1985 | 78 | 78 | 0 | 0 |
-| VanLehn 1982 glossary | 111 | 105 | 6 | 0 |
-| BBN 1977 | 26 | 25 | 1 | 0 |
-| VanLehn 1982 examples and readings | 30 | 27 | 3 | 0 |
-| Indian examples | 5 | 4 | 1 | 0 |
-| Claims and counts | 6 | 3 | 3 | 0 |
-| Sheets and predictions | 24 | 24 | 0 | 0 |
-| Arithmetic and seals | 6 | 6 | 0 | 0 |
-| **Total** | **286** | **272** | **14** | **0** |
+| Source or check                    |   Total |   Match | Differs |  Fail |
+| ---------------------------------- | ------: | ------: | ------: | ----: |
+| VanLehn 1985                       |      78 |      78 |       0 |     0 |
+| VanLehn 1982 glossary              |     111 |     105 |       6 |     0 |
+| BBN 1977                           |      26 |      25 |       1 |     0 |
+| VanLehn 1982 examples and readings |      30 |      27 |       3 |     0 |
+| Indian examples                    |       5 |       4 |       1 |     0 |
+| Claims and counts                  |       6 |       3 |       3 |     0 |
+| Sheets and predictions             |      24 |      24 |       0 |     0 |
+| Arithmetic and seals               |       6 |       6 |       0 |     0 |
+| **Total**                          | **286** | **272** |  **14** | **0** |
 
 Of the [78 examples from 1985](https://archive.org/details/DTIC_ADA169361), 77 are clear on the page. One has a broken printed 1 in 313 − 128 = 175. Two digits inferred in an earlier transcription are clear on pp. 39 and 41, in 354 − 159 = 215 and 343 − 28 = 215. The example 345 − 120 = 225 is correct, so it proves nothing about the method.
 
@@ -90,4 +90,4 @@ Teacher and native Hindi review would help most. [How to contribute](CONTRIBUTIN
 
 ## Licence and citation
 
-[Apache-2.0](LICENSE) for code. Original data and documentation are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source publications retain their own terms. Cite Anup Kumar Jha, *Telltale Sums*, using [CITATION.cff](CITATION.cff).
+[Apache-2.0](LICENSE) for code. Original data and documentation are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source publications retain their own terms. Cite Anup Kumar Jha, _Telltale Sums_, using [CITATION.cff](CITATION.cff).

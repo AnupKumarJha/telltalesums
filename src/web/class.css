@@ -50,13 +50,13 @@ body:has(.entry) :is(header, footer) {
   background: var(--flap);
   color: var(--ink);
 }
-.entries button:focus-visible {
+:where(.entries) button:focus-visible {
   z-index: 1;
 }
 .entries.dense {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.entries.dense button {
+:where(.entries).dense button {
   flex-direction: column;
   justify-content: center;
   font-size: 15px;
@@ -64,7 +64,7 @@ body:has(.entry) :is(header, footer) {
 .entries.longer {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
-.entries.longer button {
+:where(.entries).longer button {
   font-size: 13px;
 }
 .dot {
@@ -89,7 +89,7 @@ body:has(.entry) :is(header, footer) {
   display: grid;
   gap: 6px;
 }
-.keyarea .pad button {
+:where(.keyarea) .pad button {
   min-height: 52px;
 }
 .keyarea button {
@@ -185,14 +185,14 @@ body:has(.entry) :is(header, footer) {
   .report .ledger {
     overflow: visible;
   }
-  .ledger tr > th:first-child {
-    position: static;
-  }
   .report .ledger td,
   .report .ledger th {
     padding: 0;
     font-size: 9pt;
     line-height: 5mm;
+  }
+  .ledger tr > th:first-child {
+    position: static;
   }
   .ledger .pencil {
     font:

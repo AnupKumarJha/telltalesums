@@ -1,7 +1,8 @@
 // Chrome integration paths for the built site, including the actual teacher keypad.
 import { strict as assert } from 'node:assert';
+import { readFile } from 'node:fs/promises';
 import { chromium } from 'playwright-core';
-import { fromFile, readClass, sampleBook } from '../lib/index.js';
+import { fromCsv, fromFile, readClass, sampleBook } from '../lib/index.js';
 
 const url = process.argv[2];
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
@@ -125,6 +126,16 @@ try {
   assert.match(await p.locator('main').innerText(), /3 of 4 wrong answers/);
   await btn('Back').first().click();
   await btn('Back').first().click();
+  await btn('Carry on').click();
+  await p.locator('[data-cell="0"]').click();
+  await key('9');
+  await key('Escape');
+  const [csv] = await Promise.all([p.waitForEvent('download'), btn('Save answers as CSV').click()]);
+  const rows = fromCsv(await readFile(await csv.path(), 'utf8'));
+  assert.equal(rows.children[34].answers[0], '9');
+  await p.locator('main .row.space button').nth(1).click();
+  await p.waitForSelector('.ledger');
+  assert.equal((await saved()).children[34].answers[0], '9');
   p.on('dialog', (d) => d.accept());
   await btn('Clear this class').click();
   assert.equal(await p.evaluate(() => localStorage.getItem('telltale.book')), null);

@@ -40,10 +40,6 @@
     break-after: page;
     break-inside: avoid;
   }
-  .paper:last-child,
-  .fold:last-child {
-    break-after: auto;
-  }
   body[data-print="A"] .paper.B,
   body[data-print="B"] .paper.A {
     display: none;
@@ -134,6 +130,10 @@
     height: 5.6mm;
     line-height: 5mm;
     padding: 0;
+  }
+  .paper:last-child,
+  .fold:last-child {
+    break-after: auto;
   }
   .report h1,
   .report h2,

@@ -50,7 +50,7 @@ function check(
     divergent,
     knownDifference: why,
     reasonHi: hi,
-    claim: `${expr} using ${name?.map((m) => m.words.en).join(' and ') ?? 'the printed procedure'} gives ${expected || 'a blank'}.`,
+    claim: `For ${expr} the report shows ${expected || 'a blank'} for this procedure — ${name?.map((m) => m.words.en).join(' and ') ?? 'the printed rule'}.`,
     hi: `${expr} में ${name?.map((m) => m.words.hi).join(' और ') ?? 'किताब वाला तरीका'}। छपा उत्तर ${expected || 'ख़ाली'}।`,
     run: () => answerOf(combine(...ids.split('+').map(rule)), id === 'b77-8748' ? [15300, 6522] : sum),
   };

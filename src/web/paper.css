@@ -111,9 +111,6 @@ footer {
   justify-content: space-between;
   padding-block: 24px;
 }
-footer p {
-  flex-basis: 100%;
-}
 .brand {
   font-size: 19px;
   font-weight: 700;
@@ -126,6 +123,11 @@ footer p {
 nav {
   display: flex;
   gap: 24px;
+}
+a,
+summary {
+  color: var(--btn);
+  text-underline-offset: 4px;
 }
 header a,
 footer a {
@@ -168,6 +170,9 @@ p {
   position: relative;
   top: 6px;
 }
+footer p {
+  flex-basis: 100%;
+}
 h1 {
   font-size: 23px;
   max-width: 46ch;
@@ -176,11 +181,6 @@ h2,
 h3 {
   font-size: 19px;
   margin-top: 32px;
-}
-a,
-summary {
-  color: var(--btn);
-  text-underline-offset: 4px;
 }
 button,
 input,
@@ -209,6 +209,11 @@ button,
   font-size: 16px;
   min-width: 44px;
 }
+.button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
 button:hover,
 .button:hover {
   box-shadow: inset 0 0 0 2px var(--btn);
@@ -216,11 +221,6 @@ button:hover,
 button:disabled {
   opacity: 0.65;
   cursor: default;
-}
-.button {
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
 }
 .primary,
 button[aria-pressed="true"] {
@@ -341,14 +341,6 @@ details {
     font-size: 21px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-}
 .sum {
   position: relative;
   margin: 0;
@@ -408,7 +400,6 @@ details {
 .up .sum ellipse {
   visibility: visible;
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 0.5s 0.35s;
 }
 .big {
   --c: 48px;
@@ -443,7 +434,6 @@ details {
   position: absolute;
   inset: 0;
   transform-origin: 50% 100%;
-  transition: transform 0.55s cubic-bezier(0.3, 0.1, 0.2, 1);
   transform-style: preserve-3d;
 }
 .leaf span {
@@ -538,4 +528,12 @@ details {
 }
 .pad button:nth-child(10) {
   grid-column: 2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .leaf {
+    transition: transform 0.55s cubic-bezier(0.3, 0.1, 0.2, 1);
+  }
+  .up .sum ellipse {
+    transition: stroke-dashoffset 0.5s 0.35s;
+  }
 }

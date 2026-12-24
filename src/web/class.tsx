@@ -12,6 +12,7 @@ import {
   sampleBook,
   sheet,
   tapsNeeded,
+  toCsv,
   toFile,
 } from '../core/index.ts';
 import { load, mount, NumberStyle, save, useBook, Ways } from './book.tsx';
@@ -79,11 +80,12 @@ function Register() {
       handle(e);
     }
   }
-  function download() {
+  function download(csv = false) {
     if (!book) return;
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([toFile(book)], { type: 'application/json' }));
-    a.download = `class-${book.code?.replace('-', 'x') ?? 'exercise'}.json`;
+    const content = csv ? toCsv(press(book, { type: 'close' })) : toFile(book);
+    a.href = URL.createObjectURL(new Blob([content], { type: csv ? 'text/csv' : 'application/json' }));
+    a.download = `class-${book.code?.replace('-', 'x') ?? 'exercise'}.${csv ? 'csv' : 'json'}`;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   }
@@ -97,9 +99,14 @@ function Register() {
   );
   const tools = (
     <div class="row space screen">
-      <button type="button" onClick={download}>
+      <button type="button" onClick={() => download()}>
         {t('Save a copy', 'एक प्रति रखिए')}
       </button>
+      {book?.children.every((c) => c.done) && (
+        <button type="button" onClick={() => download(true)}>
+          {t('Save answers as CSV', 'उत्तर CSV में रखिए')}
+        </button>
+      )}
       <button type="button" onClick={clear}>
         {t('Clear this class', 'यह कक्षा मिटाइए')}
       </button>
@@ -181,7 +188,13 @@ function Register() {
               {t('Carry on', 'आगे बढ़िए')}
             </button>
             {book.children.every((c) => c.done) && (
-              <button type="button" onClick={() => view('report')}>
+              <button
+                type="button"
+                onClick={() => {
+                  update(press(book, { type: 'close' }));
+                  view('report');
+                }}
+              >
                 {w('classTitle')}
               </button>
             )}
