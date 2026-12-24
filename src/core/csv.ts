@@ -23,23 +23,14 @@ function invalid(
   );
 }
 function cells(line: string, sep: string, row: number) {
-  const result: string[] = [];
-  let text = '',
-    quoted = false;
-  for (let i = 0; i < line.length; i++) {
-    const x = line[i];
-    if (x === '"') {
-      if (quoted && line[i + 1] === '"') {
-        text += '"';
-        i++;
-      } else quoted = !quoted;
-    } else if (x === sep && !quoted) {
-      result.push(text.trim());
-      text = '';
-    } else text += x;
-  }
-  if (quoted) invalid(row, result.length + 1);
-  return [...result, text.trim()];
+  // These fields can only contain a heading, digits or a short fixed token.
+  // A quote within a number must not quietly turn two fragments into one answer.
+  return line.split(sep).map((cell, i) => {
+    const text = cell.trim();
+    if (!text.includes('"')) return text;
+    if (!/^"[^"]*"$/.test(text)) invalid(row, i + 1);
+    return text.slice(1, -1).trim();
+  });
 }
 export function fromCsv(text: string, s: Sheet = byCode('3-10-A'), way: Way = 'regrouping') {
   if (text.length > 100000) invalid(1, 1, 'Use up to 80 rows.', '80 पंक्तियाँ तक रखिए।');

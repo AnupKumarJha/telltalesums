@@ -13,3 +13,9 @@ it('refuses unsuitable files and invalid digits', () => {
     expect(() => fromFile(x)).toThrow();
   for (const x of ['12kg', '0.0', '-1', 'a', '1234567']) expect(parseAnswer(x)).toHaveProperty('code');
 });
+
+it('does not join digits across a misplaced quote', () => {
+  const header = 'child,1,2,3,4,5,6,7,8,9,10\n';
+  for (const a of ['1""2', '"1"2', '"1', '1"2"'])
+    expect(() => fromCsv(`${header}1,${a}${','.repeat(9)}`)).toThrow(/Row 2, column 2/);
+});
