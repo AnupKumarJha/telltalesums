@@ -17,8 +17,12 @@ writeFileSync(
   "navigator.serviceWorker?.register(new URL('sw.js', document.currentScript.src));\n",
 );
 for (const page of walk('dist').filter((f) => f.endsWith('.html'))) {
-  const html = readFileSync(page, 'utf8');
-  const tag = `<script defer src="${path(dirname(page), join('dist', 'offline.js'))}"></script>`;
+  let html = readFileSync(page, 'utf8');
+  // A missing nested path has no useful relative base URL.
+  if (page === 'dist/404.html') {
+    html = html.replaceAll('="./', '="/');
+  }
+  const tag = `<script defer src="${page === 'dist/404.html' ? '/' : ''}${path(dirname(page), join('dist', 'offline.js'))}"></script>`;
   if (!html.includes(tag)) writeFileSync(page, html.replace('</head>', `${tag}</head>`));
 }
 

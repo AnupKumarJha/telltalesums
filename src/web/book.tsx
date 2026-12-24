@@ -97,7 +97,7 @@ export function Ways() {
     </fieldset>
   );
 }
-export function mount(Page: ComponentType) {
+export function mount(Page: ComponentType, base = './') {
   function App() {
     const v = settings(),
       { lang, w, language, t } = v;
@@ -105,8 +105,8 @@ export function mount(Page: ComponentType) {
     return (
       <Context.Provider value={v}>
         <header>
-          <a class="brand" href="./">
-            <img src="./icon.svg" width="28" height="28" alt="" />
+          <a class="brand" href={base}>
+            <img src={`${base}icon.svg`} width="28" height="28" alt="" />
             Telltale Sums
           </a>
           <nav>
@@ -114,7 +114,7 @@ export function mount(Page: ComponentType) {
               <a
                 key={k}
                 aria-current={location.pathname.endsWith(`/${k}`) ? 'page' : undefined}
-                href={`./${k}`}
+                href={base + k}
               >
                 {w(k)}
               </a>
@@ -134,12 +134,14 @@ export function mount(Page: ComponentType) {
         </main>
         <footer>
           {lang === 'hi' && <p>{hindiNote}</p>}
-          <NumberStyle /> <a href="./proof">{t('How we know', 'हमें कैसे पता चला')}</a>
+          <NumberStyle /> <a href={`${base}proof`}>{t('How we know', 'हमें कैसे पता चला')}</a>
         </footer>
       </Context.Provider>
     );
   }
-  render(<App />, defined(document.getElementById('app')));
+  const app = defined(document.getElementById('app'));
+  app.replaceChildren();
+  render(<App />, app);
 }
 export function PrintButton({ children, mode }: { children: ComponentChildren; mode: string }) {
   return (
