@@ -1,6 +1,7 @@
 // Bundles the library and the command-line tool with esbuild and emits type declarations.
 import { execFileSync } from 'node:child_process';
 import { chmodSync, existsSync, mkdirSync } from 'node:fs';
+import { notices } from './notices.mjs';
 
 const quiet = process.argv.includes('--quiet');
 let esbuild;
@@ -35,4 +36,5 @@ if (existsSync('src/cli/main.ts')) {
   });
   chmodSync('bin/cli.js', 0o755);
 }
-if (!quiet) execFileSync('npx', ['tsc', '-p', 'tsconfig.lib.json'], { stdio: 'inherit' });
+notices('lib', ['@noble/hashes']);
+execFileSync('tsc', ['-p', 'tsconfig.lib.json'], { stdio: 'inherit' });
