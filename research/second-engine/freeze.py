@@ -18,4 +18,25 @@ for key, (rules, top, bottom, written) in engine['BUGS'].items():
         match = [match[int(key.startswith('sfl-'))]]
     vectors[match[0]] = [engine['run'](rules,a,b) for a,b in sums]
 assert len(vectors)==43
-Path("tests/vectors/second-engine.json").write_text(json.dumps(dict(sums=sums,answers=vectors))+'\n')
+def fill(values, indent, width=110):
+    """Pack numbers into lines, as the repository's formatter lays out a long array of numbers."""
+    # The formatter only packs plain number literals. A negative answer puts every item on its own line.
+    if any(not isinstance(v, int) or v < 0 for v in values):
+        return ',\n'.join(indent + json.dumps(v) for v in values)
+    lines, line = [], ''
+    for i, v in enumerate(values):
+        item = json.dumps(v) + (',' if i < len(values) - 1 else '')
+        if line and len(indent) + len(line) + 1 + len(item) > width:
+            lines.append(indent + line)
+            line = item
+        else:
+            line = f'{line} {item}' if line else item
+    return '\n'.join(lines + [indent + line])
+# Written in the committed layout, so that running this again leaves the file unchanged.
+out = ['{', '  "sums": [']
+out += [f'    [{a}, {b}]' + (',' if i < len(sums) - 1 else '') for i, (a, b) in enumerate(sums)]
+out += ['  ],', '  "answers": {']
+for i, (key, values) in enumerate(vectors.items()):
+    out += [f'    {json.dumps(key)}: [', fill(values, '      '), '    ]' + (',' if i < len(vectors) - 1 else '')]
+out += ['  }', '}']
+Path("tests/vectors/second-engine.json").write_text('\n'.join(out) + '\n')
