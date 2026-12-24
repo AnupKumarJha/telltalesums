@@ -48,8 +48,8 @@
     "hi": "नतीजे"
   },
   "comparison": {
-    "en": "reported 50.5% false alarms for simulated correct subtraction before a fix (200 trials, five observations). We saw 0 of 3,000 per sheet, at most 0.3% rounded with 20% slips. The noise and test lengths differ. We thank them for sharing their results.",
-    "hi": "ने सुधार से पहले सही घटाव पर 50.5% ग़लत अनुमान बताए (200 बार, पाँच सवाल)। यहाँ हर पर्चे पर 3000 में 0 और 20% चूक पर अधिकतम लगभग 0.3% थे। सवालों की संख्या और चूकें अलग थीं। नतीजे साझा करने के लिए उनका धन्यवाद।"
+    "en": "reported 50.5% false alarms for simulated correct subtraction before a fix (200 trials, five observations). We saw 0 of 3,000 per sheet, at most 0.3% rounded with 20% slips. The noise and test lengths differ. They published this openly.",
+    "hi": "ने सुधार से पहले सही घटाव पर 50.5% ग़लत अनुमान बताए (200 बार, पाँच सवाल)। यहाँ हर पर्चे पर 3000 में 0 और 20% चूक पर अधिकतम लगभग 0.3% थे। सवालों की संख्या और चूकें अलग थीं। उन्होंने ये नतीजे खुले तौर पर छापे हैं।"
   },
   "predictions": {
     "en": "Predictions over eight sums",

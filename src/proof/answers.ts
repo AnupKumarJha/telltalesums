@@ -1,7 +1,7 @@
 import { defined } from '../core/defined.ts';
 import { answerOf, combine, method, type Rules, readerFor, type Sum } from '../core/index.ts';
 import type { Check, Source } from './harness.ts';
-import { examples, strangers } from './reference.ts';
+import { examples, otherWords, strangers, strangerWords } from './reference.ts';
 export const v82 = (page: string | number): Source => ({
   title: 'VanLehn (1982)',
   where: `p. ${page}`,
@@ -39,9 +39,12 @@ function check(
   divergent?: string,
   why?: string,
   hi?: string,
+  as?: string,
 ): Check {
-  const special = ['correct', 'cannot-subtract', 'ones-right'].includes(ids) || ids.startsWith('s-');
-  const name = special ? null : ids.split('+').map(method);
+  // Every check names the procedure it follows. `as` names another cause given for the printed answer.
+  const name = as
+    ? [defined(otherWords[as])]
+    : ids.split('+').map((i) => strangerWords[i] ?? otherWords[i] ?? method(i).words);
   const expr = sum.join(' − ');
   return {
     id,
@@ -50,8 +53,8 @@ function check(
     divergent,
     knownDifference: why,
     reasonHi: hi,
-    claim: `For ${expr} the report shows ${expected || 'a blank'} for this procedure — ${name?.map((m) => m.words.en).join(' and ') ?? 'the printed rule'}.`,
-    hi: `${expr} में ${name?.map((m) => m.words.hi).join(' और ') ?? 'किताब वाला तरीका'}। छपा उत्तर ${expected || 'ख़ाली'}।`,
+    claim: `For ${expr} the report shows ${expected || 'a blank'} for this procedure — ${name.map((m) => m.en).join(' and ')}.`,
+    hi: `${expr} में ${name.map((m) => m.hi).join(' और ')}। छपा उत्तर ${expected || 'ख़ाली'}।`,
     run: () => answerOf(combine(...ids.split('+').map(rule)), id === 'b77-8748' ? [15300, 6522] : sum),
   };
 }
@@ -121,6 +124,7 @@ export const bbn = Object.entries(causes).map(([answer, id]) =>
       ? 'Reading 9 as 6 gives 15300 − 6522 = 8778. The printed 8748 may be a misprint.'
       : undefined,
     '9 को 6 पढ़ने पर 15300 − 6522 = 8778 होता है। छपा 8748 शायद छपाई की चूक है।',
+    answer === '8748' ? 'misread-nine' : undefined,
   ),
 );
 export const indian = [
@@ -136,6 +140,7 @@ export const indian = [
     '5295',
     '342 was placed one column left, giving 5637 − 3420. Our sheets align the digits. Placement is outside what this tool names.',
     '342 एक जगह बाईं ओर लिखा गया। 5637 − 3420 का उत्तर 2217 है। पर्चे में अंक पहले से सही जगह हैं।',
+    'one-place-left',
   ),
   check('in-cbse-1', cbse, [42, 27], '25', 'smaller-from-larger'),
 ];

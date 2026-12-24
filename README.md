@@ -40,23 +40,23 @@ console.log(answerOf(rules, [621, 357])); // '336'
 console.log(readerFor(sums).read(invented).evidence);
 ```
 
-For a marked class use `node bin/cli.js read answers.csv --sheet 3-10-A --lang hi`. Start the file with `child,1,2,3,4,5,6,7,8,9,10`. Use one row per roll number, starting at 1 without gaps. Enter the written number, `ok` for correct, an empty cell for untried, or `A` in every answer cell for an absence. Latin and Devanagari digits both work.
+For a marked class use `node bin/cli.js read answers.csv --sheet 3-10-A --lang hi`. Start the file with `child,1,2,3,4,5,6,7,8,9,10`. Use one row per roll number, starting at 1 without gaps. Enter the written number, `ok` for correct, an empty cell for untried, or `A` in every answer cell for an absence. A child who is right wherever they answered but left sums empty is listed apart from those who got everything right. Latin and Devanagari digits both work.
 
 ## How we check it
 
 Run `npm run proof` or open **Proof**. Both compare **246 published answers, and 40 further checks of claims, counts, sheets and arithmetic**. All comparisons are exact. A known difference has to reproduce the specific disagreement.
 
-| Source or check                    |   Total |   Match | Differs |  Fail |
-| ---------------------------------- | ------: | ------: | ------: | ----: |
-| VanLehn 1985                       |      78 |      78 |       0 |     0 |
-| VanLehn 1982 glossary              |     111 |     105 |       6 |     0 |
-| BBN 1977                           |      26 |      25 |       1 |     0 |
-| VanLehn 1982 examples and readings |      30 |      27 |       3 |     0 |
-| Indian examples                    |       5 |       4 |       1 |     0 |
-| Claims and counts                  |       6 |       3 |       3 |     0 |
-| Sheets and predictions             |      24 |      24 |       0 |     0 |
-| Arithmetic and seals               |       6 |       6 |       0 |     0 |
-| **Total**                          | **286** | **272** |  **14** | **0** |
+| Compared with published values |  Checks |   Match | Differs |  Fail |
+| ------------------------------ | ------: | ------: | ------: | ----: |
+| VanLehn 1985                   |      78 |      78 |       0 |     0 |
+| VanLehn 1982                   |     111 |     105 |       6 |     0 |
+| Brown, Burton et al. 1977      |      26 |      25 |       1 |     0 |
+| Published work, 1982           |      30 |      27 |       3 |     0 |
+| Indian examples                |       5 |       4 |       1 |     0 |
+| Claims and counts              |       6 |       3 |       3 |     0 |
+| Sheets and predictions         |      24 |      24 |       0 |     0 |
+| Arithmetic and seals           |       6 |       6 |       0 |     0 |
+| **Total**                      | **286** | **272** |  **14** | **0** |
 
 Of the [78 examples from 1985](https://archive.org/details/DTIC_ADA169361), 77 are clear on the page. One has a broken printed 1 in 313 − 128 = 175. Two digits inferred in an earlier transcription are clear on pp. 39 and 41, in 354 − 159 = 215 and 343 − 28 = 215. The example 345 − 120 = 225 is correct, so it proves nothing about the method.
 

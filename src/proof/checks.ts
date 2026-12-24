@@ -74,7 +74,7 @@ const claims: Check[] = [
     id: 'v82-test-apart',
     claim: 'The published test separates all 85 methods.',
     hi: 'रिपोर्ट का पर्चा सभी 85 तरीके अलग करता है।',
-    source: v82('12, 18–19'),
+    source: v82(12),
     expected: 85,
     run: () => new Set(methods.map((m) => test.map((s) => answerOf(m.rules, s)).join('|'))).size,
   },
@@ -82,7 +82,7 @@ const claims: Check[] = [
     id: 'v82-test-sfl',
     claim: 'Taking the smaller digit from the larger gives three right answers.',
     hi: 'बड़े अंक में से छोटा घटाने पर तीन सही उत्तर आते हैं।',
-    source: v82(19),
+    source: v82('18; Figure 1, p. 19'),
     expected: 3,
     run: () => test.filter((s) => answerOf(method('smaller-from-larger').rules, s) === rightAnswer(s)).length,
   },
@@ -90,7 +90,7 @@ const claims: Check[] = [
     id: 'v82-test-two',
     claim: 'No method misses fewer than two sums.',
     hi: 'हर तरीका कम से कम दो सवालों में दिखता है।',
-    source: v82(18),
+    source: v82(12),
     expected: 0,
     divergent: 2,
     knownDifference: 'Skipping a zero over zero and skipping a zero over a blank each show once.',
@@ -174,20 +174,27 @@ sheetChecks.push(
       }, 0),
   },
   {
-    id: 'correct-never-named',
-    claim: 'No method proposed for 300 fully correct rows on each sheet.',
-    hi: 'हर पर्चे पर सभी सही उत्तरों की 300 पंक्तियों में कोई तरीका नहीं बताया गया।',
-    source: local('docs/VALIDATION.md'),
+    // Replaces 'correct-never-named', which fed only right answers and so could not fail.
+    id: 'one-wrong-never-named',
+    claim: 'On no sheet does one wrong answer alone get a method name, whichever method it comes from.',
+    hi: 'किसी भी पर्चे पर अकेले एक ग़लत उत्तर से कोई तरीका नहीं बताया गया, चाहे वह किसी भी तरीके का हो।',
+    source: local('docs/VALIDATION.md#published-work'),
     expected: 0,
     run: () => {
-      const rand = rng(20261224);
-      let n = 0;
+      let named = 0;
       for (const { sums } of sheets) {
         const read = readerFor(sums).read;
-        for (let i = 0; i < 300; i++)
-          if (read(sums.map((s) => '0'.repeat(Math.floor(rand() * 2)) + rightAnswer(s))).fits.length) n++;
+        const right = sums.map(rightAnswer);
+        const tried = new Set<string>();
+        for (const m of methods)
+          sums.forEach((s, i) => {
+            const wrote = answerOf(m.rules, s);
+            if (!wrote || wrote === right[i] || tried.has(`${i} ${wrote}`)) return;
+            tried.add(`${i} ${wrote}`);
+            if (read(right.map((a, j) => (j === i ? wrote : a))).fits.length) named++;
+          });
       }
-      return n;
+      return named;
     },
   },
 );
@@ -268,6 +275,11 @@ export const groups = [
   group('rows', 'Published work, 1982', 'Individual sums and whole rows.', body),
   group('india', 'Indian examples', 'Examples from NCERT and CBSE.', indian),
   group('claims', 'Claims and counts', 'Published counts and an independent program.', claims),
-  group('sheets', 'Sheets and predictions', 'Distinct trails, predictions and correct work.', sheetChecks),
+  group(
+    'sheets',
+    'Sheets and predictions',
+    'Distinct trails, predictions and single wrong answers.',
+    sheetChecks,
+  ),
   group('math', 'Arithmetic and seals', 'Both borrowing procedures, opening sums and SHA-256.', arithmetic),
 ];

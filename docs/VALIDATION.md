@@ -6,17 +6,19 @@ Run `npm ci && npm run verify` on Node 24. [Proof](../src/proof/checks.ts), the 
 
 `npm run proof` compares 246 published answers and 40 further checks. For the first count we include 78 catalogue examples, 111 additional glossary examples, 26 distinct BBN answers, 26 body examples and five Indian examples. The further checks include four row readings. See [sources and checksums](../data/SOURCES.md).
 
-| Group                              | Match | Differ |
-| ---------------------------------- | ----: | -----: |
-| VanLehn 1985                       |    78 |      0 |
-| VanLehn 1982 glossary              |   105 |      6 |
-| BBN 1977                           |    25 |      1 |
-| VanLehn 1982 body and row readings |    27 |      3 |
-| Indian examples                    |     4 |      1 |
-| Claims and counts                  |     3 |      3 |
-| Sheets and predictions             |    24 |      0 |
-| Arithmetic and seals               |     6 |      0 |
-| All 286                            |   272 |     14 |
+| Group                     | Match | Differ |
+| ------------------------- | ----: | -----: |
+| VanLehn 1985              |    78 |      0 |
+| VanLehn 1982              |   105 |      6 |
+| Brown, Burton et al. 1977 |    25 |      1 |
+| Published work, 1982      |    27 |      3 |
+| Indian examples           |     4 |      1 |
+| Claims and counts         |     3 |      3 |
+| Sheets and predictions    |    24 |      0 |
+| Arithmetic and seals      |     6 |      0 |
+| Total (286)               |   272 |     14 |
+
+The rows carry the names `npm run proof` prints. “VanLehn 1982” is the glossary, pp. 36–42. “Published work, 1982” is the examples and whole rows from the body of the same report.
 
 Of the 1985 examples, 77 are clear. One has a broken 1 in 313 − 128 = 175. The scans confirm 354 − 159 = 215 and 343 − 28 = 215 (pp. 39 and 41). The correct result 345 − 120 = 225 cannot establish a wrong procedure. The blank page on p. 35 is never a candidate. BBN lists two causes for 14222. We count the number once. These examples informed the rules, so agreement checks implementation, not accuracy on unseen pupils.
 
@@ -26,8 +28,16 @@ Of the 1985 examples, 77 are clear. One has a broken 1 in 313 − 128 = 175. The
 - [Brown, Burton et al.](https://archive.org/details/DTIC_ADA043271), p. 108. Reading 9 as 6 yields 8778 rather than the printed 8748.
 - VanLehn p. 2. Combining the two described methods gives 178 and 691 where the page gives 78 and 591. The pair occurs once. Our rule declines the row because it considers pairs seen at least twice.
 - [Tiwari, p. 110](https://ejournals.ncert.gov.in/index.php/pp/article/download/5336/5084/9861). Placing 342 one place left gives 5637 − 3420 = 2217. With aligned columns it is 5295. Placement is outside the catalogue.
-- VanLehn pp. 18–19. Skipping zero over zero and skipping zero over a blank each show once on the study test. Appendices 2 and 3 disagree on whether writing zero instead of borrowing appeared alone. The 1985 table supports Appendix 2.
+- VanLehn p. 12 prints the study test and says every method misses at least two of its problems. Here skipping zero over zero and skipping zero over a blank each show on one. The count of three right answers for taking the smaller digit from the larger is from p. 18 and is said of “form 2”, a test of 19 problems (Figure 1, p. 19). The test we transcribed from p. 12 has 20 and may be another form. It also has exactly three sums without borrowing, which is what the check counts. Appendices 2 and 3 disagree on whether writing zero instead of borrowing appeared alone. The 1985 table supports Appendix 2.
 - [Independent implementation](../research/second-engine/freeze.py). Of 2580 answers from 43 methods on 60 sums, 2573 agree. On six, Python lowers zero over an empty place to −1. On 143 − 8 Python also applies a zero-writing rule over an empty place. Our engine keeps zero and requires a bottom digit for that rule. This small seeded comparison includes a deliberately chosen blank-place case.
+
+### Where the reading rule departs from the report
+
+VanLehn 1982, p. 15, rule 3, puts a pupil in the slips category only with at least 90% of the problems right. Here one wrong answer among four or more attempts always reads as “looks like slips”, even below 90%: one wrong of four is 75% right. From two wrong answers on, the 90% line holds (10 attempts allow one, 20 allow two). We kept the departure on purpose. One wrong answer cannot be evidence for a method, and “no clear pattern” would ask the teacher to interview a child about a single slip. The proof check `v82-slips-90` covers the nine-of-ten case only. The short case is pinned in `tests/thresholds.test.ts`.
+
+The check `one-wrong-never-named` takes a fully right row on each of the 22 sheets and replaces one answer by each wrong answer that any of the 85 methods gives for that sum: 3,899 rows, none of which may be named. It fails if a single matching answer is ever enough.
+
+A row that is right wherever it was answered but has empty places is reported as “right where answered, some left empty”, never as “all right”. The report says nothing about this case.
 
 ## Separation
 
@@ -49,7 +59,7 @@ How many distinct answer trails are there, including the correct one? The test c
 
 ## Simulations
 
-Simulated children are not real children. Run `node bin/cli.js check --json` for raw proportions and every mistaken name. Seed 20261224 restarts on each sheet. Each random cell uses 3,000 trials. Values are percentages rounded to one decimal unless counts are given. A displayed 0.0 can hide one case. Fully correct work received zero names in every run by construction.
+Simulated children are not real children. Run `node bin/cli.js check --json` for raw proportions and every mistaken name. Seed 20261224 restarts on each sheet. Each random cell uses 3,000 trials. Values are percentages rounded to one decimal unless counts are given. A displayed 0.0 can hide one case. Fully correct work received zero names in every run by construction, so no proof check counts it.
 
 - Correct shows a method proposed at 0, 5, 10 and 20% slips. Slips perturb a correct digit, transpose adjacent digits, skip a reduction or reverse a difference. A replacement can coincide with the original.
 - Known draws uniformly from methods visible here. At zero slips read unique / tie / unnamed. At 10% read right including ties / wrong / unnamed. At 20% read right including ties / wrong.
